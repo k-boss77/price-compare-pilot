@@ -2,6 +2,8 @@
 
 같은 상품의 가격을 **쿠팡 · 네이버 · G마켓**에서 나란히 비교하는 개인 제휴형 가격비교 파일럿 웹앱입니다.
 
+- 라이브: **https://price-compare-pilot.vercel.app/**
+- 저장소: `k-boss77/price-compare-pilot` (Public) → Vercel 프로젝트 `price-compare-pilot` (k-boss77 · Hobby)
 - 정적 사이트(순수 HTML/CSS/JS) — 빌드 없음
 - Vercel 프로젝트와 GitHub `main` 브랜치가 연결되어 있어, 이 저장소에 푸시하면 자동으로 재배포됩니다.
 
