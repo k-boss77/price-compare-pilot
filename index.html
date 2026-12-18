@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>최저가 비교 파일럿 — 쿠팡·네이버·G마켓</title>
+<meta name="description" content="같은 상품의 가격을 쿠팡·네이버·G마켓에서 나란히 비교합니다. 더 저렴한 플랫폼과 차액, 배송 조건, 확인일을 한 화면에서 보고 바로 이동하세요.">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b7a4b'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">3사 통합 가격 비교 · 파일럿</p>
+    <h1>같은 상품,<br><span>어디가 더 쌀까?</span></h1>
+    <p class="lede">쿠팡 · 네이버 · G마켓에 올라온 같은 상품의 가격을 한 화면에서 나란히 비교합니다. 지금 확인된 가격과 더 저렴한 플랫폼, 바로 이동할 수 있는 링크를 정리했어요.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="disclosure" role="note"><strong class="discLabel">대가성 고지</strong>쿠팡 파트너스 · 네이버 쇼핑커넥트 · G마켓 큐레이터 — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.</p>
+
+  <section id="summary" class="summary" aria-label="비교 요약" hidden>
+    <div class="summaryTop">
+      <p class="summaryTitle">오늘의 최저가</p>
+      <p class="summaryMeta"><b id="itemCount">0</b>개 상품 · <span id="updatedAt">-</span> 기준</p>
+    </div>
+    <ul id="winCounts" class="winCounts"></ul>
+  </section>
+
+  <section id="compare" class="compare" aria-label="상품별 가격 비교">
+    <p id="status" class="status" role="status" aria-live="polite">가격 데이터를 불러오는 중…</p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <footer class="foot">
+    <p class="disclosure disclosureFoot" role="note"><strong class="discLabel">대가성 고지</strong>쿠팡 파트너스 · 네이버 쇼핑커넥트 · G마켓 큐레이터 — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.</p>
+    <p class="fine">가격은 각 플랫폼에서 확인한 시점 기준이며, 쿠폰·카드할인·배송비 등에 따라 실제 결제 금액과 다를 수 있어요. 가격은 예고 없이 변동될 수 있습니다.</p>
+    <p class="fine">이 페이지는 쿠팡·네이버·G마켓의 공식 페이지가 아니며, 각 상품명·상표의 권리는 해당 권리자에게 있습니다.</p>
+    <p class="footMeta">마지막 갱신 <span id="footUpdated">-</span></p>
+  </footer>
+
+</main>
+
+<noscript>
+  <div class="wrap">
+    <p class="disclosure">이 페이지의 가격 비교는 JavaScript를 켜야 보입니다. 쿠팡 파트너스 · 네이버 쇼핑커넥트 · G마켓 큐레이터 — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.</p>
+  </div>
+</noscript>
+
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

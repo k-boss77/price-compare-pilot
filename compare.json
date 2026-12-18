@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-12-18T14:23:01+09:00",
+  "updated_date": "2026-12-18",
+  "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
+  "programs": [
+    "쿠팡 파트너스",
+    "네이버 쇼핑커넥트",
+    "G마켓 큐레이터"
+  ],
+  "items": [
+    {
+      "id": "nexover-humidifier",
+      "model": "넥소버 가습기",
+      "cheaper": "G마켓",
+      "cheaper_side": "sheet",
+      "cheaper_amount": 1740,
+      "savings_pct": 7.0,
+      "diff_sheet_minus_coupang": -1740,
+      "note": "쿠팡은 일반배송·무료배송, G마켓은 스타배송·1.5만원 이상 무료배송입니다.",
+      "cautions": [],
+      "offers": [
+        {
+          "kind": "sheet",
+          "platform": "G마켓",
+          "product_name": "넥소버 3.5L 무드등 가습기 NXH-721",
+          "price": 23160,
+          "shipping": "무료배송(1.5만원 이상)",
+          "checked_at": "2026-12-18",
+          "age_days": 0,
+          "link_type": "큐레이터",
+          "url": "https://link.gmarket.co.kr/gate/curator/Ye3QbIuo",
+          "status": "정상"
+        },
+        {
+          "kind": "coupang",
+          "platform": "쿠팡",
+          "product_name": "넥소버 초음파 가습기 통세척 저소음 상부급수 3.5리터",
+          "price": 24900,
+          "shipping": "일반배송 · 무료배송",
+          "checked_at": "2026-12-18",
+          "is_rocket": false,
+          "is_free_shipping": true,
+          "product_id": 7047804826,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7047804826&itemId=17445276862&vendorItemId=84613866913&traceid=V0-153-d7b5bd18ce7e259f&requestid=20261218142202070096442540&token=31850C%7CMIXED&pt=0&slot=4",
+          "match_type": "exact_keyword",
+          "match_label": "키워드 일치"
+        }
+      ]
+    },
+    {
+      "id": "aniclair-hot3",
+      "model": "애니클리어 HOT3",
+      "cheaper": "G마켓",
+      "cheaper_side": "sheet",
+      "cheaper_amount": 2000,
+      "savings_pct": 12.6,
+      "diff_sheet_minus_coupang": -2000,
+      "note": "쿠팡 비교 상품은 'HOT3' 명칭의 5,000mAh 손난로(15,900원)입니다.",
+      "cautions": [
+        "쿠팡 검색 결과에 '애니클리어' 브랜드의 HOT3가 없어, 같은 'HOT3' 명칭의 5,000mAh 손난로(브랜드 표기 없음)와 비교했습니다. 동일 상품인지 확인이 필요합니다.",
+        "G마켓 가격은 2026-12-15 쿠폰가 기준으로 확인일 경과 3일이 지나 현재가 재확인이 필요합니다."
+      ],
+      "offers": [
+        {
+          "kind": "sheet",
+          "platform": "G마켓",
+          "product_name": "애니클리어 HOT3 충전식 손난로 5,000mAh",
+          "price": 13900,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-15",
+          "age_days": 3,
+          "link_type": "큐레이터",
+          "url": "https://link.gmarket.co.kr/gate/curator/S65QbIuo",
+          "status": "정상"
+        },
+        {
+          "kind": "coupang",
+          "platform": "쿠팡",
+          "product_name": "크리스마스이벤트 충전식 휴대용 5000mAh 전기 USB 손난로 보조배터리 핸디워머 HOT3",
+          "price": 15900,
+          "shipping": "일반배송 · 무료배송",
+          "checked_at": "2026-12-18",
+          "is_rocket": false,
+          "is_free_shipping": true,
+          "product_id": 6215138666,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6215138666&itemId=12408581448&vendorItemId=79678051530&traceid=V0-153-97a43f206f07e31e&requestid=20261218142223080036244609&token=31850C%7CMIXED&pt=0&slot=6",
+          "match_type": "no_exact_brand_model",
+          "match_label": "브랜드 미확인"
+        }
+      ]
+    },
+    {
+      "id": "vibr-v25000",
+      "model": "비브르 V25000",
+      "cheaper": "쿠팡",
+      "cheaper_side": "coupang",
+      "cheaper_amount": 7900,
+      "savings_pct": 5.7,
+      "diff_sheet_minus_coupang": 7900,
+      "note": "쿠팡 최저가는 로켓배송(131,100원)이며 배송비가 별도입니다.",
+      "cautions": [
+        "네이버 배송 조건은 아직 확인되지 않았습니다(확인 필요)."
+      ],
+      "offers": [
+        {
+          "kind": "sheet",
+          "platform": "네이버",
+          "product_name": "비브르 무선 스틱 청소기 BLDC V25000",
+          "price": 139000,
+          "shipping": "확인 필요",
+          "checked_at": "2026-12-18",
+          "age_days": 0,
+          "link_type": "쇼핑커넥트",
+          "url": "https://brandconnect.naver.com/affiliates/1029138564515488?channelProductNo=8134266455&ac=b_ed",
+          "status": "정상"
+        },
+        {
+          "kind": "coupang",
+          "platform": "쿠팡",
+          "product_name": "최신형 비브르 무선 스틱 청소기 BLDC 흡입력 좋은 진공 청소기 + 다양한 구성품 V25000",
+          "price": 131100,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-18",
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "product_id": 7706232248,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7706232248&itemId=20645329542&vendorItemId=88421220703&traceid=V0-153-ee90934a4efc9536&requestid=20261218142205402055871254&token=31850C%7CGM&pt=0&slot=5",
+          "match_type": "exact_model",
+          "match_label": "모델명 일치"
+        }
+      ]
+    },
+    {
+      "id": "iroom-jetclean",
+      "model": "아이룸 차이슨",
+      "cheaper": "네이버",
+      "cheaper_side": "sheet",
+      "cheaper_amount": 10100,
+      "savings_pct": 8.5,
+      "diff_sheet_minus_coupang": -10100,
+      "note": "쿠팡 제트클린은 일반배송·배송비 별도(119,000원)입니다.",
+      "cautions": [
+        "네이버 배송 조건은 아직 확인되지 않았습니다(확인 필요)."
+      ],
+      "offers": [
+        {
+          "kind": "sheet",
+          "platform": "네이버",
+          "product_name": "아이룸 차이슨 제트클린 무선청소기",
+          "price": 108900,
+          "shipping": "확인 필요",
+          "checked_at": "2026-12-18",
+          "age_days": 0,
+          "link_type": "쇼핑커넥트",
+          "url": "https://brandconnect.naver.com/affiliates/1029138409643008?channelProductNo=10504251609&ac=b_ed",
+          "status": "정상"
+        },
+        {
+          "kind": "coupang",
+          "platform": "쿠팡",
+          "product_name": "아이룸 차이슨 무선청소기 BLDC 핸디 스틱 진공 청소기, 제트클린, 실버",
+          "price": 119000,
+          "shipping": "일반배송 · 배송비 별도",
+          "checked_at": "2026-12-18",
+          "is_rocket": false,
+          "is_free_shipping": false,
+          "product_id": 9371495057,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9371495057&itemId=27815255378&vendorItemId=94783502752&traceid=V0-153-2196b57063aff169&clickBeacon=f7a99c90-faa2-11f1-a7bb-a97e49621e85%7E3&requestid=20261218142207086211384235&token=31850C%7CMIXED&pt=1&slot=4",
+          "match_type": "exact_model",
+          "match_label": "모델명 일치"
+        }
+      ]
+    }
+  ]
+}
