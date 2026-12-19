@@ -13,6 +13,7 @@
     cat: 'all',
     dropOnly: false,
     watchOnly: false,
+    sort: 'low',
     lastFocus: null
   };
 
@@ -41,6 +42,13 @@
   var requestBannerTitleEl = $('requestBannerTitle');
   var requestBannerTextEl = $('requestBannerText');
   var basisNoteEl = $('basisNote');
+  var updatedChipEl = $('updatedChip');
+  var heroUpdatedEl = $('heroUpdated');
+  var quickReqFormEl = $('quickReqForm');
+  var quickReqNameEl = $('quickReqName');
+
+  var detailSheetEl = $('detailSheet');
+  var detailBodyEl = $('detailBody');
 
   var goSheetEl = $('goSheet');
   var goBodyEl = $('goBody');
@@ -85,6 +93,15 @@
     var date = s.slice(0, 10);
     var time = s.length >= 16 ? s.slice(11, 16) : '';
     return time ? date + ' ' + time : date;
+  }
+
+  function chipStamp(iso) {
+    if (!iso) return '';
+    var s = String(iso);
+    var date = s.slice(5, 10);
+    var time = s.length >= 16 ? s.slice(11, 16) : '';
+    if (!date) return '';
+    return time ? date + ' ' + time + ' 갱신' : date + ' 갱신';
   }
 
   function hasPrice(offer) {
@@ -206,56 +223,59 @@
       var gap = offer.price - winner.price;
       if (gap > 0) out.push('<span class="tagMuted">+' + esc(won(gap)) + '</span>');
     }
-    return out.length ? '<div class="offerBadges">' + out.join('') + '</div>' : '';
+    return out.length ? '<span class="mBadges offerBadges">' + out.join('') + '</span>' : '';
   }
 
-  function offerMetaHtml(offer) {
-    var parts = [];
-    if (offer.checked_at) parts.push('확인 ' + esc(offer.checked_at));
+  function metaHtml(offer) {
+    var parts = ['확인 ' + esc(offer.checked_at || '-')];
     if (offer.kind === 'direct') parts.push('수수료 없음');
     else if (programLabel(offer)) parts.push('<span class="prog">' + esc(programLabel(offer)) + '</span>');
-    return '<p class="offerMeta">' + parts.join(' · ') + '</p>';
+    return parts.join(' · ');
   }
 
-  function buyLabel(offer) {
-    if (offer.kind === 'direct') return offer.platform_label + '에서 가격 확인 →';
-    return offer.platform_label + '에서 보기 →';
+  function winnerPrice(item) {
+    if (typeof item.cheaper_price === 'number' && isFinite(item.cheaper_price)) return item.cheaper_price;
+    var active = (item.offers || []).filter(hasPrice).sort(function (a, b) { return a.price - b.price; });
+    return active.length ? active[0].price : Infinity;
   }
 
-  function activeOfferHtml(offer, item, winner) {
+  function miniRowActiveHtml(offer, item, winner) {
     var isWin = winner && offer.platform === winner.platform;
-    var cls = 'offer' + (isWin ? ' is-win' : '') + (offer.kind === 'direct' ? ' is-direct' : ' is-affiliate');
     var go = resolveGo(offer);
-    var btn = go
-      ? '<button class="buy' + (offer.kind === 'direct' ? ' buyDirect' : '') + '" type="button" data-go="' + esc(item.id + ':' + offer.platform) + '" aria-label="' + esc(offer.platform_label + ' 이동 안내와 몰별 가격 보기') + '">' + esc(buyLabel(offer)) + '</button>'
-      : '<button class="buy buyOff" type="button" disabled>연결 준비 중</button>';
+    var inner = '' +
+      '<span class="mTop">' +
+        '<span class="plat plat-' + esc(offer.platform) + '">' + esc(offer.platform_label) + '</span>' +
+        '<span class="mPrice">' + esc(won(offer.price)) + '</span>' +
+        (isWin ? '<span class="lowBadge">최저가</span>' : '') +
+        '<span class="mGo" aria-hidden="true">보기 →</span>' +
+      '</span>' +
+      '<span class="mShip">' + esc(offer.shipping || '배송 조건 확인 중') + '</span>' +
+      '<span class="mMetaRow"><span class="mMeta">' + metaHtml(offer) + '</span>' + badgesHtml(offer, winner) + '</span>';
 
-    return '' +
-      '<div class="' + cls + '" data-platform="' + esc(offer.platform) + '">' +
-        '<div class="offerTop">' +
-          '<span class="plat plat-' + esc(offer.platform) + '">' + esc(offer.platform_label) + '</span>' +
-          (isWin ? '<span class="lowTag">최저가</span>' : '') +
+    if (!go) {
+      return '<li class="mRow is-off' + (isWin ? ' is-win' : '') + '" data-platform="' + esc(offer.platform) + '">' +
+        '<div class="mRowStatic">' + inner +
+          '<span class="mOffNote">연결 준비 중</span>' +
         '</div>' +
-        '<p class="price">' + esc(won(offer.price)) + '</p>' +
-        '<p class="ship">' + esc(offer.shipping || '배송 조건 확인 중') + '</p>' +
-        offerMetaHtml(offer) +
-        badgesHtml(offer, winner) +
-        btn +
-      '</div>';
+      '</li>';
+    }
+    return '<li class="mRow' + (isWin ? ' is-win' : '') + '" data-platform="' + esc(offer.platform) + '">' +
+      '<button class="mRowBtn" type="button" data-go="' + esc(item.id + ':' + offer.platform) + '" aria-label="' + esc(offer.platform_label + ' ' + won(offer.price) + ' · 이동 안내 보기') + '">' + inner + '</button>' +
+    '</li>';
   }
 
-  /* 비활성(미등록·승인 대기) 플랫폼은 카드에서 큰 빈 칸 대신 약한 한 줄로 표시 */
-  function inactiveStripHtml(inactive) {
-    if (!inactive.length) return '';
-    var items = inactive.map(function (o) {
-      var isPending = o.status === 'pending';
-      var text = isPending ? '가격 확인 중 · 제휴 승인 대기' : '가격 미등록';
-      return '<span class="offSlot" data-platform="' + esc(o.platform) + '">' +
-        '<span class="plat plat-' + esc(o.platform) + '">' + esc(o.platform_label) + '</span>' +
-        '<span class="offSlotText">' + esc(text) + '</span>' +
-      '</span>';
-    }).join('');
-    return '<p class="offSlots" aria-label="가격 준비 중인 플랫폼">' + items + '</p>';
+  function miniRowInactiveHtml(offer) {
+    var isPending = offer.status === 'pending';
+    var note = isPending ? '승인 대기' : '가격 미등록';
+    return '<li class="mRow is-off" data-platform="' + esc(offer.platform) + '">' +
+      '<div class="mRowStatic">' +
+        '<span class="mTop">' +
+          '<span class="plat plat-' + esc(offer.platform) + '">' + esc(offer.platform_label) + '</span>' +
+          '<span class="mOffStatus">준비 중</span>' +
+          '<span class="mOffNote">' + esc(note) + '</span>' +
+        '</span>' +
+      '</div>' +
+    '</li>';
   }
 
   function cardHtml(item, index) {
@@ -272,7 +292,8 @@
     var idx = index + 1 < 10 ? '0' + (index + 1) : String(index + 1);
     var watched = isWatched(item.id);
 
-    var offersHtml = active.map(function (o) { return activeOfferHtml(o, item, winner); }).join('');
+    var rowsHtml = active.map(function (o) { return miniRowActiveHtml(o, item, winner); }).join('') +
+      inactive.map(miniRowInactiveHtml).join('');
 
     var cautions = (item.cautions || []).map(function (text) {
       return '<li><span class="cMark" aria-hidden="true">!</span><span>' + esc(text) + '</span></li>';
@@ -292,6 +313,12 @@
         (isFinite(Number(item.savings_pct)) ? ' <span class="savePct">' + Number(item.savings_pct).toFixed(1).replace(/\.0$/, '') + '% 절약</span>' : '')
       : '오늘 확인된 최저가예요';
 
+    var winGo = resolveGo(winner);
+    var winBtn = winGo
+      ? '<button class="btn btnWinning" type="button" data-go-best="' + esc(item.id + ':' + winner.platform) + '">최저가 보러 가기 <span aria-hidden="true">→</span></button>'
+      : '';
+    var detailBtn = '<button class="btn btnGhost btnDetail" type="button" data-detail="' + esc(item.id) + '">상세 보기</button>';
+
     return '' +
       '<article class="card" data-id="' + esc(item.id) + '" data-cat="' + esc(item.category_key || '') + '">' +
         '<header class="cardHead">' +
@@ -305,13 +332,15 @@
         '</header>' +
         '<div class="verdict">' +
           '<div class="verdictMain">' +
-            '<span class="verdictPlat">' + esc(item.cheaper) + '</span>' +
+            '<span class="lowBadge">최저가</span>' +
+            '<span class="verdictPlat plat plat-' + esc(winner.platform) + '">' + esc(item.cheaper || winner.platform_label) + '</span>' +
             '<span class="verdictPrice">' + esc(won(winner.price)) + '</span>' +
           '</div>' +
           '<p class="verdictSub">' + amountHtml + '</p>' +
         '</div>' +
-        '<div class="offers">' + offersHtml + '</div>' +
-        inactiveStripHtml(inactive) +
+        '<p class="miniTitle"><span class="miniTitleMain">몰별 가격</span><span class="miniTitleSub">' + active.length + '곳 확인' + (inactive.length ? ' · ' + inactive.length + '곳 준비 중' : '') + '</span></p>' +
+        '<ul class="miniTable" aria-label="몰별 가격 미니표">' + rowsHtml + '</ul>' +
+        '<div class="cardCtas">' + winBtn + detailBtn + '</div>' +
         (item.note ? '<p class="note">' + esc(item.note) + '</p>' : '') +
         cautionsHtml +
         '<details class="more">' +
@@ -333,6 +362,10 @@
     itemCountEl.textContent = String(items.length);
     maxSavingEl.textContent = won(totalSaving);
     updatedAtEl.textContent = (state.data && state.data.updated_date) || stamp(state.data && state.data.generated_at);
+    var genIso = state.data && state.data.generated_at;
+    var chipText = chipStamp(genIso) || ((state.data && state.data.updated_date) || '-') + ' 갱신';
+    if (updatedChipEl) updatedChipEl.textContent = chipText;
+    if (heroUpdatedEl) heroUpdatedEl.textContent = chipText;
     if (footUpdatedEl) footUpdatedEl.textContent = stamp(state.data && state.data.generated_at) + ' (KST)';
     if (basisNoteEl) basisNoteEl.textContent = '24시간 배치 갱신 기준 · 각 몰 확인일 표기 · 배송비·쿠폰 미반영';
 
@@ -363,6 +396,11 @@
       watchFilterEl.setAttribute('aria-pressed', state.watchOnly ? 'true' : 'false');
       watchFilterEl.classList.toggle('is-active', state.watchOnly);
     }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sort]'), function (btn) {
+      var on = (btn.getAttribute('data-sort') || 'low') === state.sort;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-active', on);
+    });
   }
 
   function renderCards() {
@@ -371,6 +409,14 @@
       if (state.dropOnly && !itemHasDrop(it)) return false;
       if (state.watchOnly && !isWatched(it.id)) return false;
       return true;
+    });
+
+    list = list.slice().sort(function (a, b) {
+      if (state.sort === 'save') {
+        var diff = (Number(b.cheaper_amount) || 0) - (Number(a.cheaper_amount) || 0);
+        if (diff) return diff;
+      }
+      return winnerPrice(a) - winnerPrice(b);
     });
 
     if (!list.length) {
@@ -433,7 +479,7 @@
 
     var head = '<div class="dRowHead">' +
       '<span class="plat plat-' + esc(offer.platform) + '">' + esc(offer.platform_label) + '</span>' +
-      (isWin ? '<span class="lowTag">최저가</span>' : '') +
+      (isWin ? '<span class="lowBadge">최저가</span>' : '') +
       (isSel ? '<span class="dPick">선택</span>' : '') +
     '</div>';
 
@@ -459,6 +505,47 @@
       '<p class="dMeta">확인 ' + esc(offer.checked_at || '-') + ' · ' + esc(programLabel(offer)) + '</p>' +
       badgesHtml(offer, winner) +
     '</li>';
+  }
+
+  function openDetailSheet(itemId) {
+    var item = findItem(itemId);
+    if (!item) return;
+    var offers = item.offers || [];
+    var active = offers.filter(hasPrice).sort(function (a, b) { return a.price - b.price; });
+    if (!active.length) return;
+    var winner = active[0];
+
+    var ordered = offers.slice().sort(function (a, b) {
+      if (hasPrice(a) && hasPrice(b)) return a.price - b.price;
+      if (hasPrice(a)) return -1;
+      if (hasPrice(b)) return 1;
+      return PLATFORMS_ORDER.indexOf(a.platform) - PLATFORMS_ORDER.indexOf(b.platform);
+    });
+    var rowsHtml = ordered.map(function (o) { return detailRowHtml(o, item, winner, null); }).join('');
+
+    var saveText = item.cheaper_amount > 0
+      ? '<b>' + esc(won(item.cheaper_amount)) + '</b> 절약 (' + Number(item.savings_pct).toFixed(1).replace(/\.0$/, '') + '%)'
+      : '단일 최저가';
+    var verdictLine = '<p class="dSummary">최저가 <b>' + esc(item.cheaper) + ' ' + esc(won(winner.price)) + '</b>' +
+      (item.cheaper_amount > 0 ? ' · ' + saveText : '') + '</p>';
+
+    detailBodyEl.innerHTML =
+      '<div class="detailTop">' +
+        '<p class="detailCat">' + esc(item.category_label || '상품') + '</p>' +
+        '<h2 class="detailModel" id="detailSheetTitle">' + esc(item.model) + '</h2>' +
+        (item.subname ? '<p class="detailSub">' + esc(item.subname) + '</p>' : '') +
+        verdictLine +
+        '<p class="detailBasis">24시간 배치 갱신 기준 · 가격 확인일과 배송비 포함 여부를 몰별로 표시해요</p>' +
+      '</div>' +
+      '<div class="dSec">' +
+        '<h3 class="dSecTitle">몰별 가격 비교 <span class="dSecHint">' + active.length + '개 몰 확인됨</span></h3>' +
+        '<ul class="dRows">' + rowsHtml + '</ul>' +
+      '</div>' +
+      '<p class="goHint">몰을 고르면 외부 이동 안내가 열려요 · 가격은 이동한 페이지에서 최종 확인하세요</p>';
+
+    openLayer(detailSheetEl);
+    var detailSheetInner = detailSheetEl.querySelector('.sheet');
+    if (detailSheetInner) detailSheetInner.scrollTop = 0;
   }
 
   function openGoSheet(itemId, platform) {
@@ -562,7 +649,7 @@
   function closeLayer(layerEl) {
     if (layerEl.hidden) return;
     layerEl.hidden = true;
-    if (goSheetEl.hidden && reqModalEl.hidden) {
+    if (goSheetEl.hidden && reqModalEl.hidden && detailSheetEl.hidden) {
       document.body.classList.remove('no-scroll');
       if (state.lastFocus && typeof state.lastFocus.focus === 'function') {
         try { state.lastFocus.focus(); } catch (e) { /* ignore */ }
@@ -608,11 +695,12 @@
     }).join('');
   }
 
-  function openRequestModal() {
+  function openRequestModal(prefill) {
     reqFormEl.hidden = false;
     reqDoneEl.hidden = true;
     reqErrorEl.hidden = true;
     reqErrorEl.textContent = '';
+    if (typeof prefill === 'string' && prefill) reqNameEl.value = prefill.slice(0, 80);
     renderRequests();
     openLayer(reqModalEl);
     window.setTimeout(function () { try { reqNameEl.focus(); } catch (e) {} }, 60);
@@ -676,15 +764,22 @@
 
   /* ── 이벤트 연결 ───────────────────────────────────── */
   function handleGoClick(ev) {
-    var btn = ev.target.closest ? ev.target.closest('[data-go]') : null;
+    var btn = ev.target.closest ? ev.target.closest('[data-go],[data-go-best]') : null;
     if (!btn) return;
-    var parts = String(btn.getAttribute('data-go') || '').split(':');
+    var val = btn.getAttribute('data-go') || btn.getAttribute('data-go-best') || '';
+    var parts = String(val).split(':');
     if (parts.length !== 2) return;
     openGoSheet(parts[0], parts[1]);
   }
 
   cardsEl.addEventListener('click', handleGoClick);
   goBodyEl.addEventListener('click', handleGoClick);
+  detailBodyEl.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-go]') : null;
+    if (!btn) return;
+    closeLayer(detailSheetEl);
+    handleGoClick(ev);
+  });
 
   cardsEl.addEventListener('click', function (ev) {
     var w = ev.target.closest ? ev.target.closest('[data-watch]') : null;
@@ -714,6 +809,23 @@
     });
   }
 
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sort]'), function (btn) {
+    btn.addEventListener('click', function () {
+      state.sort = btn.getAttribute('data-sort') || 'low';
+      renderFilters();
+      renderCards();
+    });
+  });
+
+  if (quickReqFormEl) {
+    quickReqFormEl.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var prefill = quickReqNameEl ? quickReqNameEl.value.trim() : '';
+      if (quickReqNameEl) quickReqNameEl.value = '';
+      openRequestModal(prefill);
+    });
+  }
+
   resetFilterEl.addEventListener('click', function () {
     state.cat = 'all';
     state.dropOnly = false;
@@ -726,8 +838,11 @@
     var t = ev.target;
     if (!t || !t.closest) return;
     if (t.closest('[data-close-sheet]')) { closeLayer(goSheetEl); return; }
+    if (t.closest('[data-close-detail]')) { closeLayer(detailSheetEl); return; }
     if (t.closest('[data-close-request]')) { closeLayer(reqModalEl); return; }
     if (t.closest('[data-open-request]')) { openRequestModal(); return; }
+    var detailBtn = t.closest('[data-detail]');
+    if (detailBtn) { openDetailSheet(detailBtn.getAttribute('data-detail')); return; }
     var del = t.closest('[data-del-req]');
     if (del) {
       var id = del.getAttribute('data-del-req');
@@ -740,6 +855,7 @@
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape') {
       if (!goSheetEl.hidden) closeLayer(goSheetEl);
+      if (!detailSheetEl.hidden) closeLayer(detailSheetEl);
       if (!reqModalEl.hidden) closeLayer(reqModalEl);
     }
   });
