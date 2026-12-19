@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>소소템 가격비교 — 쿠팡·G마켓·네이버·11번가 최저가</title>
-<meta name="description" content="같은 상품을 쿠팡·G마켓·네이버·11번가에서 나란히 비교하고, 가장 저렴한 곳과 절약 금액을 한눈에 확인하세요.">
+<meta name="description" content="생활용품·주방용품·가전·디지털 상품을 쿠팡·G마켓·네이버·11번가에서 나란히 비교하고, 가장 저렴한 곳과 절약 금액을 한눈에 확인하세요.">
 <meta name="theme-color" content="#FFF9F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23FFC93C'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23191F28' font-family='Arial,sans-serif' font-weight='700'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -54,7 +54,7 @@
     <div class="summarySide">
       <p class="summarySub" id="dropSummary">가격 변동 없음</p>
       <ul id="winCounts" class="winCounts"></ul>
-      <p class="basisNote" id="basisNote">쿠팡 하루 3회(08·13·19시) 자동 갱신 · 비로그인 기준가 · 로그인·멤버십·쿠폰 시 실제 할인가 상이할 수 있음</p>
+      <p class="basisNote" id="basisNote">쿠팡 하루 3회(08·13·19시) 자동 갱신 · G마켓·네이버는 확인일 기준(3일 지나면 재확인 필요) · 비로그인 기준가 · 로그인·멤버십·쿠폰 시 실제 할인가 상이할 수 있음</p>
     </div>
   </section>
 
@@ -63,16 +63,19 @@
     <button id="dropFilter" class="chip chipDrop" type="button" aria-pressed="false">▼ 가격 하락 <span id="dropCount" class="chipNum">0</span></button>
     <button id="watchFilter" class="chip chipWatch" type="button" aria-pressed="false">★ 관심 상품 <span id="watchCount" class="chipNum">0</span></button>
     <div class="sortGroup" role="group" aria-label="정렬">
-      <button class="chip chipSort is-active" type="button" data-sort="low" aria-pressed="true">최저가순</button>
-      <button class="chip chipSort" type="button" data-sort="save" aria-pressed="false">절약순</button>
+      <button class="chip chipSort is-active" type="button" data-sort="rank" aria-pressed="true">인기(선별)순</button>
+      <button class="chip chipSort" type="button" data-sort="low" aria-pressed="false">최저가순</button>
+      <button class="chip chipSort" type="button" data-sort="save" aria-pressed="false">절약액순</button>
+      <button class="chip chipSort" type="button" data-sort="drop" aria-pressed="false">하락률순</button>
     </div>
   </nav>
 
   <section id="compare" class="compare" aria-label="상품별 가격 비교">
     <p id="status" class="status" role="status" aria-live="polite">가격 데이터를 불러오는 중…</p>
     <div id="cards" class="cards"></div>
+    <button class="btn btnGhost moreBtn" type="button" id="moreBtn" hidden>더 보기</button>
     <div id="emptyFilter" class="empty" hidden>
-      <p class="emptyTitle">조건에 맞는 상품이 없어요</p>
+      <p class="emptyTitle" id="emptyTitle">조건에 맞는 상품이 없어요</p>
       <p class="emptySub" id="emptySub">다른 카테고리나 필터를 선택해 보세요.</p>
       <button class="btn btnGhost" type="button" id="resetFilter">전체 상품 보기</button>
     </div>
@@ -113,7 +116,7 @@
   <div class="backdrop" data-close-detail></div>
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailSheetTitle" tabindex="-1">
     <div class="sheetGrab" aria-hidden="true"></div>
-    <button class="sheetClose" type="button" data-close-detail aria-label="닫기">✕</button>
+    <button class="sheetClose" type="button" data-close-detail aria-label="닫기"><svg class="closeIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <div id="detailBody" class="sheetBody"></div>
   </section>
 </div>
@@ -123,7 +126,7 @@
   <div class="backdrop" data-close-sheet></div>
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="goTitle" tabindex="-1">
     <div class="sheetGrab" aria-hidden="true"></div>
-    <button class="sheetClose" type="button" data-close-sheet aria-label="닫기">✕</button>
+    <button class="sheetClose" type="button" data-close-sheet aria-label="닫기"><svg class="closeIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <div id="goBody" class="sheetBody"></div>
   </section>
 </div>
@@ -133,7 +136,7 @@
   <div class="backdrop" data-close-request></div>
   <section class="sheet sheetTall" role="dialog" aria-modal="true" aria-labelledby="reqTitle" tabindex="-1">
     <div class="sheetGrab" aria-hidden="true"></div>
-    <button class="sheetClose" type="button" data-close-request aria-label="닫기">✕</button>
+    <button class="sheetClose" type="button" data-close-request aria-label="닫기"><svg class="closeIcon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <div class="sheetBody">
       <div class="reqHead">
         <h2 id="reqTitle">이 상품 찾아줘요</h2>
@@ -181,6 +184,6 @@
   </div>
 </noscript>
 
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
