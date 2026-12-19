@@ -1,65 +1,150 @@
-# 최저가 비교 파일럿 — 쿠팡·네이버·G마켓
+# 소소템 가격비교 — 쿠팡·G마켓·네이버·11번가 최저가 비교
 
-같은 상품의 가격을 **쿠팡 · 네이버 · G마켓**에서 나란히 비교하는 개인 제휴형 가격비교 파일럿 웹앱입니다.
+같은 상품의 가격을 **쿠팡 · G마켓 · 네이버 · 11번가** 4개 몰에서 나란히 비교하는 개인 제휴형 가격비교 웹앱입니다.
 
 - 라이브: **https://price-compare-pilot.vercel.app/**
 - 저장소: `k-boss77/price-compare-pilot` (Public) → Vercel 프로젝트 `price-compare-pilot` (k-boss77 · Hobby)
-- 정적 사이트(순수 HTML/CSS/JS) — 빌드 없음
-- Vercel 프로젝트와 GitHub `main` 브랜치가 연결되어 있어, 이 저장소에 푸시하면 자동으로 재배포됩니다.
+- 정적 사이트(순수 HTML/CSS/JS) — 빌드 없음. `main` 브랜치에 푸시하면 Vercel이 자동 재배포합니다.
 
 ## 파일 구성
 
 | 경로 | 설명 |
 | --- | --- |
-| `index.html` | 페이지 뼈대 (헤더 · 대가성 고지 · 비교 카드 영역 · 푸터) |
-| `styles.css` | 모바일 퍼스트 카드형 스타일 (라이트/다크 모드 대응) |
-| `app.js` | `data/compare.json`을 읽어 상품 카드 렌더 |
-| `data/compare.json` | 비교 데이터 — 이 파일만 교체하면 내용이 갱신됩니다 |
+| `index.html` | 페이지 뼈대 (헤더 · 대가성 고지 · 요약 · 필터 · 카드 · 요청 모달 · 상세/이동 안내 바텀시트) |
+| `styles.css` | 토스 인앱 스타일 모바일 우선 UI (라이트/다크 모드, 바텀시트) |
+| `app.js` | `data/compare.json`을 읽어 4사 비교 카드·상세시트·요청 메모·관심 상품 렌더 |
+| `data/compare.json` | 비교 데이터 (schema_version 2) — 이 파일만 교체/갱신하면 내용이 바뀝니다 |
+| `fetch_prices.py` | 24시간 배치 가격 갱신 스크립트 (쿠팡 API + 수동 확인가 파일) |
 | `robots.txt` | 전체 허용 |
 
-## 데이터 갱신 방법
+## 링크 구조 (4사 통합)
 
-`data/compare.json`의 구조는 아래와 같습니다. 시트(수익링크 관리표)가 갱신되면 이 파일만 새 데이터로 교체해 커밋하면 Vercel이 자동 재배포합니다.
+| 몰 | 방식 | 링크 |
+| --- | --- | --- |
+| 쿠팡 | 쿠팡 파트너스 API 딥링크 유지 | `https://link.coupang.com/re/AFFSDP?...&lptag=AF3372225...` |
+| G마켓 | **링크프라이스 딥링크 자동 생성** | `https://newtip.net/click.php?m=gmarket&a=A100712343&l=9999&l_cd1=3&l_cd2=0&tu=<encodeURIComponent(상품URL)>` |
+| 네이버 | **수익 없음 · 가격 확인용 다이렉트 링크** (쇼핑커넥트는 블로그 전용) | `https://search.shopping.naver.com/catalog/...` 등 순수 상품/가격 페이지 |
+| 11번가 | **링크프라이스 수동승인 대기** | 승인 후 `data.linkprice.merchants["11st"]`에 `code`·`approved`만 채우면 같은 함수로 자동 생성 |
+
+- G마켓 : `data/compare.json`의 `offers[].target_url`(상품 URL)만 저장하고, 앱(`app.js`의 `buildLinkpriceUrl`)이 링크프라이스 딥링크를 만듭니다.
+- 11번가 승인 후: `data/compare.json`의
+  `linkprice.merchants["11st"] = {"code": "<머천트코드>", "label": "11번가", "approved": true}` 로 바꾸고,
+  해당 상품 `offers[]`의 11번가 항목에 `price`·`target_url`을 넣으면 카드·상세시트에 자동으로 표시되고 딥링크가 생성됩니다.
+
+## 토스 인앱(앱인토스) 외부 링크 2조건 대응
+
+1. **외부 웹페이지 이동 안내** — 몰 버튼을 누르면 바로 이동하지 않고, 상세 바텀시트에서 몰별 가격표(가격·배송비 포함 여부·확인일·하락 여부·최저가 차액)를 먼저 보여준 뒤 `"○○으로 이동합니다" + "지금 보고 있는 페이지를 떠나 ○○(외부 웹페이지)로 이동합니다"` 안내 뒤 이동 버튼을 제공합니다.
+2. **제휴 수수료 고지** — 제휴(쿠팡 파트너스·링크프라이스) 이동 시트에 `"이 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다"` 문구를 함께 표시합니다. 네이버 다이렉트 링크는 `"제휴 링크 아님 (가격 확인용)"`으로 구분해 표시합니다.
+
+## 앱 내 완결 기능
+
+- **4사 비교 + 최저가 계산**: 최저가 몰 자동 강조, `최대 42,840원 절약` 요약, 카드별 `N원 더 저렴해요 · N% 절약`.
+- **몰별 가격 상세 바텀시트**: 가격·배송 조건·배송비 포함 여부(포함(무료)/조건부 무료/별도/확인 필요)·확인일·직전 확인 대비 하락/상승·최저가 차액 표시.
+- **필터**: 카테고리(전체/가습기/손난로/무선청소기), `▼ 가격 하락`, `★ 관심 상품`.
+- **관심 상품 찜**: 카드의 `☆ 관심` 토글 → `localStorage(pcp_watch_v1)` 저장, 새로고침 후에도 유지.
+- **비교 요청하기**: 상단·하단 버튼 → 상품명·참고 링크 메모. 현재는 `localStorage(pcp_requests_v1)`에 "이 기기에서만" 저장되며, 화면·안내 문구에 운영자 접수(폼 연동) 전임을 명시합니다. `data/compare.json`의 `request_form_url`에 Google Forms 등 `https://` 주소를 넣으면 완료 화면에 "외부 접수 폼으로도 보내기" 버튼이 나타납니다.
+- **가격 기준 명시**: `24시간 배치 갱신 기준`, 각 몰 `확인 YYYY-MM-DD` 표기. 실시간 가격과 혼동되지 않게 안내합니다.
+
+## data/compare.json (schema_version 2)
 
 ```json
 {
-  "generated_at": "2026-12-18T14:23:01+09:00",
-  "updated_date": "2026-12-18",
+  "schema_version": 2,
+  "service": { "name": "소소템 가격비교", "tagline": "..." },
+  "generated_at": "2026-12-19T12:25:14+09:00",
+  "updated_date": "2026-12-19",
   "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
-  "programs": ["쿠팡 파트너스", "네이버 쇼핑커넥트", "G마켓 큐레이터"],
+  "programs": ["쿠팡 파트너스", "링크프라이스(G마켓)", "네이버(가격 확인용·제휴 아님)"],
+  "linkprice": {
+    "endpoint": "https://newtip.net/click.php",
+    "affiliate_code": "A100712343",
+    "l": "9999", "l_cd1": "3", "l_cd2": "0",
+    "merchants": {
+      "gmarket": { "code": "gmarket", "label": "G마켓", "approved": true },
+      "11st": { "code": null, "label": "11번가", "approved": false, "pending_note": "링크프라이스 수동승인 완료 후 연결돼요." }
+    }
+  },
+  "request_form_url": "",
+  "categories": [{ "key": "all", "label": "전체" }, "..."],
   "items": [
     {
-      "id": "nexover-humidifier",
-      "model": "넥소버 가습기",
-      "cheaper": "G마켓",
-      "cheaper_side": "sheet",
-      "cheaper_amount": 1740,
-      "savings_pct": 7.0,
-      "diff_sheet_minus_coupang": -1740,
-      "note": "...",
-      "cautions": ["..."],
+      "id": "nexover-humidifier", "model": "넥소버 가습기",
+      "category_key": "humidifier", "category_label": "가습기",
+      "cheaper": "G마켓", "cheaper_platform": "gmarket", "cheaper_price": 23160,
+      "cheaper_amount": 1740, "savings_pct": 7.0,
+      "price_drop": false, "price_change": false,
+      "cautions": [],
       "offers": [
-        { "kind": "sheet", "platform": "G마켓", "product_name": "...", "price": 23160,
-          "shipping": "무료배송(1.5만원 이상)", "checked_at": "2026-12-18", "link_type": "큐레이터",
-          "url": "https://link.gmarket.co.kr/gate/curator/...", "status": "정상" },
-        { "kind": "coupang", "platform": "쿠팡", "product_name": "...", "price": 24900,
-          "shipping": "일반배송 · 무료배송", "checked_at": "2026-12-18",
-          "is_rocket": false, "is_free_shipping": true, "product_id": 7047804826,
-          "url": "https://link.coupang.com/re/AFFSDP?...&lptag=AF3372225...",
-          "match_type": "exact_keyword", "match_label": "키워드 일치" }
+        { "platform": "coupang", "kind": "coupang", "price": 24900, "shipping": "일반배송 · 무료배송",
+          "checked_at": "2026-12-19", "status": "ok", "price_change": 0, "change_pct": 0,
+          "url": "https://link.coupang.com/re/AFFSDP?...&lptag=AF3372225...", "product_id": 7047804826 },
+        { "platform": "gmarket", "kind": "linkprice", "merchant": "gmarket", "price": 23160,
+          "shipping": "무료배송(1.5만원 이상)", "checked_at": "2026-12-18", "status": "ok",
+          "price_change": 0, "change_pct": 0,
+          "target_url": "https://item.gmarket.co.kr/Item?goodscode=2742313454" },
+        { "platform": "naver", "kind": "direct", "status": "untracked" },
+        { "platform": "11st", "kind": "linkprice", "merchant": "11st", "status": "pending" }
       ]
     }
   ]
 }
 ```
 
-- `offers[].kind`는 `sheet`(네이버·G마켓 수동 확인가 + 제휴 링크) 또는 `coupang`(쿠팡 파트너스 API 실시간 최저가 + `link.coupang.com` 딥링크, `lptag=AF3372225` 포함)
-- `cheaper_side`는 최저가 쪽(`sheet` 또는 `coupang`)이며 카드에서 초록색으로 강조됩니다.
-- `savings_pct`는 더 비싼 쪽 가격 대비 절약률입니다.
+- `offers[]`는 4개 슬롯(`coupang` · `gmarket` · `naver` · `11st`)을 항상 가집니다.
+- `status`: `ok`(정상) · `recheck`(재확인 필요) · `expired`(가격 미확인) · `changed`(상품 변경 · 재확인) · `pending`(승인 대기) · `untracked`(가격 미등록)
+
+## 24시간 배치 가격 갱신 (`fetch_prices.py`)
+
+```bash
+COUPANG_PARTNERS_ACCESS_KEY=... COUPANG_PARTNERS_SECRET_KEY=... \
+  python3 fetch_prices.py --data data/compare.json --manual manual_prices.json
+```
+
+- **쿠팡**: 쿠팡 파트너스 Search API로 상품을 다시 조회합니다.
+  - 저장된 `product_id`와 일치하는 상품만 갱신(오탐 방지).
+  - 같은 이름인데 `product_id`가 바뀌면 `changed`(상품 변경 · 재확인)로 표시하고 가격 하락 비교를 하지 않습니다.
+  - 검색 실패·일치 상품 없음 → **기존 가격 유지 + `recheck`(재확인 필요)**.
+- **G마켓·네이버(수동 확인가)**: `manual_prices.json`이 있으면 반영하고, 없거나 `checked_at`이 3일을 넘기면 기존 가격 유지 + `recheck`, 7일을 넘기면 `expired`.
+- 모든 가격 변경은 `prev_price` 대비 `price_change`·`change_pct`로 기록되며, `change_pct ≤ -15%`면 `deal_alert: true`(데일리 딜 소재 후보).
+- `--dry-run`으로 파일을 쓰지 않고 결과만 확인할 수 있습니다.
+
+`manual_prices.json` 예시:
+
+```json
+{
+  "nexover-humidifier": {
+    "gmarket": { "price": 23160, "checked_at": "2026-12-19", "shipping": "스타배송 · 1.5만원 이상 무료배송" }
+  }
+}
+```
+
+GitHub Actions 등으로 하루 1회 돌릴 때(참고용, 저장소 Secrets에 쿠팡 키 등록 필요):
+
+```yaml
+name: price-update
+on:
+  schedule: [{ cron: "0 0 * * *" }]   # 09:00 KST
+  workflow_dispatch:
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fetch_prices.py --data data/compare.json
+        env:
+          COUPANG_PARTNERS_ACCESS_KEY: ${{ secrets.COUPANG_PARTNERS_ACCESS_KEY }}
+          COUPANG_PARTNERS_SECRET_KEY: ${{ secrets.COUPANG_PARTNERS_SECRET_KEY }}
+      - run: |
+          git config user.name "price-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/compare.json
+          git diff --cached --quiet || git commit -m "chore: daily price update"
+          git push
+```
 
 ## 대가성 고지
 
-> 쿠팡 파트너스 · 네이버 쇼핑커넥트 · G마켓 큐레이터 — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.
+> 쿠팡 파트너스 · 링크프라이스(G마켓) · 네이버(가격 확인용·제휴 아님) — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다. 네이버 링크는 수수료가 없는 가격 확인용입니다.
 
 - 쿠팡 BI·공식 로고는 사용하지 않고 텍스트 표기만 사용합니다.
 - 추적 코드·분석 도구·외부 리소스는 넣지 않았습니다.

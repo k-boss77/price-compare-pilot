@@ -4,54 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>최저가 비교 파일럿 — 쿠팡·네이버·G마켓</title>
-<meta name="description" content="같은 상품의 가격을 쿠팡·네이버·G마켓에서 나란히 비교합니다. 더 저렴한 플랫폼과 차액, 배송 조건, 확인일을 한 화면에서 보고 바로 이동하세요.">
-<meta name="theme-color" content="#0b7a4b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b7a4b'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=1">
+<title>소소템 가격비교 — 쿠팡·G마켓·네이버·11번가 최저가</title>
+<meta name="description" content="같은 상품을 쿠팡·G마켓·네이버·11번가에서 나란히 비교하고, 가장 저렴한 곳과 절약 금액을 한눈에 확인하세요.">
+<meta name="theme-color" content="#3182f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182f6'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='700'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
+<a class="skipLink" href="#compare">본문으로 바로가기</a>
+
 <header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">3사 통합 가격 비교 · 파일럿</p>
-    <h1>같은 상품,<br><span>어디가 더 쌀까?</span></h1>
-    <p class="lede">쿠팡 · 네이버 · G마켓에 올라온 같은 상품의 가격을 한 화면에서 나란히 비교합니다. 지금 확인된 가격과 더 저렴한 플랫폼, 바로 이동할 수 있는 링크를 정리했어요.</p>
+  <div class="wrap heroInner">
+    <div class="heroTop">
+      <p class="brand"><span class="brandDot" aria-hidden="true"></span><span id="brandName">소소템 가격비교</span></p>
+      <button class="pillBtn" type="button" data-open-request>비교 요청하기</button>
+    </div>
+    <h1>같은 상품,<br><span>어디가 제일 쌀까요?</span></h1>
+    <p class="lede">쿠팡 · G마켓 · 네이버 · 11번가의 가격을 한 화면에서 비교하고, 가장 저렴한 곳으로 바로 이동하세요.</p>
   </div>
 </header>
 
 <main class="wrap">
 
-  <p class="disclosure" role="note"><strong class="discLabel">대가성 고지</strong>쿠팡 파트너스 · 네이버 쇼핑커넥트 · G마켓 큐레이터 — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.</p>
+  <p class="disclosure" role="note"><strong class="discLabel">대가성 고지</strong><span id="discTop">쿠팡 파트너스 · 링크프라이스(G마켓) — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다. 네이버 링크는 수수료가 없는 가격 확인용입니다.</span></p>
 
   <section id="summary" class="summary" aria-label="비교 요약" hidden>
-    <div class="summaryTop">
-      <p class="summaryTitle">오늘의 최저가</p>
+    <div class="summaryMain">
+      <p class="summaryLabel">오늘 최대 절약 가능</p>
+      <p class="summarySave"><b id="maxSaving">0원</b></p>
       <p class="summaryMeta"><b id="itemCount">0</b>개 상품 · <span id="updatedAt">-</span> 기준</p>
     </div>
-    <ul id="winCounts" class="winCounts"></ul>
+    <div class="summarySide">
+      <p class="summarySub" id="dropSummary">가격 변동 없음</p>
+      <ul id="winCounts" class="winCounts"></ul>
+      <p class="basisNote" id="basisNote">24시간 배치 갱신 기준 · 각 몰 확인일 표기</p>
+    </div>
   </section>
+
+  <nav class="filters" aria-label="상품 필터">
+    <div id="catChips" class="chips" role="tablist" aria-label="카테고리 필터"></div>
+    <button id="dropFilter" class="chip chipDrop" type="button" aria-pressed="false">▼ 가격 하락 <span id="dropCount" class="chipNum">0</span></button>
+    <button id="watchFilter" class="chip chipWatch" type="button" aria-pressed="false">★ 관심 상품 <span id="watchCount" class="chipNum">0</span></button>
+  </nav>
 
   <section id="compare" class="compare" aria-label="상품별 가격 비교">
     <p id="status" class="status" role="status" aria-live="polite">가격 데이터를 불러오는 중…</p>
     <div id="cards" class="cards"></div>
+    <div id="emptyFilter" class="empty" hidden>
+      <p class="emptyTitle">조건에 맞는 상품이 없어요</p>
+      <p class="emptySub" id="emptySub">다른 카테고리나 필터를 선택해 보세요.</p>
+      <button class="btn btnGhost" type="button" id="resetFilter">전체 상품 보기</button>
+    </div>
+  </section>
+
+  <section class="requestBanner" aria-label="비교 요청하기">
+    <p class="requestTitle" id="requestBannerTitle">찾는 상품이 없나요?</p>
+    <p class="requestSub" id="requestBannerText">상품명과 참고 링크를 이 기기에 메모해 두세요. 접수 폼 연동 후 운영자에게 전달돼요.</p>
+    <button class="btn btnPrimary" type="button" data-open-request>비교 요청하기</button>
   </section>
 
   <footer class="foot">
-    <p class="disclosure disclosureFoot" role="note"><strong class="discLabel">대가성 고지</strong>쿠팡 파트너스 · 네이버 쇼핑커넥트 · G마켓 큐레이터 — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.</p>
+    <p class="disclosure disclosureFoot" role="note"><strong class="discLabel">대가성 고지</strong><span id="discBottom">이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.</span></p>
     <p class="fine">가격은 각 플랫폼에서 확인한 시점 기준이며, 쿠폰·카드할인·배송비 등에 따라 실제 결제 금액과 다를 수 있어요. 가격은 예고 없이 변동될 수 있습니다.</p>
-    <p class="fine">이 페이지는 쿠팡·네이버·G마켓의 공식 페이지가 아니며, 각 상품명·상표의 권리는 해당 권리자에게 있습니다.</p>
+    <p class="fine">네이버 버튼은 제휴(수수료) 링크가 아닌 가격 확인용 순수 상품 페이지 링크입니다. 이 페이지는 쿠팡·G마켓·네이버·11번가의 공식 페이지가 아니며, 각 상품명·상표의 권리는 해당 권리자에게 있습니다.</p>
     <p class="footMeta">마지막 갱신 <span id="footUpdated">-</span></p>
   </footer>
 
 </main>
 
+<div class="stickyBar" id="stickyBar">
+  <button class="btn btnPrimary stickyBtn" type="button" data-open-request>찾는 상품이 없나요? 비교 요청하기</button>
+</div>
+
+<!-- 이동 안내 바텀시트 -->
+<div class="sheetRoot" id="goSheet" hidden>
+  <div class="backdrop" data-close-sheet></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="goTitle" tabindex="-1">
+    <div class="sheetGrab" aria-hidden="true"></div>
+    <button class="sheetClose" type="button" data-close-sheet aria-label="닫기">✕</button>
+    <div id="goBody" class="sheetBody"></div>
+  </section>
+</div>
+
+<!-- 비교 요청 모달 -->
+<div class="sheetRoot" id="reqModal" hidden>
+  <div class="backdrop" data-close-request></div>
+  <section class="sheet sheetTall" role="dialog" aria-modal="true" aria-labelledby="reqTitle" tabindex="-1">
+    <div class="sheetGrab" aria-hidden="true"></div>
+    <button class="sheetClose" type="button" data-close-request aria-label="닫기">✕</button>
+    <div class="sheetBody">
+      <div class="reqHead">
+        <h2 id="reqTitle">비교 요청하기</h2>
+        <p id="reqIntro">찾는 상품의 상품명과 참고 링크를 메모해 두세요. 지금은 <b>이 기기에만 저장</b>되고, 운영자 접수 폼 연동 후 전달되도록 준비 중이에요.</p>
+      </div>
+      <form id="reqForm" novalidate>
+        <label class="field" for="reqName">
+          <span class="fieldLabel">상품명 <em>*</em></span>
+          <input id="reqName" name="name" type="text" maxlength="80" autocomplete="off" required placeholder="예: 샤크 무선청소기 에보파워">
+        </label>
+        <label class="field" for="reqUrl">
+          <span class="fieldLabel">참고 링크 <span class="opt">선택</span></span>
+          <input id="reqUrl" name="url" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://... 상품 페이지 주소">
+        </label>
+        <p id="reqError" class="formError" role="alert" hidden></p>
+        <button class="btn btnPrimary btnBlock" id="reqSubmit" type="submit">이 기기에 요청 메모 저장</button>
+      </form>
+      <div id="reqDone" class="reqDone" hidden>
+        <p class="reqDoneTitle" id="reqDoneTitle">이 기기에 요청 메모를 저장했어요</p>
+        <p class="reqDoneSub" id="reqDoneSub">이 기기에만 저장된 메모예요. 운영자에게 자동 접수되지는 않으며, 접수 폼 연동 후 전달할 수 있어요.</p>
+        <div class="reqDoneActions">
+          <button class="btn btnGhost" type="button" id="reqAgain">다른 상품 요청하기</button>
+          <button class="btn btnPrimary" type="button" data-close-request>닫기</button>
+        </div>
+        <a class="btn btnGhost btnBlock" id="reqExternal" target="_blank" rel="noopener noreferrer" hidden>외부 접수 폼으로도 보내기</a>
+      </div>
+      <div id="reqListWrap" class="reqListWrap" hidden>
+        <h3 class="reqListTitle" id="reqListTitle">이 기기에 메모한 요청 <span id="reqCount" class="reqCount">0</span></h3>
+        <ul id="reqList" class="reqList"></ul>
+      </div>
+      <p class="reqNote" id="reqNote">메모는 이 브라우저에만 저장돼요. 운영자 접수(구글 폼·시트) 연동은 추후 연결 예정이에요.</p>
+    </div>
+  </section>
+</div>
+
 <noscript>
   <div class="wrap">
-    <p class="disclosure">이 페이지의 가격 비교는 JavaScript를 켜야 보입니다. 쿠팡 파트너스 · 네이버 쇼핑커넥트 · G마켓 큐레이터 — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.</p>
+    <p class="disclosure">이 페이지의 가격 비교는 JavaScript를 켜야 보입니다. 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.</p>
   </div>
 </noscript>
 
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>
