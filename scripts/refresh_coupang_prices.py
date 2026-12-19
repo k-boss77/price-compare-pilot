@@ -121,6 +121,36 @@ def norm_name(name):
     return "".join(str(name or "").lower().split())
 
 
+def pick_same_pid(same, offer):
+    """같은 product_id 가 여러 건(옵션·판매자별 가격 상이)일 때 지금 보고 있는 옵션을 고른다.
+
+    규칙
+      1) 기존 offer.product_name 과 정규화 이름이 정확히 같은 후보 (여럿이면 그 안에서)
+      2) 현재 offer.price 와 가장 가까운 가격
+      3) 그래도 같으면 먼저 나온 후보
+    -> 옵션이 다른 값(예: 1개 8,050원 vs 5개 34,450원)으로 가격이 튀는 것을 막는다.
+    """
+    if len(same) == 1:
+        return same[0]
+    group = same
+    old_name = norm_name(offer.get("product_name"))
+    if old_name:
+        exact = [p for p in same if norm_name(p.get("productName")) == old_name]
+        if exact:
+            group = exact
+    if len(group) == 1:
+        return group[0]
+    old_price = offer.get("price")
+    if isinstance(old_price, (int, float)):
+        def gap(p):
+            try:
+                return abs(int(float(p.get("productPrice"))) - int(old_price))
+            except (TypeError, ValueError):
+                return 10 ** 18
+        return min(group, key=gap)
+    return group[0]
+
+
 def search_query(item, offer):
     for value in (
         offer.get("coupang_query"),
@@ -147,10 +177,11 @@ def refresh_offer(item, offer, today_iso, now_iso, access_key, secret_key):
     old_pid = offer.get("product_id")
     match = None
     if old_pid is not None:
-        match = next((p for p in products if str(p.get("productId")) == str(old_pid)), None)
-        if match is None:
+        same = [p for p in products if str(p.get("productId")) == str(old_pid)]
+        if not same:
             # product_id 가 검색 결과에 없으면 다른 상품으로 채우지 않고 기존 값 보존
             return False, f"pid_not_found:{old_pid}"
+        match = pick_same_pid(same, offer)
     else:
         target = norm_name(offer.get("product_name") or item.get("model"))
         match = next((p for p in products if target and norm_name(p.get("productName")) == target), None)

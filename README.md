@@ -15,9 +15,9 @@
 | `app.js` | `data/compare.json`을 읽어 미니 가격표 카드·상세/이동 안내 바텀시트·요청 메모·관심 상품·정렬 렌더 |
 | `api/request.js` | '이 상품 찾아줘요' 접수 API (Vercel Node 서버리스) — Neon Postgres `pcp_requests` 저장·단건 상태 조회 |
 | `vercel.json` | `api/request.js` 함수 설정(maxDuration 30s) |
-| `data/compare.json` | 비교 데이터 (schema_version 2) — 이 파일만 교체/갱신하면 내용이 바뀝니다 |
+| `data/compare.json` | 비교 데이터 (**schema_version 3** · 6개 카테고리 23종) — 이 파일만 교체/갱신하면 내용이 바뀝니다 |
 | `assets/hero-banner.jpg` · `assets/hero-banner-mobile.jpg` | 히어로 배너 이미지 (원본 2048×1152 시안을 데스크톱 1600×900 / 모바일 피사체 크롭 1000×760으로 최적화) |
-| `assets/thumbs/{id}.jpg` | 상품 카드 썸네일 4종 (쿠팡 파트너스 API `productImage`를 600×600·JPEG로 내려받아 로컬 보관) |
+| `assets/thumbs/{id}.jpg` | 상품 카드 썸네일 23종 (쿠팡 파트너스 API `productImage`를 600×600·JPEG·q82로 내려받아 로컬 보관, `loading="lazy"`) |
 | `assets/illus/*.svg` | 상품 이미지가 없거나 로드 실패 시 쓰는 카테고리 일러스트(가습기·손난로·무선청소기·기타) |
 | `scripts/refresh_coupang_prices.py` | 쿠팡 하루 3회(08·13·19시 KST) 자동 가격 갱신 스크립트 (쿠팡 파트너스 Search API) |
 | `.github/workflows/refresh-coupang.yml` | GitHub Actions — `cron: '0 23,4,10 * * *'` + `workflow_dispatch`, 변경 시 `data/compare.json` 커밋·푸시 |
@@ -59,6 +59,18 @@
 - **카테고리 일러스트 대체**: `image_url`이 없거나 이미지 로드가 실패하면(`error` 캡처) 카테고리별 SVG 일러스트(`assets/illus/humidifier|handwarmer|vacuum|etc.svg`)로 자동 대체.
 - **데이터**: `items[].image_url`(선택 필드) 추가 — 기존 스키마·가격·딥링크 값은 그대로.
 
+## v8 (2026-12-19) — 6개 카테고리 UI · 마스터 22종 + 퓨어제트 = 23종 (schema v3)
+
+- **카테고리 칩 7개(가로 스크롤)**: `전체` · `생활용품` · `주방용품` · `가전` · `디지털` · `뷰티·건강` · `식품`, 칩마다 상품 수 표시. 아직 0개인 `뷰티·건강`·`식품`은 선택하면 준비 중 안내(`categories[].pending_note`)를 보여 줍니다.
+- **`전체`는 24개씩 `더 보기`**: `PAGE_SIZE = 24`, 남은 개수를 버튼에 표시(`더 보기 (N개 더)`). 카테고리·필터·정렬을 바꾸면 처음 24개로 돌아갑니다.
+- **정렬 4종**: **`인기(선별)순`이 기본값**(`global_rank` 오름차순 — 카테고리별 `rank` 라운드 로빈) · `최저가순` · `절약액순` · `하락률순`.
+- **카드 정보 순서**: 썸네일 → 카테고리·서브카테고리 태그(`가전 · 헤어드라이어`) → 모델명 → 최저가·몰 → 절약액 → 단위가격(계산 가능한 상품만, `unit_price`) → 확인일/재확인 배지 → 동일 상품 주의 배지.
+- **확인일 기준 상태 자동 강등**: 앱이 `data.updated_date`(스냅샷 날짜) 기준으로 몰별 `checked_at` 경과일을 계산해 3일 초과 `재확인 필요`, 7일 초과 `가격 미확인` 배지를 붙이고 최저가 판정에서 제외합니다(카드·상세 모두).
+- **11번가 승인 전**: 카드 미니표에서는 빼고 상세 모달에서만 `승인 대기`로 약하게 표시. 네이버·G마켓 URL이 아직 없는 항목은 깨진 링크 대신 `status: "pending"`(`준비 중`)으로 표시합니다.
+- **모달 다듬기**: `#reqModal .backdrop`에 `backdrop-filter: blur(4px)` + 진한 스크림(라이트 `.86` / 다크 `.9`)으로 뒤 제목 비침 해소. 모든 모달 닫기 버튼을 인라인 SVG(`×`)로 바꿔 폰트 의존 `□` 깨짐 방지.
+- **안내 문구**: `쿠팡 하루 3회(08·13·19시) 자동 갱신 · G마켓·네이버는 확인일 기준(3일 지나면 재확인 필요) · 비로그인 기준가 · 로그인·멤버십·쿠폰 시 실제 할인가 상이할 수 있음` (요약 카드·상세·이동 안내 4곳 유지).
+- **데이터 출처**: `3사_수익링크_관리표 > 소소템 마스터` 노출=Y 22종(가전 8·생활용품 4·주방용품 5·디지털 5) + 기존 `livebox-purejet`(가전·헤어드라이어) = **23종**. 빌드 스크립트 `work/3platform-pilot/build_compare_v3.py`.
+
 ## UI v5 (2026-12-19) — '이 상품 찾아줘요' + Neon 접수 API
 
 - **문구 통일**: `비교 요청하기` → **`이 상품 찾아줘요`** (히어로 pill·하단 섹션 eyebrow/버튼·모바일 고정 CTA·모달 제목·완료 후 `다른 상품 찾아줘요`). 모달 제출 버튼은 **`요청 남기기`**, 몰 표기는 쿠팡·G마켓·네이버·11번가 4개 몰로 정돈.
@@ -75,16 +87,19 @@
 
 - **4사 비교 + 최저가 계산**: 최저가 몰 자동 강조, `최대 절약` 요약, 카드별 `N원 더 저렴해요 · N% 절약`.
 - **몰별 가격 상세 바텀시트**: 가격·배송 조건·배송비 포함 여부(포함(무료)/조건부 무료/별도/확인 필요)·확인일·직전 확인 대비 하락/상승·최저가 차액 표시.
-- **필터·정렬**: 카테고리(전체/가습기/손난로/무선청소기), `▼ 가격 하락`, `★ 관심 상품`, `최저가순`·`절약순`.
+- **필터·정렬**: 카테고리 7칩(전체/생활용품/주방용품/가전/디지털/뷰티·건강/식품), `▼ 가격 하락`, `★ 관심 상품`, 정렬 4종(`인기(선별)순` 기본 · `최저가순` · `절약액순` · `하락률순`).
 - **관심 상품 찜**: 카드의 `☆ 관심` 토글 → `localStorage(pcp_watch_v1)` 저장, 새로고침 후에도 유지.
 - **이 상품 찾아줘요**: 상단 pill·하단 섹션·모바일 고정 CTA·모달에서 상품명 또는 모델명(필수)과 참고 링크(선택)를 접수합니다. 제출하면 `POST /api/request` → Neon `pcp_requests`에 저장되고 접수번호(`PCP-XXXXXXXX`)와 상태(접수됨 → 확인 중 → 반영 완료)를 보여 줍니다. 내 접수번호 목록만 브라우저 `localStorage(pcp_my_requests_v1)`에 보관하며, 상태는 접수번호 단건 조회(`GET /api/request?code=PCP-...`)로만 갱신합니다. 이름·연락처 같은 개인정보는 받지 않습니다.
 - **가격 기준 명시**: `쿠팡 하루 3회(08·13·19시) 자동 갱신`, 각 몰 `확인 YYYY-MM-DD` 표기. 실시간 가격과 혼동되지 않게 안내합니다.
 
-## data/compare.json (schema_version 2)
+## data/compare.json (schema_version 3)
+
+- v3 추가 필드: `sort_options[]`, `categories[].pending_note`, `items[].category_key`(living/kitchen/appliance/digital/beauty/food), `subcategory`, `rank`, `global_rank`, `unit_price {label, value}`, `match {brand, model_code, spec, exclude}`, `same_product_flag`, `offers[].coupang_query`·`product_id`·`match_type`·`match_label`, `offers[].pending_note`·`shipping_fee`·`goodscode`·`url_type`.
+- `offers[]`는 4개 슬롯(`coupang` · `gmarket` · `naver` · `11st`)을 항상 가집니다. 가격이 없는 슬롯은 `status: "pending"`(준비 중/승인 대기)이며 카드 미니표에는 가격이 있는 몰만 표시합니다.
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "service": { "name": "소소템 가격비교", "tagline": "..." },
   "generated_at": "2026-12-19T12:25:14+09:00",
   "updated_date": "2026-12-19",
@@ -139,6 +154,7 @@
   - `data/compare.json` 각 상품 `offers[]` 중 쿠팡 offer(`kind=coupang` / `platform=coupang`)만 갱신합니다. G마켓·네이버·11번가 offer 는 건드리지 않습니다.
   - 검색어: `offer.coupang_query` → `offer.query` → `item.coupang_query` → `item.model` 우선순위.
   - 기존 `offer.product_id` 와 일치하는 검색 결과만 반영합니다(오탐 방지). 일치 상품이 없거나 API 오류면 **기존 값을 그대로 보존**합니다.
+  - 같은 `product_id`가 옵션·판매자별로 여러 건이면(예: 텀블러 1개 8,050원 vs 5개 34,450원) ① 기존 `product_name`과 정규화 이름이 같은 후보 → ② 현재 `price`와 가장 가까운 후보 순으로 골라 **옵션이 바뀌어 가격이 튀지 않게** 합니다(`pick_same_pid`).
   - 갱신 필드: `price` · `shipping` · `checked_at`(YYYY-MM-DD KST) · `updated_at`(ISO 8601 KST) · `previous_price`(갱신 직전 가격, `prev_price` 와 같은 값) · `price_change` · `change_pct` · `url`(파트너스 딥링크) · `product_name` · `is_rocket` · `is_free_shipping` · `deal_alert`
   - 상품 요약 재계산: `cheaper` · `cheaper_platform` · `cheaper_price` · `cheaper_amount` · `savings_pct` + 최저가 별칭 `best_price` · `best_mall`, `price_drop` · `price_change` · `deal_alert` · `updated_at`
   - 성공한 갱신이 하나라도 있을 때만 `data/compare.json` 을 저장합니다. 전부 실패하면 종료 코드 1과 함께 파일을 그대로 둡니다.
