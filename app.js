@@ -398,7 +398,7 @@
     if (updatedChipEl) updatedChipEl.textContent = chipText;
     if (heroUpdatedEl) heroUpdatedEl.textContent = chipText;
     if (footUpdatedEl) footUpdatedEl.textContent = stamp(state.data && state.data.generated_at) + ' (KST)';
-    if (basisNoteEl) basisNoteEl.textContent = '24시간 배치 갱신 기준 · 각 몰 확인일 표기 · 배송비·쿠폰 미반영';
+    if (basisNoteEl) basisNoteEl.textContent = '24시간 배치 갱신 기준 · 비로그인 기준가 · 로그인·멤버십·쿠폰 시 실제 할인가 상이할 수 있음';
 
     winCountsEl.innerHTML = Object.keys(counts).map(function (key) {
       return '<li><span class="winPlat">' + esc(key) + '</span> 최저 <b>' + counts[key] + '</b></li>';
@@ -572,6 +572,7 @@
         '<h3 class="dSecTitle">몰별 가격 비교 <span class="dSecHint">' + active.length + '개 몰 확인됨</span></h3>' +
         '<ul class="dRows">' + rowsHtml + '</ul>' +
       '</div>' +
+      '<p class="detailBasis detailBasisDiscount">표시 가격은 비로그인 기준가이며, 로그인·멤버십·쿠폰 적용 여부에 따라 실제 할인가가 달라질 수 있어요.</p>' +
       '<p class="goHint">몰을 고르면 외부 이동 안내가 열려요 · 가격은 이동한 페이지에서 최종 확인하세요</p>';
 
     openLayer(detailSheetEl);
@@ -614,7 +615,8 @@
     var title = isDirect ? (label + '에서 가격을 확인합니다') : (label + '으로 이동합니다');
 
     var noticeBox = '<div class="goBox"><b>외부 웹페이지 이동 안내</b>' +
-      '지금 보고 있는 페이지를 떠나 ' + esc(label) + '(외부 웹페이지)로 이동합니다.</div>';
+      '지금 보고 있는 페이지를 떠나 ' + esc(label) + '(외부 웹페이지)로 이동합니다.' +
+      '<p class="goNoticeNote">표시 가격은 비로그인 기준가예요. 로그인·멤버십(와우·유니버스클럽·네이버플러스·우주패스)·쿠폰 적용 여부에 따라 실제 결제가가 달라질 수 있어요.</p></div>';
 
     var feeBox;
     if (isDirect) {

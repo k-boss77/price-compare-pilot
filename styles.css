@@ -570,6 +570,11 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 /* ── 바텀시트 / 모달 ──────────────────────────────── */
 .sheetRoot{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .backdrop{position:absolute;inset:0;background:var(--backdrop);animation:fadeIn .18s ease}
+/* '이 상품 찾아줘요' 모달: 뒤 배경의 섹션 제목(찾고 있는 상품이 있나요?)이 비쳐 모달 제목과 혼동되지 않게 스크림을 더 진하게 */
+#reqModal .backdrop{background:rgba(24,16,8,.8)}
+@media (prefers-color-scheme: dark){
+  #reqModal .backdrop{background:rgba(0,0,0,.86)}
+}
 .sheet{
   position:relative;z-index:1;
   width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
@@ -602,6 +607,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 .dSummary{margin-top:10px;font-size:15px;line-height:1.55;color:var(--ink-2)}
 .dSummary b{color:var(--good-ink);font-weight:800}
 .detailBasis{font-size:13px;line-height:1.45;color:var(--ink-3)}
+.detailBasisDiscount{margin-top:2px}
 .dSec{display:grid;gap:8px}
 .dSecTitle{font-size:16px;font-weight:800;line-height:1.4;display:flex;align-items:baseline;gap:6px}
 .dSecHint{font-size:13px;font-weight:600;color:var(--ink-3)}
@@ -640,6 +646,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
   display:grid;gap:4px;
 }
 .goBox b{display:block;font-size:15px;font-weight:800;color:var(--ink);line-height:1.4}
+.goNoticeNote{font-size:14px;line-height:1.55;color:var(--ink-2);margin-top:2px}
 .goBox.fee{background:var(--good-soft);border-color:var(--good-line);color:var(--good-ink)}
 .goBox.fee b{color:var(--good-ink)}
 .goBox.direct{background:var(--line-soft);border-color:var(--line);color:var(--ink-2)}
