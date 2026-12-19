@@ -174,10 +174,19 @@ function normalizeName(name) {
   }
 }
 
+let codeCounter = 0;
+
 function makeCode() {
-  const bytes = crypto.randomBytes(CODE_LEN);
+  /* 무작위 바이트에 현재 시각·프로세스·호출 순번을 섞어 콜드스타트 스냅샷 복원 시에도
+     같은 코드가 반복될 수 있는 경우를 줄인다. */
+  codeCounter++;
+  const src = Buffer.concat([
+    crypto.randomBytes(16),
+    Buffer.from(Date.now() + ':' + process.pid + ':' + codeCounter)
+  ]);
+  const digest = crypto.createHash('sha256').update(src).digest();
   let out = '';
-  for (let i = 0; i < CODE_LEN; i++) out += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
+  for (let i = 0; i < CODE_LEN; i++) out += CODE_ALPHABET[digest[i] % CODE_ALPHABET.length];
   return CODE_PREFIX + out;
 }
 
