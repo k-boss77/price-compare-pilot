@@ -6,7 +6,7 @@
     "request_banner_title": "찾고 있는 상품이 있나요?",
     "request_banner_text": "상품명 또는 모델명을 남겨 주세요. 확인 후 이 페이지에 비교 결과를 올려둘게요."
   },
-  "generated_at": "2026-12-19T12:52:07+09:00",
+  "generated_at": "2026-12-19T14:47:50+09:00",
   "updated_date": "2026-12-19",
   "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
   "affiliate_notice": "쿠팡 파트너스 · 링크프라이스(G마켓) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
@@ -52,6 +52,10 @@
     {
       "key": "vacuum",
       "label": "무선청소기"
+    },
+    {
+      "key": "hair_dryer",
+      "label": "헤어드라이어"
     }
   ],
   "items": [
@@ -384,10 +388,106 @@
         }
       ],
       "deal_alert": false
+    },
+    {
+      "id": "livebox-purejet",
+      "model": "퓨어제트 BLDC 헤어 드라이어",
+      "category_key": "hair_dryer",
+      "category_label": "헤어드라이어",
+      "subname": "라이브박스 퓨어제트 BLDC 헤어 드라이어 300g 1600W",
+      "image_url": "assets/thumbs/livebox-purejet.jpg",
+      "cheaper": "쿠팡",
+      "cheaper_platform": "coupang",
+      "cheaper_price": 94130,
+      "cheaper_amount": 22910,
+      "savings_pct": 19.6,
+      "price_drop": false,
+      "price_change": false,
+      "note": "쿠팡 최저가는 로켓배송이며 배송비가 별도(쿠팡 파트너스 API 기준)입니다. G마켓 가격은 5% 쿠폰가(쿠폰 받기 후 적용)입니다.",
+      "cautions": [
+        "G마켓 가격은 쿠폰가 기준입니다(정상가 123,200원 → 5% 가전 깜짝쿠폰 -6,160원 → 쿠폰가 117,040원, 쿠폰 받기 후 적용). 2026-12-19 G마켓 상품 페이지에서 확인했습니다.",
+        "네이버 카탈로그 최저가는 쿠팡 상품(94,130원·무료배송 표기)이고, 네이버페이 가맹점 이엠쇼핑 판매가는 119,000원(무료배송)입니다. 네이버 가격은 이엠쇼핑 기준으로 표시했습니다.",
+        "쿠팡·G마켓 판매 상품은 스페이스 블랙(TH11410B)이고, 네이버 카탈로그에는 쿠팡 94,130원이 무료배송으로 표기되지만 쿠팡 파트너스 API는 배송비 별도(로켓배송)로 표시됩니다."
+      ],
+      "offers": [
+        {
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "라이브박스 퓨어제트 BLDC 헤어 드라이어 300g 1600W",
+          "price": 94130,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-19",
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 94130,
+          "price_change": 0,
+          "change_pct": 0,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7751252267&itemId=20879003320&vendorItemId=94380226821&traceid=V0-153-2c6ad6708fbab50b&requestid=20261219144334960277709216&token=31850C%7CMIXED&pt=0&slot=9",
+          "product_id": 7751252267,
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "match_type": "exact_keyword",
+          "match_label": "키워드 일치",
+          "query": "퓨어제트 BLDC 헤어 드라이어",
+          "age_days": 0,
+          "deal_alert": false
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "program": "링크프라이스",
+          "product_name": "라이브박스 퓨어제트 BLDC 헤어 드라이어 300g 1600W 스페이스 블랙 TH11410B",
+          "price": 117040,
+          "shipping": "무료배송(CJ택배) · 오늘출발",
+          "checked_at": "2026-12-19",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 117040,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://item.gmarket.co.kr/Item?goodscode=4871687395",
+          "source_link_type": "링크프라이스",
+          "deal_alert": false
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "product_name": "라이브박스 퓨어제트 경량 헤어드라이기 TH11410B 300g",
+          "price": 119000,
+          "shipping": "무료배송 · 오늘출발",
+          "checked_at": "2026-12-19",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 119000,
+          "price_change": 0,
+          "change_pct": 0,
+          "url": "https://search.shopping.naver.com/catalog/54046580274",
+          "url_type": "catalog",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+        }
+      ],
+      "deal_alert": false
     }
   ],
   "batch": {
-    "last_run_at": "2026-12-19T12:52:07+09:00",
+    "last_run_at": "2026-12-19T14:47:50+09:00",
     "coupang_api_used": true,
     "results": [
       {
@@ -441,6 +541,25 @@
         "item": "iroom-jetclean",
         "result": "kept",
         "age": 1
+      },
+      {
+        "platform": "coupang",
+        "item": "livebox-purejet",
+        "result": "ok",
+        "price": 94130,
+        "change": 0
+      },
+      {
+        "platform": "gmarket",
+        "item": "livebox-purejet",
+        "result": "manual",
+        "price": 117040
+      },
+      {
+        "platform": "naver",
+        "item": "livebox-purejet",
+        "result": "manual",
+        "price": 119000
       }
     ]
   }
