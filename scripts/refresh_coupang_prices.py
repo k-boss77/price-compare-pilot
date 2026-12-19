@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""소소템 가격비교 — 쿠팡 하루 3회(08·13·19시 KST) 자동 갱신 스크립트 (data/compare.json v2)
+"""소소햄이 추천하는 가격비교 — 쿠팡 하루 3회(08·13·19시 KST) 자동 갱신 스크립트 (data/compare.json v2)
 
 GitHub Actions `.github/workflows/refresh-coupang.yml` 에서 하루 3회(08:00 · 13:00 · 19:00 KST)
 실행되어, `data/compare.json` 의 각 상품 offers 중 쿠팡(kind=coupang / platform=coupang)
@@ -259,7 +259,7 @@ def recompute_item(item, now_iso=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="소소템 가격비교 — 쿠팡 하루 3회 자동 가격 갱신")
+    ap = argparse.ArgumentParser(description="소소햄이 추천하는 가격비교 — 쿠팡 하루 3회 자동 가격 갱신")
     default_data = Path(__file__).resolve().parent.parent / "data" / "compare.json"
     ap.add_argument("--data", default=str(default_data))
     ap.add_argument("--dry-run", action="store_true")

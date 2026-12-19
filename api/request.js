@@ -1,6 +1,6 @@
 'use strict';
 /**
- * 소소템 가격비교 — '이 상품 찾아줘요' 접수 API (Vercel Node.js Serverless Function)
+ * 소소햄이 추천하는 가격비교 — '이 상품 찾아줘요' 접수 API (Vercel Node.js Serverless Function)
  *
  *  POST /api/request   { name, url?, anon_key?, notify_agreed? }
  *   - 상품명 또는 모델명(name) 필수(2~80자), 참고 링크(url) 선택(http/https, 500자),

@@ -1,4 +1,4 @@
-/* 소소템 가격비교 — 따뜻한 크림 + 소소 노랑 포인트 + 최저가 초록 (v3 UI) */
+/* 소소햄이 추천하는 가격비교 — 따뜻한 크림 + 소소 노랑 포인트 + 최저가 초록 (v3 UI) */
 :root{
   --bg:#FFF9F0;
   --card:#FFFFFF;
@@ -108,9 +108,9 @@ button{font-family:inherit}
   box-shadow:var(--shadow);
 }
 /* 히어로 배너 — 모바일은 상단 이미지 밴드 + 아래 텍스트(피사체·제목 겹침 방지) */
-.heroMedia{position:relative;height:212px;overflow:hidden;background:#FDF6E9}
+.heroMedia{position:relative;height:212px;overflow:hidden;background:#FDF4E6}
 .heroPicture{display:block;width:100%;height:100%}
-.heroImg{display:block;width:100%;height:100%;object-fit:cover;object-position:74% 44%}
+.heroImg{display:block;width:100%;height:100%;object-fit:cover;object-position:62% center}
 .heroMedia::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:46px;
   background:linear-gradient(to bottom,rgba(255,249,240,0),var(--card));
@@ -119,7 +119,7 @@ button{font-family:inherit}
 .heroInner{position:relative;z-index:1;padding:16px 16px 18px;display:grid;gap:10px}
 .heroTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{
-  display:inline-flex;align-items:center;gap:8px;
+  display:inline-flex;align-items:center;gap:8px;min-width:0;
   font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
   line-height:1.4;
 }

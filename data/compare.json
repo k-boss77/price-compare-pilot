@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "service": {
-    "name": "소소템 가격비교",
+    "name": "소소햄이 추천하는 가격비교",
     "tagline": "쿠팡 · G마켓 · 네이버 · 11번가 최저가 비교",
     "request_banner_title": "찾고 있는 상품이 있나요?",
     "request_banner_text": "상품명 또는 모델명을 남겨 주세요. 확인 후 이 페이지에 비교 결과를 올려둘게요."

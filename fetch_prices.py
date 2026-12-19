@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""소소템 가격비교 — 24시간 배치 가격 갱신 스크립트 (data/compare.json v2)
+"""소소햄이 추천하는 가격비교 — 24시간 배치 가격 갱신 스크립트 (data/compare.json v2)
 
 매일 1회 실행해 각 상품 offer 의 가격을 갱신한다.
 
@@ -278,7 +278,7 @@ def recompute_item(item):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="소소템 가격비교 24시간 배치 가격 갱신")
+    ap = argparse.ArgumentParser(description="소소햄이 추천하는 가격비교 24시간 배치 가격 갱신")
     ap.add_argument("--data", default=str(Path(__file__).resolve().parent / "data" / "compare.json"))
     ap.add_argument("--manual", default=str(Path(__file__).resolve().parent / "manual_prices.json"))
     ap.add_argument("--dry-run", action="store_true")
