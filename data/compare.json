@@ -1,175 +1,443 @@
 {
-  "generated_at": "2026-12-18T14:23:01+09:00",
-  "updated_date": "2026-12-18",
+  "schema_version": 2,
+  "service": {
+    "name": "소소템 가격비교",
+    "tagline": "쿠팡 · G마켓 · 네이버 · 11번가 최저가 비교",
+    "request_banner_title": "찾는 상품이 없나요?",
+    "request_banner_text": "상품명과 참고 링크를 이 기기에 메모해 두세요. 접수 폼 연동 후 운영자에게 전달돼요."
+  },
+  "generated_at": "2026-12-19T12:25:14+09:00",
+  "updated_date": "2026-12-19",
   "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
+  "affiliate_notice": "쿠팡 파트너스 · 링크프라이스(G마켓) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "programs": [
     "쿠팡 파트너스",
-    "네이버 쇼핑커넥트",
-    "G마켓 큐레이터"
+    "링크프라이스(G마켓)",
+    "네이버(가격 확인용·제휴 아님)"
+  ],
+  "linkprice": {
+    "endpoint": "https://newtip.net/click.php",
+    "affiliate_code": "A100712343",
+    "l": "9999",
+    "l_cd1": "3",
+    "l_cd2": "0",
+    "merchants": {
+      "gmarket": {
+        "code": "gmarket",
+        "label": "G마켓",
+        "approved": true
+      },
+      "11st": {
+        "code": null,
+        "label": "11번가",
+        "approved": false,
+        "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+      }
+    }
+  },
+  "request_form_url": "",
+  "categories": [
+    {
+      "key": "all",
+      "label": "전체"
+    },
+    {
+      "key": "humidifier",
+      "label": "가습기"
+    },
+    {
+      "key": "handwarmer",
+      "label": "손난로"
+    },
+    {
+      "key": "vacuum",
+      "label": "무선청소기"
+    }
   ],
   "items": [
     {
       "id": "nexover-humidifier",
       "model": "넥소버 가습기",
+      "category_key": "humidifier",
+      "category_label": "가습기",
+      "subname": "넥소버 3.5L 무드등 가습기 NXH-721",
       "cheaper": "G마켓",
-      "cheaper_side": "sheet",
+      "cheaper_platform": "gmarket",
+      "cheaper_price": 23160,
       "cheaper_amount": 1740,
       "savings_pct": 7.0,
-      "diff_sheet_minus_coupang": -1740,
+      "price_drop": false,
+      "price_change": false,
       "note": "쿠팡은 일반배송·무료배송, G마켓은 스타배송·1.5만원 이상 무료배송입니다.",
       "cautions": [],
       "offers": [
         {
-          "kind": "sheet",
-          "platform": "G마켓",
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "넥소버 초음파 가습기 통세척 저소음 상부급수 3.5리터",
+          "price": 24900,
+          "shipping": "일반배송 · 무료배송",
+          "checked_at": "2026-12-19",
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 24900,
+          "price_change": 0,
+          "change_pct": 0,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7047804826&itemId=17445276862&vendorItemId=84613866913&traceid=V0-153-d7b5bd18ce7e259f&requestid=20261219122509277030745008&token=31850C%7CMIXED&pt=0&slot=6",
+          "product_id": 7047804826,
+          "is_rocket": false,
+          "is_free_shipping": true,
+          "match_type": "exact_keyword",
+          "match_label": "키워드 일치",
+          "query": "넥소버 가습기",
+          "age_days": 0,
+          "deal_alert": false
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "program": "링크프라이스",
           "product_name": "넥소버 3.5L 무드등 가습기 NXH-721",
           "price": 23160,
           "shipping": "무료배송(1.5만원 이상)",
           "checked_at": "2026-12-18",
-          "age_days": 0,
-          "link_type": "큐레이터",
-          "url": "https://link.gmarket.co.kr/gate/curator/Ye3QbIuo",
-          "status": "정상"
+          "age_days": 1,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 23160,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://item.gmarket.co.kr/Item?goodscode=2742313454",
+          "source_link_type": "큐레이터"
         },
         {
-          "kind": "coupang",
-          "platform": "쿠팡",
-          "product_name": "넥소버 초음파 가습기 통세척 저소음 상부급수 3.5리터",
-          "price": 24900,
-          "shipping": "일반배송 · 무료배송",
-          "checked_at": "2026-12-18",
-          "is_rocket": false,
-          "is_free_shipping": true,
-          "product_id": 7047804826,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7047804826&itemId=17445276862&vendorItemId=84613866913&traceid=V0-153-d7b5bd18ce7e259f&requestid=20261218142202070096442540&token=31850C%7CMIXED&pt=0&slot=4",
-          "match_type": "exact_keyword",
-          "match_label": "키워드 일치"
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "status": "untracked",
+          "status_label": "가격 미등록",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
-      ]
+      ],
+      "deal_alert": false
     },
     {
       "id": "aniclair-hot3",
       "model": "애니클리어 HOT3",
+      "category_key": "handwarmer",
+      "category_label": "손난로",
+      "subname": "애니클리어 HOT3 충전식 손난로 5,000mAh",
       "cheaper": "G마켓",
-      "cheaper_side": "sheet",
+      "cheaper_platform": "gmarket",
+      "cheaper_price": 13900,
       "cheaper_amount": 2000,
       "savings_pct": 12.6,
-      "diff_sheet_minus_coupang": -2000,
+      "price_drop": false,
+      "price_change": false,
       "note": "쿠팡 비교 상품은 'HOT3' 명칭의 5,000mAh 손난로(15,900원)입니다.",
       "cautions": [
         "쿠팡 검색 결과에 '애니클리어' 브랜드의 HOT3가 없어, 같은 'HOT3' 명칭의 5,000mAh 손난로(브랜드 표기 없음)와 비교했습니다. 동일 상품인지 확인이 필요합니다.",
-        "G마켓 가격은 2026-12-15 쿠폰가 기준으로 확인일 경과 3일이 지나 현재가 재확인이 필요합니다."
+        "G마켓 가격은 2026-12-15 쿠폰가 기준으로 확인일 경과 4일이 지나 현재가 재확인이 필요합니다."
       ],
       "offers": [
         {
-          "kind": "sheet",
-          "platform": "G마켓",
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "크리스마스이벤트 충전식 휴대용 5000mAh 전기 USB 손난로 보조배터리 핸디워머 HOT3",
+          "price": 15900,
+          "shipping": "일반배송 · 무료배송",
+          "checked_at": "2026-12-19",
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 15900,
+          "price_change": 0,
+          "change_pct": 0,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6215138666&itemId=12408581448&vendorItemId=79678051530&traceid=V0-153-97a43f206f07e31e&requestid=20261219122510841260156454&token=31850C%7CMIXED&pt=0&slot=6",
+          "product_id": 6215138666,
+          "is_rocket": false,
+          "is_free_shipping": true,
+          "match_type": "no_exact_brand_model",
+          "match_label": "브랜드 미확인",
+          "query": "애니클리어 HOT3 손난로",
+          "age_days": 0,
+          "deal_alert": false
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "program": "링크프라이스",
           "product_name": "애니클리어 HOT3 충전식 손난로 5,000mAh",
           "price": 13900,
           "shipping": "무료배송",
           "checked_at": "2026-12-15",
-          "age_days": 3,
-          "link_type": "큐레이터",
-          "url": "https://link.gmarket.co.kr/gate/curator/S65QbIuo",
-          "status": "정상"
+          "age_days": 4,
+          "status": "recheck",
+          "status_label": "재확인 필요",
+          "prev_price": 13900,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://item.gmarket.co.kr/Item?goodscode=1949196343",
+          "source_link_type": "큐레이터",
+          "status_reason": "확인일 경과 4일 · 새 확인가 없음"
         },
         {
-          "kind": "coupang",
-          "platform": "쿠팡",
-          "product_name": "크리스마스이벤트 충전식 휴대용 5000mAh 전기 USB 손난로 보조배터리 핸디워머 HOT3",
-          "price": 15900,
-          "shipping": "일반배송 · 무료배송",
-          "checked_at": "2026-12-18",
-          "is_rocket": false,
-          "is_free_shipping": true,
-          "product_id": 6215138666,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6215138666&itemId=12408581448&vendorItemId=79678051530&traceid=V0-153-97a43f206f07e31e&requestid=20261218142223080036244609&token=31850C%7CMIXED&pt=0&slot=6",
-          "match_type": "no_exact_brand_model",
-          "match_label": "브랜드 미확인"
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "status": "untracked",
+          "status_label": "가격 미등록",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
-      ]
+      ],
+      "deal_alert": false
     },
     {
       "id": "vibr-v25000",
       "model": "비브르 V25000",
-      "cheaper": "쿠팡",
-      "cheaper_side": "coupang",
-      "cheaper_amount": 7900,
-      "savings_pct": 5.7,
-      "diff_sheet_minus_coupang": 7900,
-      "note": "쿠팡 최저가는 로켓배송(131,100원)이며 배송비가 별도입니다.",
+      "category_key": "vacuum",
+      "category_label": "무선청소기",
+      "subname": "비브르 무선 스틱 청소기 BLDC V25000",
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 139000,
+      "cheaper_amount": 29000,
+      "savings_pct": 17.3,
+      "price_drop": false,
+      "price_change": true,
+      "note": "쿠팡 최저가는 로켓배송이며 배송비가 별도입니다.",
       "cautions": [
         "네이버 배송 조건은 아직 확인되지 않았습니다(확인 필요)."
       ],
       "offers": [
         {
-          "kind": "sheet",
-          "platform": "네이버",
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "최신형 비브르 무선 스틱 청소기 BLDC 흡입력 좋은 진공 청소기 + 다양한 구성품 V25000, 화이트",
+          "price": 168000,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-19",
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 131100,
+          "price_change": 36900,
+          "change_pct": 28.1,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7706232248&itemId=20645329542&vendorItemId=88421220703&traceid=V0-153-ee90934a4efc9536&clickBeacon=cd026d00-fb5b-11f1-bbca-748a515def5a%7E3&requestid=20261219122512500282571212&token=31850C%7CMIXED&pt=1&slot=1",
+          "product_id": 7706232248,
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "match_type": "exact_model",
+          "match_label": "모델명 일치",
+          "query": "비브르 V25000",
+          "deal_alert": false,
+          "age_days": 0
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "status": "untracked",
+          "status_label": "가격 미등록"
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
           "product_name": "비브르 무선 스틱 청소기 BLDC V25000",
           "price": 139000,
           "shipping": "확인 필요",
           "checked_at": "2026-12-18",
-          "age_days": 0,
-          "link_type": "쇼핑커넥트",
-          "url": "https://brandconnect.naver.com/affiliates/1029138564515488?channelProductNo=8134266455&ac=b_ed",
-          "status": "정상"
+          "age_days": 1,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 139000,
+          "price_change": 0,
+          "change_pct": 0,
+          "url": "https://search.shopping.naver.com/catalog/59455611632",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
-          "kind": "coupang",
-          "platform": "쿠팡",
-          "product_name": "최신형 비브르 무선 스틱 청소기 BLDC 흡입력 좋은 진공 청소기 + 다양한 구성품 V25000",
-          "price": 131100,
-          "shipping": "로켓배송 · 배송비 별도",
-          "checked_at": "2026-12-18",
-          "is_rocket": true,
-          "is_free_shipping": false,
-          "product_id": 7706232248,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7706232248&itemId=20645329542&vendorItemId=88421220703&traceid=V0-153-ee90934a4efc9536&requestid=20261218142205402055871254&token=31850C%7CGM&pt=0&slot=5",
-          "match_type": "exact_model",
-          "match_label": "모델명 일치"
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
-      ]
+      ],
+      "deal_alert": false
     },
     {
       "id": "iroom-jetclean",
       "model": "아이룸 차이슨",
+      "category_key": "vacuum",
+      "category_label": "무선청소기",
+      "subname": "아이룸 차이슨 제트클린 무선청소기",
       "cheaper": "네이버",
-      "cheaper_side": "sheet",
+      "cheaper_platform": "naver",
+      "cheaper_price": 108900,
       "cheaper_amount": 10100,
       "savings_pct": 8.5,
-      "diff_sheet_minus_coupang": -10100,
+      "price_drop": false,
+      "price_change": false,
       "note": "쿠팡 제트클린은 일반배송·배송비 별도(119,000원)입니다.",
       "cautions": [
         "네이버 배송 조건은 아직 확인되지 않았습니다(확인 필요)."
       ],
       "offers": [
         {
-          "kind": "sheet",
-          "platform": "네이버",
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "아이룸 차이슨 무선청소기 BLDC 핸디 스틱 진공 청소기, 제트클린, 실버",
+          "price": 119000,
+          "shipping": "일반배송 · 배송비 별도",
+          "checked_at": "2026-12-19",
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 119000,
+          "price_change": 0,
+          "change_pct": 0,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9371495057&itemId=27815255378&vendorItemId=94783502752&traceid=V0-153-2196b57063aff169&clickBeacon=cdf97730-fb5b-11f1-8c95-3de72dcd89d0%7E3&requestid=20261219122514112041683209&token=31850C%7CMIXED&pt=1&slot=4",
+          "product_id": 9371495057,
+          "is_rocket": false,
+          "is_free_shipping": false,
+          "match_type": "exact_model",
+          "match_label": "모델명 일치",
+          "query": "아이룸 차이슨",
+          "age_days": 0,
+          "deal_alert": false
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "status": "untracked",
+          "status_label": "가격 미등록"
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
           "product_name": "아이룸 차이슨 제트클린 무선청소기",
           "price": 108900,
           "shipping": "확인 필요",
           "checked_at": "2026-12-18",
-          "age_days": 0,
-          "link_type": "쇼핑커넥트",
-          "url": "https://brandconnect.naver.com/affiliates/1029138409643008?channelProductNo=10504251609&ac=b_ed",
-          "status": "정상"
+          "age_days": 1,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 108900,
+          "price_change": 0,
+          "change_pct": 0,
+          "url": "https://search.shopping.naver.com/search/all?query=%EC%95%84%EC%9D%B4%EB%A3%B8%20%EC%B0%A8%EC%9D%B4%EC%8A%A8%20%EC%A0%9C%ED%8A%B8%ED%81%B4%EB%A6%B0%20%EB%AC%B4%EC%84%A0%EC%B2%AD%EC%86%8C%EA%B8%B0",
+          "url_type": "search",
+          "affiliate": false
         },
         {
-          "kind": "coupang",
-          "platform": "쿠팡",
-          "product_name": "아이룸 차이슨 무선청소기 BLDC 핸디 스틱 진공 청소기, 제트클린, 실버",
-          "price": 119000,
-          "shipping": "일반배송 · 배송비 별도",
-          "checked_at": "2026-12-18",
-          "is_rocket": false,
-          "is_free_shipping": false,
-          "product_id": 9371495057,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9371495057&itemId=27815255378&vendorItemId=94783502752&traceid=V0-153-2196b57063aff169&clickBeacon=f7a99c90-faa2-11f1-a7bb-a97e49621e85%7E3&requestid=20261218142207086211384235&token=31850C%7CMIXED&pt=1&slot=4",
-          "match_type": "exact_model",
-          "match_label": "모델명 일치"
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
-      ]
+      ],
+      "deal_alert": false
     }
-  ]
+  ],
+  "batch": {
+    "last_run_at": "2026-12-19T12:25:14+09:00",
+    "coupang_api_used": true,
+    "results": [
+      {
+        "platform": "coupang",
+        "item": "nexover-humidifier",
+        "result": "ok",
+        "price": 24900,
+        "change": 0
+      },
+      {
+        "platform": "gmarket",
+        "item": "nexover-humidifier",
+        "result": "kept",
+        "age": 1
+      },
+      {
+        "platform": "coupang",
+        "item": "aniclair-hot3",
+        "result": "ok",
+        "price": 15900,
+        "change": 0
+      },
+      {
+        "platform": "gmarket",
+        "item": "aniclair-hot3",
+        "result": "kept",
+        "age": 4
+      },
+      {
+        "platform": "coupang",
+        "item": "vibr-v25000",
+        "result": "ok",
+        "price": 168000,
+        "change": 36900
+      },
+      {
+        "platform": "naver",
+        "item": "vibr-v25000",
+        "result": "kept",
+        "age": 1
+      },
+      {
+        "platform": "coupang",
+        "item": "iroom-jetclean",
+        "result": "ok",
+        "price": 119000,
+        "change": 0
+      },
+      {
+        "platform": "naver",
+        "item": "iroom-jetclean",
+        "result": "kept",
+        "age": 1
+      }
+    ]
+  }
 }
