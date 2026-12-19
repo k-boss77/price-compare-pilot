@@ -6,7 +6,7 @@
     "request_banner_title": "찾고 있는 상품이 있나요?",
     "request_banner_text": "상품명 또는 모델명을 남겨 주세요. 확인 후 이 페이지에 비교 결과를 올려둘게요."
   },
-  "generated_at": "2026-12-19T14:47:50+09:00",
+  "generated_at": "2026-12-19T14:54:19+09:00",
   "updated_date": "2026-12-19",
   "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
   "affiliate_notice": "쿠팡 파트너스 · 링크프라이스(G마켓) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
@@ -89,8 +89,8 @@
           "status_label": "정상",
           "prev_price": 24900,
           "price_change": 0,
-          "change_pct": 0,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7047804826&itemId=17445276862&vendorItemId=84613866913&traceid=V0-153-d7b5bd18ce7e259f&requestid=20261219122509277030745008&token=31850C%7CMIXED&pt=0&slot=6",
+          "change_pct": 0.0,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7047804826&itemId=17445276862&vendorItemId=84613866913&traceid=V0-153-d7b5bd18ce7e259f&requestid=20261219145420004005144310&token=31850C%7CMIXED&pt=0&slot=4",
           "product_id": 7047804826,
           "is_rocket": false,
           "is_free_shipping": true,
@@ -98,7 +98,9 @@
           "match_label": "키워드 일치",
           "query": "넥소버 가습기",
           "age_days": 0,
-          "deal_alert": false
+          "deal_alert": false,
+          "previous_price": 24900,
+          "updated_at": "2026-12-19T14:54:19+09:00"
         },
         {
           "platform": "gmarket",
@@ -138,7 +140,10 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "deal_alert": false
+      "deal_alert": false,
+      "best_price": 23160,
+      "best_mall": "G마켓",
+      "updated_at": "2026-12-19T14:54:19+09:00"
     },
     {
       "id": "aniclair-hot3",
@@ -173,8 +178,8 @@
           "status_label": "정상",
           "prev_price": 15900,
           "price_change": 0,
-          "change_pct": 0,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6215138666&itemId=12408581448&vendorItemId=79678051530&traceid=V0-153-97a43f206f07e31e&requestid=20261219122510841260156454&token=31850C%7CMIXED&pt=0&slot=6",
+          "change_pct": 0.0,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6215138666&itemId=12408581448&vendorItemId=79678051530&traceid=V0-153-97a43f206f07e31e&requestid=20261219145421544260150723&token=31850C%7CMIXED&pt=0&slot=6",
           "product_id": 6215138666,
           "is_rocket": false,
           "is_free_shipping": true,
@@ -182,7 +187,9 @@
           "match_label": "브랜드 미확인",
           "query": "애니클리어 HOT3 손난로",
           "age_days": 0,
-          "deal_alert": false
+          "deal_alert": false,
+          "previous_price": 15900,
+          "updated_at": "2026-12-19T14:54:19+09:00"
         },
         {
           "platform": "gmarket",
@@ -223,7 +230,10 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "deal_alert": false
+      "deal_alert": false,
+      "best_price": 15110,
+      "best_mall": "G마켓",
+      "updated_at": "2026-12-19T14:54:19+09:00"
     },
     {
       "id": "vibr-v25000",
@@ -238,7 +248,7 @@
       "cheaper_amount": 29000,
       "savings_pct": 17.3,
       "price_drop": false,
-      "price_change": true,
+      "price_change": false,
       "note": "쿠팡 최저가는 로켓배송이며 배송비가 별도입니다.",
       "cautions": [
         "네이버 배송 조건은 아직 확인되지 않았습니다(확인 필요)."
@@ -255,10 +265,10 @@
           "checked_at": "2026-12-19",
           "status": "ok",
           "status_label": "정상",
-          "prev_price": 131100,
-          "price_change": 36900,
-          "change_pct": 28.1,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7706232248&itemId=20645329542&vendorItemId=88421220703&traceid=V0-153-ee90934a4efc9536&clickBeacon=cd026d00-fb5b-11f1-bbca-748a515def5a%7E3&requestid=20261219122512500282571212&token=31850C%7CMIXED&pt=1&slot=1",
+          "prev_price": 168000,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7706232248&itemId=20645329542&vendorItemId=88421220703&traceid=V0-153-ee90934a4efc9536&clickBeacon=a3f6de90-fb70-11f1-8fa5-52e0d380598b%7E3&requestid=20261219145423065266129277&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 7706232248,
           "is_rocket": true,
           "is_free_shipping": false,
@@ -266,7 +276,9 @@
           "match_label": "모델명 일치",
           "query": "비브르 V25000",
           "deal_alert": false,
-          "age_days": 0
+          "age_days": 0,
+          "previous_price": 168000,
+          "updated_at": "2026-12-19T14:54:19+09:00"
         },
         {
           "platform": "gmarket",
@@ -305,7 +317,10 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "deal_alert": false
+      "deal_alert": false,
+      "best_price": 139000,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-19T14:54:19+09:00"
     },
     {
       "id": "iroom-jetclean",
@@ -339,8 +354,8 @@
           "status_label": "정상",
           "prev_price": 119000,
           "price_change": 0,
-          "change_pct": 0,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9371495057&itemId=27815255378&vendorItemId=94783502752&traceid=V0-153-2196b57063aff169&clickBeacon=cdf97730-fb5b-11f1-8c95-3de72dcd89d0%7E3&requestid=20261219122514112041683209&token=31850C%7CMIXED&pt=1&slot=4",
+          "change_pct": 0.0,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9371495057&itemId=27815255378&vendorItemId=94783502752&traceid=V0-153-2196b57063aff169&clickBeacon=a4ef6f60-fb70-11f1-b94e-ee9ec4634552%7E3&requestid=20261219145424621150870858&token=31850C%7CMIXED&pt=1&slot=5",
           "product_id": 9371495057,
           "is_rocket": false,
           "is_free_shipping": false,
@@ -348,7 +363,9 @@
           "match_label": "모델명 일치",
           "query": "아이룸 차이슨",
           "age_days": 0,
-          "deal_alert": false
+          "deal_alert": false,
+          "previous_price": 119000,
+          "updated_at": "2026-12-19T14:54:19+09:00"
         },
         {
           "platform": "gmarket",
@@ -387,7 +404,10 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "deal_alert": false
+      "deal_alert": false,
+      "best_price": 108900,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-19T14:54:19+09:00"
     },
     {
       "id": "livebox-purejet",
@@ -423,8 +443,8 @@
           "status_label": "정상",
           "prev_price": 94130,
           "price_change": 0,
-          "change_pct": 0,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7751252267&itemId=20879003320&vendorItemId=94380226821&traceid=V0-153-2c6ad6708fbab50b&requestid=20261219144334960277709216&token=31850C%7CMIXED&pt=0&slot=9",
+          "change_pct": 0.0,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7751252267&itemId=20879003320&vendorItemId=94380226821&traceid=V0-153-2c6ad6708fbab50b&requestid=20261219145426213015343847&token=31850C%7CMIXED&pt=0&slot=9",
           "product_id": 7751252267,
           "is_rocket": true,
           "is_free_shipping": false,
@@ -432,7 +452,9 @@
           "match_label": "키워드 일치",
           "query": "퓨어제트 BLDC 헤어 드라이어",
           "age_days": 0,
-          "deal_alert": false
+          "deal_alert": false,
+          "previous_price": 94130,
+          "updated_at": "2026-12-19T14:54:19+09:00"
         },
         {
           "platform": "gmarket",
@@ -483,83 +505,63 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "deal_alert": false
+      "deal_alert": false,
+      "best_price": 94130,
+      "best_mall": "쿠팡",
+      "updated_at": "2026-12-19T14:54:19+09:00"
     }
   ],
   "batch": {
-    "last_run_at": "2026-12-19T14:47:50+09:00",
+    "last_run_at": "2026-12-19T14:54:19+09:00",
+    "schedule": "쿠팡 하루 3회(08·13·19시 KST) 자동 갱신",
     "coupang_api_used": true,
+    "succeeded": 5,
+    "failed": 0,
     "results": [
       {
-        "platform": "coupang",
         "item": "nexover-humidifier",
+        "platform": "coupang",
         "result": "ok",
         "price": 24900,
-        "change": 0
+        "previous_price": 24900,
+        "change": 0,
+        "change_pct": 0.0
       },
       {
-        "platform": "gmarket",
-        "item": "nexover-humidifier",
-        "result": "kept",
-        "age": 1
-      },
-      {
-        "platform": "coupang",
         "item": "aniclair-hot3",
+        "platform": "coupang",
         "result": "ok",
         "price": 15900,
-        "change": 0
+        "previous_price": 15900,
+        "change": 0,
+        "change_pct": 0.0
       },
       {
-        "platform": "gmarket",
-        "item": "aniclair-hot3",
-        "result": "manual",
-        "price": 15110
-      },
-      {
-        "platform": "coupang",
         "item": "vibr-v25000",
+        "platform": "coupang",
         "result": "ok",
         "price": 168000,
-        "change": 36900
+        "previous_price": 168000,
+        "change": 0,
+        "change_pct": 0.0
       },
       {
-        "platform": "naver",
-        "item": "vibr-v25000",
-        "result": "kept",
-        "age": 1
-      },
-      {
-        "platform": "coupang",
         "item": "iroom-jetclean",
+        "platform": "coupang",
         "result": "ok",
         "price": 119000,
-        "change": 0
+        "previous_price": 119000,
+        "change": 0,
+        "change_pct": 0.0
       },
       {
-        "platform": "naver",
-        "item": "iroom-jetclean",
-        "result": "kept",
-        "age": 1
-      },
-      {
-        "platform": "coupang",
         "item": "livebox-purejet",
+        "platform": "coupang",
         "result": "ok",
         "price": 94130,
-        "change": 0
-      },
-      {
-        "platform": "gmarket",
-        "item": "livebox-purejet",
-        "result": "manual",
-        "price": 117040
-      },
-      {
-        "platform": "naver",
-        "item": "livebox-purejet",
-        "result": "manual",
-        "price": 119000
+        "previous_price": 94130,
+        "change": 0,
+        "change_pct": 0.0
       }
     ]
   }
