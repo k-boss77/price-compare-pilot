@@ -1,0 +1,48 @@
+name: Refresh Coupang Prices (08·13·19 KST)
+
+on:
+  schedule:
+    # 쿠팡 하루 3회 자동 갱신 — 08:00 · 13:00 · 19:00 KST
+    # UTC 23:00(=다음날 08:00 KST) · 04:00(=13:00 KST) · 10:00(=19:00 KST)
+    - cron: '0 23,4,10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-coupang
+  cancel-in-progress: false
+
+jobs:
+  refresh-coupang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh Coupang prices in data/compare.json
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+        run: python3 scripts/refresh_coupang_prices.py
+
+      - name: Commit and push data changes
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/compare.json
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "data: 쿠팡 가격 자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
