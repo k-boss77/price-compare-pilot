@@ -464,6 +464,7 @@
   function openGoSheet(itemId, platform) {
     var item = findItem(itemId);
     if (!item) return;
+    var wasOpen = !goSheetEl.hidden;
     var offers = item.offers || [];
     var selected = offers.filter(function (o) { return o.platform === platform; })[0];
     if (!selected) return;
@@ -539,6 +540,15 @@
       '</div>';
 
     openLayer(goSheetEl);
+    var sheetEl = goSheetEl.querySelector('.sheet');
+    if (sheetEl) {
+      if (wasOpen) {
+        var sec = goBodyEl.querySelector('.goSection');
+        sheetEl.scrollTop = sec ? Math.max(0, sec.offsetTop - 12) : 0;
+      } else {
+        sheetEl.scrollTop = 0;
+      }
+    }
   }
 
   function openLayer(layerEl) {
