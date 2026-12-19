@@ -13,6 +13,8 @@
 | `index.html` | 페이지 뼈대 (헤더 · 대가성 고지 · 요약 · 필터 · 카드 · 요청 섹션/모달 · 상세/이동 안내 바텀시트) |
 | `styles.css` | v3 UI — 따뜻한 크림 + 소소 노랑 포인트 + 최저가 초록 (라이트/다크 토큰, WCAG 4.5:1, 바텀시트) |
 | `app.js` | `data/compare.json`을 읽어 미니 가격표 카드·상세/이동 안내 바텀시트·요청 메모·관심 상품·정렬 렌더 |
+| `api/request.js` | '이 상품 찾아줘요' 접수 API (Vercel Node 서버리스) — Neon Postgres `pcp_requests` 저장·단건 상태 조회 |
+| `vercel.json` | `api/request.js` 함수 설정(maxDuration 30s) |
 | `data/compare.json` | 비교 데이터 (schema_version 2) — 이 파일만 교체/갱신하면 내용이 바뀝니다 |
 | `assets/hero-banner.jpg` · `assets/hero-banner-mobile.jpg` | 히어로 배너 이미지 (원본 2048×1152 시안을 데스크톱 1600×900 / 모바일 피사체 크롭 1000×760으로 최적화) |
 | `assets/thumbs/{id}.jpg` | 상품 카드 썸네일 4종 (쿠팡 파트너스 API `productImage`를 600×600·JPEG로 내려받아 로컬 보관) |
@@ -55,13 +57,25 @@
 - **카테고리 일러스트 대체**: `image_url`이 없거나 이미지 로드가 실패하면(`error` 캡처) 카테고리별 SVG 일러스트(`assets/illus/humidifier|handwarmer|vacuum|etc.svg`)로 자동 대체.
 - **데이터**: `items[].image_url`(선택 필드) 추가 — 기존 스키마·가격·딥링크 값은 그대로.
 
+## UI v5 (2026-12-19) — '이 상품 찾아줘요' + Neon 접수 API
+
+- **문구 통일**: `비교 요청하기` → **`이 상품 찾아줘요`** (히어로 pill·하단 섹션 eyebrow/버튼·모바일 고정 CTA·모달 제목·완료 후 `다른 상품 찾아줘요`). 모달 제출 버튼은 **`요청 남기기`**, 몰 표기는 쿠팡·G마켓·네이버·11번가 4개 몰로 정돈.
+- **모델명 안내**: 라벨 `상품명 또는 모델명 *`, placeholder `예) 비브르 V25000, 애니클리어 HOT3`, 도움말 `정확한 비교를 위해 모델명·제품번호·용량/색상을 함께 적어주세요. '가습기'처럼 넓은 이름만 있으면 비슷한 상품이 많아 확인이 늦어질 수 있어요.` 개인정보(이름·연락처) 입력란 없음.
+- **접수 성공 안내**: `요청을 받았어요. 확인 후 이 페이지에 비교 결과를 올려둘게요.` + 접수번호(`PCP-...`)·상태 배지. 예상 소요 시간을 약속 문구로 쓰지 않음.
+- **API (`api/request.js`)**: 의존성 없이 Node `fetch`로 Neon HTTPS SQL(`https://<host>/sql`, 443, `Neon-Connection-String: DATABASE_URL`)에 연결.
+  - `POST /api/request` `{ name, url?, anon_key?, notify_agreed? }` → `pcp_requests` 저장(201) 또는 같은 정규화 상품명이 `received`/`checking`이면 `duplicate_count + 1` 후 기존 코드 반환(200).
+  - 같은 `ip_hash`(IP sha256)에서 1분 3회 초과 제출은 `429`. `pcp_request_hits`에 시도 기록.
+  - `GET /api/request?code=PCP-XXXXXXXX` → 해당 접수번호의 상태·`duplicate_count`·시각만 반환(목록 API 없음, 상품명 등 요청 내용 미노출).
+  - 테이블 `pcp_requests`·`pcp_request_hits`는 첫 요청 때 `CREATE TABLE IF NOT EXISTS`로 자동 생성.
+  - Vercel 환경변수 `DATABASE_URL` = 금고 `AI_OFFICE_DATABASE_URL`(AI 회의실 Neon 프로젝트 `ai-office` / `neondb`).
+
 ## 앱 내 완결 기능
 
 - **4사 비교 + 최저가 계산**: 최저가 몰 자동 강조, `최대 절약` 요약, 카드별 `N원 더 저렴해요 · N% 절약`.
 - **몰별 가격 상세 바텀시트**: 가격·배송 조건·배송비 포함 여부(포함(무료)/조건부 무료/별도/확인 필요)·확인일·직전 확인 대비 하락/상승·최저가 차액 표시.
 - **필터·정렬**: 카테고리(전체/가습기/손난로/무선청소기), `▼ 가격 하락`, `★ 관심 상품`, `최저가순`·`절약순`.
 - **관심 상품 찜**: 카드의 `☆ 관심` 토글 → `localStorage(pcp_watch_v1)` 저장, 새로고침 후에도 유지.
-- **비교 요청하기**: 상단·하단 버튼 → 상품명·참고 링크 메모. 현재는 `localStorage(pcp_requests_v1)`에 "이 기기에서만" 저장되며, 화면·안내 문구에 운영자 접수(폼 연동) 전임을 명시합니다. `data/compare.json`의 `request_form_url`에 Google Forms 등 `https://` 주소를 넣으면 완료 화면에 "외부 접수 폼으로도 보내기" 버튼이 나타납니다.
+- **이 상품 찾아줘요**: 상단 pill·하단 섹션·모바일 고정 CTA·모달에서 상품명 또는 모델명(필수)과 참고 링크(선택)를 접수합니다. 제출하면 `POST /api/request` → Neon `pcp_requests`에 저장되고 접수번호(`PCP-XXXXXXXX`)와 상태(접수됨 → 확인 중 → 반영 완료)를 보여 줍니다. 내 접수번호 목록만 브라우저 `localStorage(pcp_my_requests_v1)`에 보관하며, 상태는 접수번호 단건 조회(`GET /api/request?code=PCP-...`)로만 갱신합니다. 이름·연락처 같은 개인정보는 받지 않습니다.
 - **가격 기준 명시**: `24시간 배치 갱신 기준`, 각 몰 `확인 YYYY-MM-DD` 표기. 실시간 가격과 혼동되지 않게 안내합니다.
 
 ## data/compare.json (schema_version 2)

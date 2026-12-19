@@ -695,6 +695,29 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 }
 .reqNote{font-size:13px;line-height:1.5;color:var(--ink-3)}
 
+/* 이 상품 찾아줘요 — 모델명 도움말·접수번호·상태 배지 */
+.fieldHelp{font-size:13px;line-height:1.5;color:var(--ink-3);margin-top:-6px}
+.reqTicket{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:4px;padding:12px 13px;border-radius:14px;
+  background:var(--card-2);border:1px solid var(--line);
+}
+.reqTicketLabel{font-size:13px;font-weight:700;line-height:1.4;color:var(--ink-3)}
+.reqCode{font-size:17px;font-weight:800;letter-spacing:.02em;line-height:1.4;color:var(--ink);font-variant-numeric:tabular-nums}
+.reqStatus{
+  display:inline-flex;align-items:center;
+  padding:2px 9px 3px;border-radius:999px;
+  font-size:12.5px;font-weight:800;line-height:1.4;white-space:nowrap;
+}
+.reqStatus.is-received{background:var(--pri-soft);color:var(--pri-ink)}
+.reqStatus.is-checking{background:var(--warn-bg);color:var(--warn)}
+.reqStatus.is-done{background:var(--good-soft);color:var(--good-ink)}
+.reqDoneNote{font-size:13px;line-height:1.5;color:var(--ink-2)}
+.reqItemMeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.reqCodeSmall{font-size:13px;font-weight:800;letter-spacing:.02em;line-height:1.4;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.reqDup{font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink-3)}
+.btn[disabled]{opacity:.65;cursor:default;transform:none}
+
 /* ── 넓은 화면 ────────────────────────────────────── */
 @media (min-width: 720px){
   .wrap{padding-left:24px;padding-right:24px}

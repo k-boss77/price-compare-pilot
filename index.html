@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#FFF9F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23FFC93C'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23191F28' font-family='Arial,sans-serif' font-weight='700'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
         <div class="heroCopy">
           <h1>같은 상품,<br><span>어디가 제일 쌀까요?</span></h1>
           <p class="lede">쿠팡 · G마켓 · 네이버 · 11번가의 가격을 한 화면에서 비교하고, 가장 저렴한 곳으로 바로 이동하세요.</p>
-          <p class="heroMeta"><span class="updatedChip" id="heroUpdated">갱신 시각 확인 중</span><button class="pillBtn heroCta" type="button" data-open-request>비교 요청하기</button></p>
+          <p class="heroMeta"><span class="updatedChip" id="heroUpdated">갱신 시각 확인 중</span><button class="pillBtn heroCta" type="button" data-open-request>이 상품 찾아줘요</button></p>
         </div>
       </div>
     </div>
@@ -78,16 +78,16 @@
     </div>
   </section>
 
-  <section class="requestBanner" aria-label="비교 요청하기">
-    <p class="requestEyebrow">가격 비교 요청</p>
-    <p class="requestTitle" id="requestBannerTitle">찾는 상품이 없나요?</p>
-    <p class="requestSub" id="requestBannerText">상품명과 참고 링크를 이 기기에 메모해 두세요. 접수 폼 연동 후 운영자에게 전달돼요.</p>
+  <section class="requestBanner" aria-label="이 상품 찾아줘요">
+    <p class="requestEyebrow">이 상품 찾아줘요</p>
+    <p class="requestTitle" id="requestBannerTitle">찾고 있는 상품이 있나요?</p>
+    <p class="requestSub" id="requestBannerText">상품명 또는 모델명을 남겨 주세요. 확인 후 이 페이지에 비교 결과를 올려둘게요.</p>
     <form class="quickReq" id="quickReqForm" novalidate>
-      <label class="srOnly" for="quickReqName">찾는 상품 이름</label>
-      <input id="quickReqName" name="quickName" type="text" maxlength="80" autocomplete="off" placeholder="찾는 상품 이름을 적어 주세요">
-      <button class="btn btnPrimary" type="submit">비교 요청하기</button>
+      <label class="srOnly" for="quickReqName">상품명 또는 모델명</label>
+      <input id="quickReqName" name="quickName" type="text" maxlength="80" autocomplete="off" placeholder="예) 비브르 V25000, 애니클리어 HOT3">
+      <button class="btn btnPrimary" type="submit">이 상품 찾아줘요</button>
     </form>
-    <p class="requestNote">요청 메모는 이 기기에만 저장돼요 · 운영자 접수 폼 연동 준비 중</p>
+    <p class="requestNote">쿠팡·G마켓·네이버·11번가 4개 몰 가격을 확인해요 · 이름·연락처 같은 개인정보는 받지 않아요</p>
   </section>
 
   <footer class="foot">
@@ -105,7 +105,7 @@
 </main>
 
 <div class="stickyBar" id="stickyBar">
-  <button class="btn btnPrimary stickyBtn" type="button" data-open-request>찾는 상품이 없나요? 비교 요청하기</button>
+  <button class="btn btnPrimary stickyBtn" type="button" data-open-request>이 상품 찾아줘요</button>
 </div>
 
 <!-- 상세 보기 바텀시트 -->
@@ -128,7 +128,7 @@
   </section>
 </div>
 
-<!-- 비교 요청 모달 -->
+<!-- 이 상품 찾아줘요 모달 -->
 <div class="sheetRoot" id="reqModal" hidden>
   <div class="backdrop" data-close-request></div>
   <section class="sheet sheetTall" role="dialog" aria-modal="true" aria-labelledby="reqTitle" tabindex="-1">
@@ -136,35 +136,41 @@
     <button class="sheetClose" type="button" data-close-request aria-label="닫기">✕</button>
     <div class="sheetBody">
       <div class="reqHead">
-        <h2 id="reqTitle">비교 요청하기</h2>
-        <p id="reqIntro">찾는 상품의 상품명과 참고 링크를 메모해 두세요. 지금은 <b>이 기기에만 저장</b>되고, 운영자 접수 폼 연동 후 전달되도록 준비 중이에요.</p>
+        <h2 id="reqTitle">이 상품 찾아줘요</h2>
+        <p id="reqIntro">찾는 상품의 상품명 또는 모델명을 남겨 주세요. 쿠팡·G마켓·네이버·11번가 4개 몰에서 가격을 확인한 뒤 이 페이지에 비교 결과를 올려둘게요.</p>
       </div>
       <form id="reqForm" novalidate>
         <label class="field" for="reqName">
-          <span class="fieldLabel">상품명 <em>*</em></span>
-          <input id="reqName" name="name" type="text" maxlength="80" autocomplete="off" required placeholder="예: 샤크 무선청소기 에보파워">
+          <span class="fieldLabel">상품명 또는 모델명 <em>*</em></span>
+          <input id="reqName" name="name" type="text" maxlength="80" autocomplete="off" required placeholder="예) 비브르 V25000, 애니클리어 HOT3" aria-describedby="reqHelp">
         </label>
+        <p class="fieldHelp" id="reqHelp">정확한 비교를 위해 모델명·제품번호·용량/색상을 함께 적어주세요. '가습기'처럼 넓은 이름만 있으면 비슷한 상품이 많아 확인이 늦어질 수 있어요.</p>
         <label class="field" for="reqUrl">
           <span class="fieldLabel">참고 링크 <span class="opt">선택</span></span>
           <input id="reqUrl" name="url" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://... 상품 페이지 주소">
         </label>
         <p id="reqError" class="formError" role="alert" hidden></p>
-        <button class="btn btnPrimary btnBlock" id="reqSubmit" type="submit">이 기기에 요청 메모 저장</button>
+        <button class="btn btnPrimary btnBlock" id="reqSubmit" type="submit">요청 남기기</button>
       </form>
       <div id="reqDone" class="reqDone" hidden>
-        <p class="reqDoneTitle" id="reqDoneTitle">이 기기에 요청 메모를 저장했어요</p>
-        <p class="reqDoneSub" id="reqDoneSub">이 기기에만 저장된 메모예요. 운영자에게 자동 접수되지는 않으며, 접수 폼 연동 후 전달할 수 있어요.</p>
+        <p class="reqDoneTitle" id="reqDoneTitle">요청을 받았어요.</p>
+        <p class="reqDoneSub" id="reqDoneSub">확인 후 이 페이지에 비교 결과를 올려둘게요.</p>
+        <div class="reqTicket" aria-label="접수 정보">
+          <span class="reqTicketLabel">접수번호</span>
+          <b class="reqCode" id="reqCode"></b>
+          <span class="reqStatus" id="reqStatus">접수됨</span>
+        </div>
+        <p class="reqDoneNote" id="reqDoneNote" hidden></p>
         <div class="reqDoneActions">
-          <button class="btn btnGhost" type="button" id="reqAgain">다른 상품 요청하기</button>
+          <button class="btn btnGhost" type="button" id="reqAgain">다른 상품 찾아줘요</button>
           <button class="btn btnPrimary" type="button" data-close-request>닫기</button>
         </div>
-        <a class="btn btnGhost btnBlock" id="reqExternal" target="_blank" rel="noopener noreferrer" hidden>외부 접수 폼으로도 보내기</a>
       </div>
       <div id="reqListWrap" class="reqListWrap" hidden>
-        <h3 class="reqListTitle" id="reqListTitle">이 기기에 메모한 요청 <span id="reqCount" class="reqCount">0</span></h3>
+        <h3 class="reqListTitle" id="reqListTitle">내 접수번호 <span id="reqCount" class="reqCount">0</span></h3>
         <ul id="reqList" class="reqList"></ul>
       </div>
-      <p class="reqNote" id="reqNote">메모는 이 브라우저에만 저장돼요. 운영자 접수(구글 폼·시트) 연동은 추후 연결 예정이에요.</p>
+      <p class="reqNote" id="reqNote">접수번호와 상태는 이 브라우저에만 보관돼요. 이름·연락처 같은 개인정보는 받지 않아요.</p>
     </div>
   </section>
 </div>
@@ -175,6 +181,6 @@
   </div>
 </noscript>
 
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>

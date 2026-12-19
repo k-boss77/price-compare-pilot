@@ -1,9 +1,11 @@
-/* 소소템 가격비교 — data/compare.json(v2)을 읽어 4사 비교 카드·상세/이동 안내 바텀시트·비교 요청·관심 상품을 그린다. */
+/* 소소템 가격비교 — data/compare.json(v2)을 읽어 4사 비교 카드·상세/이동 안내 바텀시트·'이 상품 찾아줘요' 접수·관심 상품을 그린다. */
 (function () {
   'use strict';
 
   var DATA_URL = 'data/compare.json';
-  var LS_REQ_KEY = 'pcp_requests_v1';
+  var LS_REQ_KEY = 'pcp_my_requests_v1';
+  var API_REQUEST = '/api/request';
+  var STATUS_LABELS = { received: '접수됨', checking: '확인 중', done: '반영 완료' };
   var LS_WATCH_KEY = 'pcp_watch_v1';
   var PLATFORMS_ORDER = ['coupang', 'gmarket', 'naver', '11st'];
   /* 상품 이미지가 없거나 로드에 실패하면 카테고리별 일러스트로 대체한다. */
@@ -70,7 +72,9 @@
   var reqListWrapEl = $('reqListWrap');
   var reqListEl = $('reqList');
   var reqCountEl = $('reqCount');
-  var reqExternalEl = $('reqExternal');
+  var reqCodeEl = $('reqCode');
+  var reqStatusEl = $('reqStatus');
+  var reqDoneNoteEl = $('reqDoneNote');
   var reqIntroEl = $('reqIntro');
   var reqSubmitEl = $('reqSubmit');
   var reqDoneTitleEl = $('reqDoneTitle');
@@ -685,17 +689,53 @@
     }
   }
 
-  /* ── 비교 요청하기 (이 기기에 요청 메모 저장) ─────────── */
+  /* ── 이 상품 찾아줘요 (접수 API → Neon 저장) ─────────── */
   function getRequests() {
     try {
       var raw = window.localStorage.getItem(LS_REQ_KEY);
       var arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
+      if (!Array.isArray(arr)) return [];
+      /* 이 브라우저에 저장된 내 접수번호만 보관한다. */
+      return arr.filter(function (r) {
+        return r && typeof r.code === 'string' && /^PCP-[A-Z0-9]{8}$/.test(r.code);
+      });
     } catch (e) { return []; }
   }
 
   function saveRequests(list) {
     try { window.localStorage.setItem(LS_REQ_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
+  }
+
+  function statusLabel(status) {
+    return STATUS_LABELS[status] || '접수됨';
+  }
+
+  function kstStamp(iso) {
+    if (!iso) return '-';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '-';
+    var k = new Date(d.getTime() + 9 * 3600 * 1000);
+    return k.toISOString().slice(0, 16).replace('T', ' ');
+  }
+
+  function reqItemHtml(r) {
+    var status = STATUS_LABELS[r.status] ? r.status : 'received';
+    var link = r.url
+      ? '<a class="reqItemLink" href="' + esc(safeUrl(r.url) || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(r.url) + '</a>'
+      : '';
+    return '<li class="reqItem" data-code="' + esc(r.code) + '">' +
+      '<div class="reqItemMain">' +
+        '<span class="reqItemName">' + esc(r.name || '요청한 상품') + '</span>' +
+        link +
+        '<span class="reqItemMeta">' +
+          '<span class="reqCodeSmall">' + esc(r.code) + '</span>' +
+          '<span class="reqStatus is-' + status + '">' + esc(statusLabel(status)) + '</span>' +
+          (Number(r.duplicate_count) > 1 ? '<span class="reqDup">같은 요청 ' + esc(Number(r.duplicate_count)) + '건</span>' : '') +
+        '</span>' +
+        '<span class="reqItemDate">' + esc(kstStamp(r.at)) + ' 접수</span>' +
+      '</div>' +
+      '<button class="reqDel" type="button" data-del-req="' + esc(r.code) + '" aria-label="' + esc(r.code) + ' 접수번호를 목록에서 지우기">지우기</button>' +
+    '</li>';
   }
 
   function renderRequests() {
@@ -707,19 +747,31 @@
       return;
     }
     reqListWrapEl.hidden = false;
-    reqListEl.innerHTML = list.slice().reverse().map(function (r) {
-      var link = r.url
-        ? '<a class="reqItemLink" href="' + esc(safeUrl(r.url) || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(r.url) + '</a>'
-        : '';
-      return '<li class="reqItem">' +
-        '<div class="reqItemMain">' +
-          '<span class="reqItemName">' + esc(r.name) + '</span>' +
-          link +
-          '<span class="reqItemDate">' + esc(stamp(r.at)) + ' 저장</span>' +
-        '</div>' +
-        '<button class="reqDel" type="button" data-del-req="' + esc(r.id) + '" aria-label="' + esc(r.name) + ' 요청 메모 삭제">삭제</button>' +
-      '</li>';
-    }).join('');
+    reqListEl.innerHTML = list.slice().reverse().map(reqItemHtml).join('');
+  }
+
+  /* 내 접수번호 1건씩만 상태를 다시 조회한다 (?code=PCP-...). 목록 조회 API는 쓰지 않는다. */
+  function refreshRequestStatuses() {
+    var list = getRequests();
+    if (!list.length) return;
+    list.forEach(function (r) {
+      fetch(API_REQUEST + '?code=' + encodeURIComponent(r.code), { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !data.ok || !data.status) return;
+          var cur = getRequests();
+          var changed = false;
+          cur.forEach(function (x) {
+            if (x.code === r.code) {
+              if (x.status !== data.status) { x.status = data.status; changed = true; }
+              var dup = Number(data.duplicate_count) || 1;
+              if (Number(x.duplicate_count) !== dup) { x.duplicate_count = dup; changed = true; }
+            }
+          });
+          if (changed) { saveRequests(cur); renderRequests(); }
+        })
+        .catch(function () { /* 상태 조회 실패는 조용히 무시하고 저장된 목록을 그대로 보여 준다 */ });
+    });
   }
 
   function openRequestModal(prefill) {
@@ -727,8 +779,10 @@
     reqDoneEl.hidden = true;
     reqErrorEl.hidden = true;
     reqErrorEl.textContent = '';
+    setSubmitting(false);
     if (typeof prefill === 'string' && prefill) reqNameEl.value = prefill.slice(0, 80);
     renderRequests();
+    refreshRequestStatuses();
     openLayer(reqModalEl);
     window.setTimeout(function () { try { reqNameEl.focus(); } catch (e) {} }, 60);
   }
@@ -738,42 +792,97 @@
     reqErrorEl.hidden = false;
   }
 
+  var reqSubmitting = false;
+  function setSubmitting(on) {
+    reqSubmitting = on;
+    if (!reqSubmitEl) return;
+    reqSubmitEl.disabled = on;
+    reqSubmitEl.textContent = on ? '남기는 중…' : '요청 남기기';
+  }
+
   function handleReqSubmit(ev) {
     ev.preventDefault();
-    var name = reqNameEl.value.trim();
+    if (reqSubmitting) return;
+    var name = reqNameEl.value.replace(/\s+/g, ' ').trim();
     var url = reqUrlEl.value.trim();
     if (!name) {
-      showReqError('상품명을 입력해 주세요.');
+      showReqError('상품명 또는 모델명을 입력해 주세요.');
       reqNameEl.focus();
       return;
     }
-    if (url && !/^https?:\/\//i.test(url)) {
+    if (name.length < 2) {
+      showReqError('상품명 또는 모델명을 조금 더 자세히 적어 주세요.');
+      reqNameEl.focus();
+      return;
+    }
+    if (url && !/^https?:\/\/\S+$/i.test(url)) {
       showReqError('참고 링크는 http:// 또는 https://로 시작하는 주소를 넣어 주세요.');
       reqUrlEl.focus();
       return;
     }
     reqErrorEl.hidden = true;
+    setSubmitting(true);
 
-    var list = getRequests();
-    list.push({
-      id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      name: name.slice(0, 80),
-      url: url.slice(0, 500),
-      at: new Date().toISOString()
-    });
-    var saved = saveRequests(list);
+    fetch(API_REQUEST, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: name.slice(0, 80), url: url.slice(0, 500) })
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (data) {
+          return { status: res.status, data: data || {} };
+        });
+      })
+      .then(function (r) {
+        setSubmitting(false);
+        var data = r.data || {};
+        if (data.ok && data.code) {
+          var entry = {
+            code: String(data.code),
+            name: name.slice(0, 80),
+            url: url.slice(0, 500),
+            at: data.received_at || new Date().toISOString(),
+            status: data.status || 'received',
+            duplicate_count: Number(data.duplicate_count) || 1
+          };
+          var list = getRequests().filter(function (x) { return x.code !== entry.code; });
+          list.push(entry);
+          saveRequests(list);
+          showReqDone(entry, !!data.duplicate);
+          renderRequests();
+          return;
+        }
+        var msg = (data && data.message)
+          ? data.message
+          : (r.status === 429
+            ? '요청이 잠깐 사이에 많이 들어왔어요. 1분 뒤에 다시 시도해 주세요.'
+            : '요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.');
+        showReqError(msg);
+      })
+      .catch(function () {
+        setSubmitting(false);
+        showReqError('요청을 보내지 못했어요. 연결을 확인하고 잠시 후 다시 시도해 주세요.');
+      });
+  }
 
-    var ext = state.data && state.data.request_form_url;
-    if (ext && /^https:\/\//i.test(ext)) {
-      reqExternalEl.href = ext;
-      reqExternalEl.hidden = false;
-    } else {
-      reqExternalEl.hidden = true;
+  function showReqDone(entry, duplicate) {
+    if (reqCodeEl) reqCodeEl.textContent = entry.code;
+    if (reqStatusEl) {
+      var st = STATUS_LABELS[entry.status] ? entry.status : 'received';
+      reqStatusEl.textContent = statusLabel(entry.status);
+      reqStatusEl.className = 'reqStatus is-' + st;
     }
-
-    reqDoneSubEl.textContent = saved
-      ? '이 기기에만 저장된 메모예요. 운영자에게 자동 접수되지는 않으며, 접수 폼 연동 후 전달할 수 있어요.'
-      : '메모를 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.';
+    if (reqDoneTitleEl) reqDoneTitleEl.textContent = '요청을 받았어요.';
+    if (reqDoneSubEl) reqDoneSubEl.textContent = '확인 후 이 페이지에 비교 결과를 올려둘게요.';
+    if (reqDoneNoteEl) {
+      if (duplicate) {
+        reqDoneNoteEl.textContent = '같은 상품 요청이 이미 접수돼 있어요. 기존 접수번호로 안내할게요(같은 요청 ' + (Number(entry.duplicate_count) || 2) + '건).';
+        reqDoneNoteEl.hidden = false;
+      } else {
+        reqDoneNoteEl.textContent = '';
+        reqDoneNoteEl.hidden = true;
+      }
+    }
     reqFormEl.hidden = true;
     reqFormEl.reset();
     reqDoneEl.hidden = false;
@@ -786,6 +895,8 @@
     reqDoneEl.hidden = true;
     reqFormEl.hidden = false;
     reqErrorEl.hidden = true;
+    reqNameEl.value = '';
+    reqUrlEl.value = '';
     reqNameEl.focus();
   }
 
@@ -880,8 +991,8 @@
     if (detailBtn) { openDetailSheet(detailBtn.getAttribute('data-detail')); return; }
     var del = t.closest('[data-del-req]');
     if (del) {
-      var id = del.getAttribute('data-del-req');
-      var list = getRequests().filter(function (r) { return r.id !== id; });
+      var code = del.getAttribute('data-del-req');
+      var list = getRequests().filter(function (r) { return r.code !== code; });
       saveRequests(list);
       renderRequests();
     }

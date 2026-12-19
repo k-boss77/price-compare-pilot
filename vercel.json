@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/request.js": {
+      "maxDuration": 30
+    }
+  }
+}

@@ -3,8 +3,8 @@
   "service": {
     "name": "소소템 가격비교",
     "tagline": "쿠팡 · G마켓 · 네이버 · 11번가 최저가 비교",
-    "request_banner_title": "찾는 상품이 없나요?",
-    "request_banner_text": "상품명과 참고 링크를 이 기기에 메모해 두세요. 접수 폼 연동 후 운영자에게 전달돼요."
+    "request_banner_title": "찾고 있는 상품이 있나요?",
+    "request_banner_text": "상품명 또는 모델명을 남겨 주세요. 확인 후 이 페이지에 비교 결과를 올려둘게요."
   },
   "generated_at": "2026-12-19T12:52:07+09:00",
   "updated_date": "2026-12-19",
