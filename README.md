@@ -14,6 +14,9 @@
 | `styles.css` | v3 UI — 따뜻한 크림 + 소소 노랑 포인트 + 최저가 초록 (라이트/다크 토큰, WCAG 4.5:1, 바텀시트) |
 | `app.js` | `data/compare.json`을 읽어 미니 가격표 카드·상세/이동 안내 바텀시트·요청 메모·관심 상품·정렬 렌더 |
 | `data/compare.json` | 비교 데이터 (schema_version 2) — 이 파일만 교체/갱신하면 내용이 바뀝니다 |
+| `assets/hero-banner.jpg` · `assets/hero-banner-mobile.jpg` | 히어로 배너 이미지 (원본 2048×1152 시안을 데스크톱 1600×900 / 모바일 피사체 크롭 1000×760으로 최적화) |
+| `assets/thumbs/{id}.jpg` | 상품 카드 썸네일 4종 (쿠팡 파트너스 API `productImage`를 600×600·JPEG로 내려받아 로컬 보관) |
+| `assets/illus/*.svg` | 상품 이미지가 없거나 로드 실패 시 쓰는 카테고리 일러스트(가습기·손난로·무선청소기·기타) |
 | `fetch_prices.py` | 24시간 배치 가격 갱신 스크립트 (쿠팡 API + 수동 확인가 파일) |
 | `robots.txt` | 전체 허용 |
 
@@ -42,6 +45,15 @@
 - 가독성: 본문 16px·행간 1.6, 상품명 22~24px, 가격 22~26px, 배송·버튼 15px+, 확인일·제휴 캡션 12.5px+. 주요 텍스트 조합은 WCAG 4.5:1 이상.
 - 카드: 최저가 요약(초록 배지+가격) → 몰별 가격 **미니표**(확인된 몰은 행 버튼 `보기 →`, 미등록/승인 대기는 점선 “준비 중”) → `최저가 보러 가기`(노랑) + `상세 보기`.
 - 상단·요약에 **갱신 시각 칩**(`12-19 12:52 갱신`), 필터에 **정렬**(최저가순·절약순), 하단 비교 요청 섹션은 빠른 입력 → 요청 모달로 연결.
+
+## UI v4 (2026-12-19) — 히어로 배너 · 상품 썸네일
+
+- **히어로 배너**: 구름이 시안 `price-compare-banner-2026-12-19.jpg`를 히어로 카드 배경으로 반영.
+  - 데스크톱(720px+)은 배너를 우측 정렬(`object-fit: contain`)하고 왼쪽에 크림/다크 그라데이션 스크림을 깔아 제목·부제·갱신 칩을 오버레이(실측 대비 7.7:1+, 최소 4.5:1 충족).
+  - 모바일은 상단 이미지 밴드(피사체 크롭 `hero-banner-mobile.jpg`) 아래에 제목·부제를 배치해 피사체와 제목이 겹치거나 잘리지 않는다.
+- **상품 카드 썸네일**: 카드 상단에 썸네일 영역 — `data/compare.json`의 `image_url`(로컬 `assets/thumbs/{id}.jpg`)을 `object-fit: contain`으로 표시. 카테고리 태그·번호·관심 버튼은 썸네일 위에 겹쳐 배치.
+- **카테고리 일러스트 대체**: `image_url`이 없거나 이미지 로드가 실패하면(`error` 캡처) 카테고리별 SVG 일러스트(`assets/illus/humidifier|handwarmer|vacuum|etc.svg`)로 자동 대체.
+- **데이터**: `items[].image_url`(선택 필드) 추가 — 기존 스키마·가격·딥링크 값은 그대로.
 
 ## 앱 내 완결 기능
 
@@ -77,6 +89,7 @@
     {
       "id": "nexover-humidifier", "model": "넥소버 가습기",
       "category_key": "humidifier", "category_label": "가습기",
+      "image_url": "assets/thumbs/nexover-humidifier.jpg",
       "cheaper": "G마켓", "cheaper_platform": "gmarket", "cheaper_price": 23160,
       "cheaper_amount": 1740, "savings_pct": 7.0,
       "price_drop": false, "price_change": false,

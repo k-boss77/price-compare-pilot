@@ -6,6 +6,13 @@
   var LS_REQ_KEY = 'pcp_requests_v1';
   var LS_WATCH_KEY = 'pcp_watch_v1';
   var PLATFORMS_ORDER = ['coupang', 'gmarket', 'naver', '11st'];
+  /* 상품 이미지가 없거나 로드에 실패하면 카테고리별 일러스트로 대체한다. */
+  var CATEGORY_ILLUS = {
+    humidifier: 'assets/illus/humidifier.svg',
+    handwarmer: 'assets/illus/handwarmer.svg',
+    vacuum: 'assets/illus/vacuum.svg'
+  };
+  var FALLBACK_ILLUS = 'assets/illus/etc.svg';
 
   var state = {
     data: null,
@@ -202,6 +209,21 @@
     return '';
   }
 
+  /* ── 상품 카드 썸네일 / 카테고리 일러스트 대체 ───── */
+  function illusFor(item) {
+    return CATEGORY_ILLUS[item && item.category_key] || FALLBACK_ILLUS;
+  }
+
+  function thumbHtml(item) {
+    var imgUrl = (item && typeof item.image_url === 'string' && item.image_url) ? item.image_url : '';
+    var illus = illusFor(item);
+    var alt = (item && item.model ? item.model + ' 상품 이미지' : '상품 이미지');
+    return '<div class="thumb' + (imgUrl ? '' : ' is-fallback') + '">' +
+      (imgUrl ? '<img class="cardThumb" src="' + esc(imgUrl) + '" alt="' + esc(alt) + '" width="600" height="600" loading="lazy" decoding="async">' : '') +
+      '<span class="thumbFallback" aria-hidden="true"><img src="' + esc(illus) + '" alt="" width="320" height="200" loading="lazy" decoding="async"></span>' +
+    '</div>';
+  }
+
   /* ── 카드 렌더 ─────────────────────────────────────── */
   function badgesHtml(offer, winner) {
     var out = [];
@@ -321,32 +343,37 @@
 
     return '' +
       '<article class="card" data-id="' + esc(item.id) + '" data-cat="' + esc(item.category_key || '') + '">' +
-        '<header class="cardHead">' +
+        '<div class="cardMedia">' +
+          thumbHtml(item) +
           '<div class="cardTags">' +
             '<span class="catTag">' + esc(item.category_label || '상품') + '</span>' +
             '<span class="idx" aria-hidden="true">' + idx + '</span>' +
           '</div>' +
           '<button class="watchBtn' + (watched ? ' is-on' : '') + '" type="button" data-watch="' + esc(item.id) + '" aria-pressed="' + (watched ? 'true' : 'false') + '" aria-label="' + esc(item.model + (watched ? ' 관심 상품 해제' : ' 관심 상품 저장')) + '">' + (watched ? '★ 관심' : '☆ 관심') + '</button>' +
-          '<h2 class="model">' + esc(item.model) + '</h2>' +
-          (item.subname ? '<p class="subname">' + esc(item.subname) + '</p>' : '') +
-        '</header>' +
-        '<div class="verdict">' +
-          '<div class="verdictMain">' +
-            '<span class="lowBadge">최저가</span>' +
-            '<span class="verdictPlat plat plat-' + esc(winner.platform) + '">' + esc(item.cheaper || winner.platform_label) + '</span>' +
-            '<span class="verdictPrice">' + esc(won(winner.price)) + '</span>' +
-          '</div>' +
-          '<p class="verdictSub">' + amountHtml + '</p>' +
         '</div>' +
-        '<p class="miniTitle"><span class="miniTitleMain">몰별 가격</span><span class="miniTitleSub">' + active.length + '곳 확인' + (inactive.length ? ' · ' + inactive.length + '곳 준비 중' : '') + '</span></p>' +
-        '<ul class="miniTable" aria-label="몰별 가격 미니표">' + rowsHtml + '</ul>' +
-        '<div class="cardCtas">' + winBtn + detailBtn + '</div>' +
-        (item.note ? '<p class="note">' + esc(item.note) + '</p>' : '') +
-        cautionsHtml +
-        '<details class="more">' +
-          '<summary>비교한 상품 정보</summary>' +
-          '<ul>' + detailRows + '</ul>' +
-        '</details>' +
+        '<div class="cardBody">' +
+          '<header class="cardHead">' +
+            '<h2 class="model">' + esc(item.model) + '</h2>' +
+            (item.subname ? '<p class="subname">' + esc(item.subname) + '</p>' : '') +
+          '</header>' +
+          '<div class="verdict">' +
+            '<div class="verdictMain">' +
+              '<span class="lowBadge">최저가</span>' +
+              '<span class="verdictPlat plat plat-' + esc(winner.platform) + '">' + esc(item.cheaper || winner.platform_label) + '</span>' +
+              '<span class="verdictPrice">' + esc(won(winner.price)) + '</span>' +
+            '</div>' +
+            '<p class="verdictSub">' + amountHtml + '</p>' +
+          '</div>' +
+          '<p class="miniTitle"><span class="miniTitleMain">몰별 가격</span><span class="miniTitleSub">' + active.length + '곳 확인' + (inactive.length ? ' · ' + inactive.length + '곳 준비 중' : '') + '</span></p>' +
+          '<ul class="miniTable" aria-label="몰별 가격 미니표">' + rowsHtml + '</ul>' +
+          '<div class="cardCtas">' + winBtn + detailBtn + '</div>' +
+          (item.note ? '<p class="note">' + esc(item.note) + '</p>' : '') +
+          cautionsHtml +
+          '<details class="more">' +
+            '<summary>비교한 상품 정보</summary>' +
+            '<ul>' + detailRows + '</ul>' +
+          '</details>' +
+        '</div>' +
       '</article>';
   }
 
@@ -771,6 +798,14 @@
     if (parts.length !== 2) return;
     openGoSheet(parts[0], parts[1]);
   }
+
+  /* 썸네일 이미지 로드 실패 시 카테고리 일러스트로 자동 대체 (error는 버블링되지 않아 캡처 단계에서 받는다) */
+  cardsEl.addEventListener('error', function (ev) {
+    var t = ev.target;
+    if (!t || !t.classList || !t.classList.contains('cardThumb')) return;
+    var box = t.closest ? t.closest('.thumb') : null;
+    if (box) box.classList.add('is-fallback');
+  }, true);
 
   cardsEl.addEventListener('click', handleGoClick);
   goBodyEl.addEventListener('click', handleGoClick);

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="무선청소기 일러스트">
+  <rect width="320" height="200" fill="#FFF6E3"/>
+  <circle cx="160" cy="112" r="72" fill="#FFE9A8" opacity=".55"/>
+  <circle cx="74" cy="60" r="6" fill="#9FD3BC"/>
+  <circle cx="252" cy="64" r="5" fill="#FFD764"/>
+  <circle cx="244" cy="148" r="6" fill="#9FD3BC"/>
+  <!-- handle -->
+  <rect x="150" y="26" width="20" height="30" rx="9" fill="#FFC93C" stroke="#2B2118" stroke-width="5"/>
+  <!-- motor -->
+  <circle cx="160" cy="78" r="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="5"/>
+  <circle cx="160" cy="78" r="10" fill="#9FD3BC" stroke="#2B2118" stroke-width="4"/>
+  <!-- shaft -->
+  <rect x="153" y="100" width="14" height="46" rx="7" fill="#FFFFFF" stroke="#2B2118" stroke-width="5"/>
+  <!-- floor head -->
+  <rect x="114" y="142" width="92" height="26" rx="12" fill="#FFC93C" stroke="#2B2118" stroke-width="5"/>
+  <rect x="128" y="152" width="64" height="6" rx="3" fill="#2B2118"/>
+  <circle cx="188" cy="144" r="2.5" fill="#1F7A5C"/>
+</svg>

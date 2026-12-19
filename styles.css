@@ -100,7 +100,23 @@ button{font-family:inherit}
 }
 
 /* ── 헤더 ─────────────────────────────────────────── */
-.hero{padding:18px 0 8px}
+.hero{padding:14px 0 8px}
+.heroCard{
+  position:relative;overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--line);border-radius:24px;
+  box-shadow:var(--shadow);
+}
+/* 히어로 배너 — 모바일은 상단 이미지 밴드 + 아래 텍스트(피사체·제목 겹침 방지) */
+.heroMedia{position:relative;height:212px;overflow:hidden;background:#FDF6E9}
+.heroPicture{display:block;width:100%;height:100%}
+.heroImg{display:block;width:100%;height:100%;object-fit:cover;object-position:74% 44%}
+.heroMedia::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:46px;
+  background:linear-gradient(to bottom,rgba(255,249,240,0),var(--card));
+  pointer-events:none;
+}
+.heroInner{position:relative;z-index:1;padding:16px 16px 18px;display:grid;gap:10px}
 .heroTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{
   display:inline-flex;align-items:center;gap:8px;
@@ -123,7 +139,7 @@ button{font-family:inherit}
 .pillBtn:hover{background:var(--card-2)}
 .pillBtn:active{transform:scale(.97)}
 .hero h1{
-  margin-top:20px;
+  margin-top:8px;
   font-size:clamp(30px,8.2vw,46px);
   line-height:1.18;
   letter-spacing:-.04em;
@@ -145,7 +161,8 @@ button{font-family:inherit}
   line-height:1.6;
   color:var(--ink-2);
 }
-.heroMeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.heroMeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.heroCta{margin-left:auto}
 .updatedChip{
   display:inline-flex;align-items:center;gap:6px;
   padding:5px 11px 6px;border-radius:999px;
@@ -254,8 +271,37 @@ button{font-family:inherit}
   background:var(--card);
   border:1px solid var(--line);
   border-radius:var(--radius);
-  padding:20px 16px 18px;
+  overflow:hidden;
 }
+/* 상품 카드 썸네일 영역 — 이미지 중심 카드 */
+.cardMedia{position:relative;background:#FFFFFF;border-bottom:1px solid var(--line-soft)}
+.thumb{
+  position:relative;width:100%;height:clamp(166px,46vw,224px);
+  display:flex;align-items:center;justify-content:center;
+  background:#FFFFFF;padding:10px 12px;
+}
+.cardThumb{display:block;max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
+.thumbFallback{
+  display:none;position:absolute;inset:0;
+  align-items:center;justify-content:center;
+  background:#FFF6E3;
+}
+.thumbFallback img{display:block;width:100%;height:100%;object-fit:contain}
+.thumb.is-fallback .cardThumb{display:none}
+.thumb.is-fallback .thumbFallback{display:flex}
+.cardMedia .cardTags{
+  position:absolute;left:12px;top:12px;z-index:2;
+  display:flex;align-items:center;gap:6px;min-height:26px;
+}
+.cardMedia .catTag{background:#FFF3CC;color:#5B3D00;box-shadow:0 1px 3px rgba(43,33,24,.12)}
+.cardMedia .idx{background:rgba(255,255,255,.94);color:#5B4E42;box-shadow:0 1px 3px rgba(43,33,24,.1)}
+.cardMedia .watchBtn{
+  position:absolute;top:10px;right:10px;z-index:2;
+  background:rgba(255,255,255,.95);border-color:#E7DAC8;color:#2B2118;
+  box-shadow:0 2px 8px rgba(43,33,24,.14);
+}
+.cardMedia .watchBtn.is-on{background:#FFC93C;border-color:#F5BC24;color:#191F28}
+.cardBody{padding:16px 16px 18px}
 .cardHead{display:grid;gap:5px;position:relative}
 .watchBtn{
   position:absolute;top:0;right:0;
@@ -281,7 +327,7 @@ button{font-family:inherit}
   font-size:12.5px;font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums;
 }
 .model{
-  margin-top:4px;padding-right:96px;
+  margin-top:2px;
   font-size:clamp(22px,5.6vw,24px);line-height:1.3;font-weight:800;letter-spacing:-.03em;color:var(--ink);
 }
 .subname{font-size:15px;line-height:1.5;color:var(--ink-2)}
@@ -652,11 +698,32 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 /* ── 넓은 화면 ────────────────────────────────────── */
 @media (min-width: 720px){
   .wrap{padding-left:24px;padding-right:24px}
-  .hero{padding-top:28px}
+  .hero{padding-top:22px}
+  .heroCard{height:clamp(380px,38vw,470px)}
+  .heroMedia{position:absolute;inset:0;height:auto;overflow:visible;background:var(--card)}
+  .heroImg{object-fit:contain;object-position:right center}
+  .heroMedia::after{display:none}
+  .heroCard::before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,#FFF9F0 0%,#FFF9F0 36%,rgba(255,249,240,.97) 44%,rgba(255,249,240,.78) 52%,rgba(255,249,240,0) 64%);
+  }
+  .heroInner{position:relative;z-index:2;height:100%;width:48%;max-width:490px;padding:26px 0 30px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .heroCopy{display:grid}
+  .hero h1{margin-top:0}
+  .heroMeta{margin-top:16px}
+  .heroCta{margin-left:0}
   .summary{grid-template-columns:1.1fr 1fr;align-items:center;padding:24px 24px}
-  .card{padding:22px 20px 20px}
+  .cardBody{padding:20px 20px 18px}
   .sheet{border-radius:24px;margin-bottom:24px;padding-bottom:24px}
   .sheetRoot{align-items:flex-end}
+}
+@media (prefers-color-scheme: dark){
+  .heroMedia::after{background:linear-gradient(to bottom,rgba(23,19,15,0),var(--card))}
+}
+@media (prefers-color-scheme: dark) and (min-width: 720px){
+  .heroCard::before{
+    background:linear-gradient(90deg,#17130F 0%,#17130F 36%,rgba(23,19,15,.97) 44%,rgba(23,19,15,.78) 52%,rgba(23,19,15,0) 64%);
+  }
 }
 @media (min-width: 900px){
   .stickyBar{display:none}
