@@ -398,7 +398,7 @@
     if (updatedChipEl) updatedChipEl.textContent = chipText;
     if (heroUpdatedEl) heroUpdatedEl.textContent = chipText;
     if (footUpdatedEl) footUpdatedEl.textContent = stamp(state.data && state.data.generated_at) + ' (KST)';
-    if (basisNoteEl) basisNoteEl.textContent = '24시간 배치 갱신 기준 · 비로그인 기준가 · 로그인·멤버십·쿠폰 시 실제 할인가 상이할 수 있음';
+    if (basisNoteEl) basisNoteEl.textContent = '쿠팡 하루 3회(08·13·19시) 자동 갱신 · 비로그인 기준가 · 로그인·멤버십·쿠폰 시 실제 할인가 상이할 수 있음';
 
     winCountsEl.innerHTML = Object.keys(counts).map(function (key) {
       return '<li><span class="winPlat">' + esc(key) + '</span> 최저 <b>' + counts[key] + '</b></li>';
@@ -455,7 +455,7 @@
       cardsEl.hidden = true;
       emptyFilterEl.hidden = false;
       if (state.watchOnly) emptySubEl.textContent = '아직 관심 상품이 없어요. 카드의 ☆ 관심 버튼을 눌러 저장해 보세요.';
-      else if (state.dropOnly) emptySubEl.textContent = '오늘은 가격이 내린 상품이 없어요. 매일 갱신되니 내일 다시 확인해 주세요.';
+      else if (state.dropOnly) emptySubEl.textContent = '오늘은 가격이 내린 상품이 없어요. 쿠팡 가격은 하루 3번(08·13·19시) 자동 갱신돼요.';
       else emptySubEl.textContent = '다른 카테고리나 필터를 선택해 보세요.';
       return;
     }
@@ -566,7 +566,7 @@
         '<h2 class="detailModel" id="detailSheetTitle">' + esc(item.model) + '</h2>' +
         (item.subname ? '<p class="detailSub">' + esc(item.subname) + '</p>' : '') +
         verdictLine +
-        '<p class="detailBasis">24시간 배치 갱신 기준 · 가격 확인일과 배송비 포함 여부를 몰별로 표시해요</p>' +
+        '<p class="detailBasis">쿠팡 하루 3회(08·13·19시) 자동 갱신 · 가격 확인일과 배송비 포함 여부를 몰별로 표시해요</p>' +
       '</div>' +
       '<div class="dSec">' +
         '<h3 class="dSecTitle">몰별 가격 비교 <span class="dSecHint">' + active.length + '개 몰 확인됨</span></h3>' +
@@ -637,7 +637,7 @@
         '<h2 class="detailModel" id="detailTitle">' + esc(item.model) + '</h2>' +
         (item.subname ? '<p class="detailSub">' + esc(item.subname) + '</p>' : '') +
         verdictLine +
-        '<p class="detailBasis">24시간 배치 갱신 기준 · 가격 확인일과 배송비 포함 여부를 몰별로 표시해요</p>' +
+        '<p class="detailBasis">쿠팡 하루 3회(08·13·19시) 자동 갱신 · 가격 확인일과 배송비 포함 여부를 몰별로 표시해요</p>' +
       '</div>' +
       '<div class="dSec">' +
         '<h3 class="dSecTitle">몰별 가격 비교 <span class="dSecHint">' + ordered.filter(hasPrice).length + '개 몰 확인됨</span></h3>' +

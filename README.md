@@ -19,7 +19,9 @@
 | `assets/hero-banner.jpg` · `assets/hero-banner-mobile.jpg` | 히어로 배너 이미지 (원본 2048×1152 시안을 데스크톱 1600×900 / 모바일 피사체 크롭 1000×760으로 최적화) |
 | `assets/thumbs/{id}.jpg` | 상품 카드 썸네일 4종 (쿠팡 파트너스 API `productImage`를 600×600·JPEG로 내려받아 로컬 보관) |
 | `assets/illus/*.svg` | 상품 이미지가 없거나 로드 실패 시 쓰는 카테고리 일러스트(가습기·손난로·무선청소기·기타) |
-| `fetch_prices.py` | 24시간 배치 가격 갱신 스크립트 (쿠팡 API + 수동 확인가 파일) |
+| `scripts/refresh_coupang_prices.py` | 쿠팡 하루 3회(08·13·19시 KST) 자동 가격 갱신 스크립트 (쿠팡 파트너스 Search API) |
+| `.github/workflows/refresh-coupang.yml` | GitHub Actions — `cron: '0 23,4,10 * * *'` + `workflow_dispatch`, 변경 시 `data/compare.json` 커밋·푸시 |
+| `fetch_prices.py` | 수동 실행용 가격 갱신 스크립트 (쿠팡 + 수동 확인가 파일, 하루 1회용 초기 버전) |
 | `robots.txt` | 전체 허용 |
 
 ## 링크 구조 (4사 통합)
@@ -76,7 +78,7 @@
 - **필터·정렬**: 카테고리(전체/가습기/손난로/무선청소기), `▼ 가격 하락`, `★ 관심 상품`, `최저가순`·`절약순`.
 - **관심 상품 찜**: 카드의 `☆ 관심` 토글 → `localStorage(pcp_watch_v1)` 저장, 새로고침 후에도 유지.
 - **이 상품 찾아줘요**: 상단 pill·하단 섹션·모바일 고정 CTA·모달에서 상품명 또는 모델명(필수)과 참고 링크(선택)를 접수합니다. 제출하면 `POST /api/request` → Neon `pcp_requests`에 저장되고 접수번호(`PCP-XXXXXXXX`)와 상태(접수됨 → 확인 중 → 반영 완료)를 보여 줍니다. 내 접수번호 목록만 브라우저 `localStorage(pcp_my_requests_v1)`에 보관하며, 상태는 접수번호 단건 조회(`GET /api/request?code=PCP-...`)로만 갱신합니다. 이름·연락처 같은 개인정보는 받지 않습니다.
-- **가격 기준 명시**: `24시간 배치 갱신 기준`, 각 몰 `확인 YYYY-MM-DD` 표기. 실시간 가격과 혼동되지 않게 안내합니다.
+- **가격 기준 명시**: `쿠팡 하루 3회(08·13·19시) 자동 갱신`, 각 몰 `확인 YYYY-MM-DD` 표기. 실시간 가격과 혼동되지 않게 안내합니다.
 
 ## data/compare.json (schema_version 2)
 
@@ -127,7 +129,22 @@
 - `offers[]`는 4개 슬롯(`coupang` · `gmarket` · `naver` · `11st`)을 항상 가집니다.
 - `status`: `ok`(정상) · `recheck`(재확인 필요) · `expired`(가격 미확인) · `changed`(상품 변경 · 재확인) · `pending`(승인 대기) · `untracked`(가격 미등록)
 
-## 24시간 배치 가격 갱신 (`fetch_prices.py`)
+## 쿠팡 하루 3회(08·13·19시 KST) 자동 갱신 — GitHub Actions
+
+- 워크플로: `.github/workflows/refresh-coupang.yml`
+  - `cron: '0 23,4,10 * * *'` — UTC 23:00 = 08:00 KST · UTC 04:00 = 13:00 KST · UTC 10:00 = 19:00 KST, `workflow_dispatch` 수동 실행 겸용
+  - `permissions: contents: write` — `data/compare.json` 이 바뀐 경우에만 커밋·푸시 → Vercel 자동 재배포
+  - 저장소 Secrets: `COUPANG_ACCESS_KEY` · `COUPANG_SECRET_KEY` (쿠팡 파트너스 API 키와 같은 값, 로그·파일 어디에도 출력하지 않음)
+- 스크립트: `scripts/refresh_coupang_prices.py`
+  - `data/compare.json` 각 상품 `offers[]` 중 쿠팡 offer(`kind=coupang` / `platform=coupang`)만 갱신합니다. G마켓·네이버·11번가 offer 는 건드리지 않습니다.
+  - 검색어: `offer.coupang_query` → `offer.query` → `item.coupang_query` → `item.model` 우선순위.
+  - 기존 `offer.product_id` 와 일치하는 검색 결과만 반영합니다(오탐 방지). 일치 상품이 없거나 API 오류면 **기존 값을 그대로 보존**합니다.
+  - 갱신 필드: `price` · `shipping` · `checked_at`(YYYY-MM-DD KST) · `updated_at`(ISO 8601 KST) · `previous_price`(갱신 직전 가격, `prev_price` 와 같은 값) · `price_change` · `change_pct` · `url`(파트너스 딥링크) · `product_name` · `is_rocket` · `is_free_shipping` · `deal_alert`
+  - 상품 요약 재계산: `cheaper` · `cheaper_platform` · `cheaper_price` · `cheaper_amount` · `savings_pct` + 최저가 별칭 `best_price` · `best_mall`, `price_drop` · `price_change` · `deal_alert` · `updated_at`
+  - 성공한 갱신이 하나라도 있을 때만 `data/compare.json` 을 저장합니다. 전부 실패하면 종료 코드 1과 함께 파일을 그대로 둡니다.
+  - 로컬 실행: `COUPANG_ACCESS_KEY=… COUPANG_SECRET_KEY=… python3 scripts/refresh_coupang_prices.py [--dry-run]`
+
+## 수동 가격 갱신 (`fetch_prices.py` — 쿠팡 + 수동 확인가 파일, 초기 버전)
 
 ```bash
 COUPANG_PARTNERS_ACCESS_KEY=... COUPANG_PARTNERS_SECRET_KEY=... \
@@ -152,7 +169,7 @@ COUPANG_PARTNERS_ACCESS_KEY=... COUPANG_PARTNERS_SECRET_KEY=... \
 }
 ```
 
-GitHub Actions 등으로 하루 1회 돌릴 때(참고용, 저장소 Secrets에 쿠팡 키 등록 필요):
+구 버전 예시(하루 1회) — 현재 운영은 위 `refresh-coupang.yml` 이 쿠팡 가격을 하루 3회(08·13·19시 KST) 갱신합니다.
 
 ```yaml
 name: price-update
