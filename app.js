@@ -334,7 +334,7 @@
     maxSavingEl.textContent = won(totalSaving);
     updatedAtEl.textContent = (state.data && state.data.updated_date) || stamp(state.data && state.data.generated_at);
     if (footUpdatedEl) footUpdatedEl.textContent = stamp(state.data && state.data.generated_at) + ' (KST)';
-    if (basisNoteEl) basisNoteEl.textContent = '24시간 배치 갱신 기준 · 각 몰 확인일(확인 ' + updatedAtEl.textContent + ' 기준) 표기';
+    if (basisNoteEl) basisNoteEl.textContent = '24시간 배치 갱신 기준 · 각 몰 확인일 표기 · 배송비·쿠폰 미반영';
 
     winCountsEl.innerHTML = Object.keys(counts).map(function (key) {
       return '<li><span class="winPlat">' + esc(key) + '</span> 최저 <b>' + counts[key] + '</b></li>';
