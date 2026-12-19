@@ -696,6 +696,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 .reqNote{font-size:13px;line-height:1.5;color:var(--ink-3)}
 
 /* 이 상품 찾아줘요 — 모델명 도움말·접수번호·상태 배지 */
+.nowrap{white-space:nowrap}
 .fieldHelp{font-size:13px;line-height:1.5;color:var(--ink-3);margin-top:-6px}
 .reqTicket{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
