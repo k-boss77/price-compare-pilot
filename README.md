@@ -93,6 +93,13 @@
 - **이 상품 찾아줘요**: 상단 pill·하단 섹션·모바일 고정 CTA·모달에서 상품명 또는 모델명(필수)과 참고 링크(선택)를 접수합니다. 제출하면 `POST /api/request` → Neon `pcp_requests`에 저장되고 접수번호(`PCP-XXXXXXXX`)와 상태(접수됨 → 확인 중 → 반영 완료)를 보여 줍니다. 내 접수번호 목록만 브라우저 `localStorage(pcp_my_requests_v1)`에 보관하며, 상태는 접수번호 단건 조회(`GET /api/request?code=PCP-...`)로만 갱신합니다. 이름·연락처 같은 개인정보는 받지 않습니다.
 - **가격 기준 명시**: `쿠팡 하루 3회(08·13·19시) 자동 갱신`, 각 몰 `확인 YYYY-MM-DD` 표기. 실시간 가격과 혼동되지 않게 안내합니다.
 
+## v12 (2026-12-21) — 네이버 URL 17종 보강 · 동일가 표시 · 쿠팡 갱신 옵션 매칭
+
+- **네이버 URL·가격 보강**: 미확보 17종을 포함해 라이브 23종 중 22종의 네이버 URL·가격·배송조건을 2026-12-21 기준으로 채웠습니다. `search.shopping.naver.com/catalog/<id>`(브랜드 카탈로그) 우선, 카탈로그가 없는 상품은 `search.shopping.naver.com/search/all?query=…` 검색 URL을 씁니다(`url_type: catalog | search`). 기존 스마트스토어 직링크(EZN 지퍼백·파미레 텀블러·티피링크)는 로그인으로 넘어가 카탈로그로 교체했습니다. `정품 스마일스크럽 3개입`은 네이버에서 동일 상품을 확인하지 못해 `준비 중`으로 남겨 두었습니다.
+- **동일가(최저가 타이) 표시**: `offerState()`가 최저가와 같은 가격인 몰을 `tied`로 묶고 `isTie`를 계산합니다. 카드 배지는 `동일 최저가` + 몰 이름(예: `쿠팡 · G마켓`) + `같은 가격이에요`, 행마다 `최저가`·`동일가` 태그가 붙습니다. 상세·이동 시트 요약은 `최저가 쿠팡 · G마켓 26,600원 · 동일가 (2곳)`. 이전에는 `절약 0원`·`단일 최저가`로 표시되던 경우입니다.
+- **플래그 상품 정정(2026-12-21 확인)**: 하루온 핫팩은 쿠팡 같은 `product_id` 안 판매처·옵션 중 50g×10개입 1개 최저가(5,950원·일반배송 무료배송)와 G마켓 옵션 06번(8,500원) 기준으로 정리. 파미레 텀블러는 쿠팡 350ml 카키그레이 1개 옵션 8,050원으로 복원. 애니클리어 HOT3는 G마켓 공식몰(iGPB-HOT3)·쿠팡·네이버 카탈로그 동일 상품 확인(`same_product_flag: false`, G마켓 15,900원). 스마일스크럽은 쿠팡·G마켓 동일 상품·수량(3개입) 확인.
+- **쿠팡 자동 갱신 옵션 매칭 수정**: `pick_same_pid()`가 ① 기존 `offer.url`의 `vendorItemId`와 같은 판매 항목 → ② 같은 상품명 후보 → ③ 직전 가격과 가장 가까운 후보 순으로 고릅니다. 그 전에는 같은 `product_id` 안 다른 판매처가 잡혀 하루온 7,980→14,930원, 파미레 8,050→21,270원으로 가격이 튀었습니다.
+
 ## data/compare.json (schema_version 3)
 
 - v3 추가 필드: `sort_options[]`, `categories[].pending_note`, `items[].category_key`(living/kitchen/appliance/digital/beauty/food), `subcategory`, `rank`, `global_rank`, `unit_price {label, value}`, `match {brand, model_code, spec, exclude}`, `same_product_flag`, `offers[].coupang_query`·`product_id`·`match_type`·`match_label`, `offers[].pending_note`·`shipping_fee`·`goodscode`·`url_type`.

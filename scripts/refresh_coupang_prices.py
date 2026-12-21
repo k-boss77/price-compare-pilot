@@ -40,6 +40,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -121,10 +122,22 @@ def norm_name(name):
     return "".join(str(name or "").lower().split())
 
 
+def _vendor_item_id(product):
+    try:
+        query = urllib.parse.urlparse(str(product.get("productUrl") or "")).query
+        values = urllib.parse.parse_qs(query).get("vendorItemId") or []
+        return values[0] if values else ""
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def pick_same_pid(same, offer):
-    """같은 product_id 가 여러 건(옵션·판매자별 가격 상이)일 때 지금 보고 있는 옵션을 고른다.
+    """같은 product_id 가 여러 건(옵션·판매자별 가격 상이)일 때 같은 상품·옵션을 고른다.
 
     규칙
+      0) (2026-12-21 추가) 기존 offer.url 의 vendorItemId 와 같은 판매 항목이 있으면 그것.
+         -> 하루온 핫팩(7,980->14,930원)·파미레 텀블러(8,050->21,270원)처럼
+            같은 product_id 안에서 다른 판매처·옵션으로 가격이 튀는 것을 막는다.
       1) 기존 offer.product_name 과 정규화 이름이 정확히 같은 후보 (여럿이면 그 안에서)
       2) 현재 offer.price 와 가장 가까운 가격
       3) 그래도 같으면 먼저 나온 후보
@@ -132,6 +145,11 @@ def pick_same_pid(same, offer):
     """
     if len(same) == 1:
         return same[0]
+    m = re.search(r"vendorItemId=(\d+)", str(offer.get("url") or ""))
+    if m:
+        hit = [p for p in same if _vendor_item_id(p) == m.group(1)]
+        if hit:
+            return hit[0]
     group = same
     old_name = norm_name(offer.get("product_name"))
     if old_name:

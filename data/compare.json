@@ -6,7 +6,7 @@
     "request_banner_title": "찾고 있는 상품이 있나요?",
     "request_banner_text": "상품명 또는 모델명을 남겨 주세요. 확인 후 이 페이지에 비교 결과를 올려둘게요."
   },
-  "generated_at": "2026-12-21T08:34:47+09:00",
+  "generated_at": "2026-12-21T12:00:00+09:00",
   "updated_date": "2026-12-21",
   "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
   "affiliate_notice": "쿠팡 파트너스 · 링크프라이스(G마켓) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
@@ -115,15 +115,15 @@
         ]
       },
       "same_product_flag": false,
-      "cheaper": "G마켓",
-      "cheaper_platform": "gmarket",
-      "cheaper_price": 16380,
-      "cheaper_amount": 3520,
-      "savings_pct": 17.7,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 15900,
+      "cheaper_amount": 480,
+      "savings_pct": 2.9,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 카탈로그 1팩(24롤) 옵션 최저 15,900원·무료배송(판매처 20). 카탈로그 기본 2팩은 30,070원.",
       "cautions": [],
       "offers": [
         {
@@ -179,10 +179,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "크리넥스 럭스 시그니처 3겹 화장지 30m, 24롤, 1팩",
+          "price": 15900,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 15900,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/62426280428",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -194,9 +203,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 16380,
-      "best_mall": "G마켓",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 15900,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 1
     },
     {
@@ -229,7 +238,7 @@
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 280R10G 스토어 최저 22,000원·무료배송. 카탈로그는 280R10B(블루)뿐이라 제외.",
       "cautions": [],
       "offers": [
         {
@@ -285,10 +294,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "매직캔 정품리필봉투 280그린 (27리터용) 280R10G",
+          "price": 22000,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 22000,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/search/all?query=%EB%A7%A4%EC%A7%81%EC%BA%94%20%EC%A0%95%ED%92%88%EB%A6%AC%ED%95%84%EB%B4%89%ED%88%AC%20280%EA%B7%B8%EB%A6%B0%20280R10G",
+          "url_type": "search",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -302,7 +320,7 @@
       ],
       "best_price": 19800,
       "best_mall": "G마켓",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 5
     },
     {
@@ -329,16 +347,18 @@
         ]
       },
       "same_product_flag": false,
-      "cheaper": "G마켓",
-      "cheaper_platform": "gmarket",
-      "cheaper_price": 3870,
-      "cheaper_amount": 280,
-      "savings_pct": 6.7,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 2900,
+      "cheaper_amount": 970,
+      "savings_pct": 25.1,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
       "note": "",
-      "cautions": [],
+      "cautions": [
+        "네이버 220ml 단품 최저가는 2,900원에 배송비 4,000원이 별도로 붙습니다(배송비 포함 6,900원)."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -394,10 +414,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "WD40 방청제 220ml",
+          "price": 2900,
+          "shipping": "배송비 4,000원",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 2900,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/search/all?query=WD-40%20%EB%B0%A9%EC%B2%AD%EC%A0%9C%20220ml",
+          "url_type": "search",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -409,9 +438,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 3870,
-      "best_mall": "G마켓",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 2900,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 9
     },
     {
@@ -440,17 +469,19 @@
         ]
       },
       "same_product_flag": false,
-      "cheaper": "G마켓",
-      "cheaper_platform": "gmarket",
-      "cheaper_price": 7660,
-      "cheaper_amount": 7270,
-      "savings_pct": 48.7,
-      "price_drop": true,
-      "price_change": true,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 3740,
+      "cheaper_amount": 2210,
+      "savings_pct": 37.1,
+      "price_drop": false,
+      "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "하루온 붙이는 핫팩 50g 10개입 1개 기준 가격입니다.",
       "cautions": [
-        "쿠팡 가격은 50g×10개입 쿠폰가 기준입니다. 쿠폰 조건이 바뀌면 실제 결제가가 달라질 수 있어요."
+        "쿠팡은 같은 상품(product_id 8391768862)에 판매처·옵션이 여러 개라 50g×10개입 1개 최저가(일반배송·무료배송 5,950원) 기준으로 표시합니다. 로켓배송 옵션은 14,930~15,550원대입니다.",
+        "G마켓은 상품 페이지 옵션 06번(하루온팩 핫팩 50g 10개) 8,500원·무료배송 기준입니다(12/19 쿠폰가 7,660원).",
+        "네이버 카탈로그 10개 옵션 최저 3,740원이며 배송비는 별도입니다."
       ],
       "offers": [
         {
@@ -458,19 +489,19 @@
           "platform_label": "쿠팡",
           "kind": "coupang",
           "program": "쿠팡 파트너스",
-          "product_name": "하루온 붙이는 핫팩 50g 10개입",
-          "price": 14930,
-          "shipping": "로켓배송 · 배송비 별도",
+          "product_name": "하루온 붙이는 핫팩 50g 10개입, 1개",
+          "price": 5950,
+          "shipping": "일반배송 · 무료배송",
           "checked_at": "2026-12-21",
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
-          "prev_price": 15550,
-          "previous_price": 15550,
-          "price_change": -620,
-          "change_pct": -4.0,
+          "prev_price": 5950,
+          "previous_price": 5950,
+          "price_change": 0,
+          "change_pct": 0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8391768862&itemId=24191289030&vendorItemId=90834904373&traceid=V0-153-97106676b8d12b43&requestid=20261221083452754194707086&token=31850C%7CMIXED&pt=0&slot=9",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8391768862&itemId=24478037232&vendorItemId=96398871438&traceid=V0-153-97106676b8d12b43&clickBeacon=b1d07340-fce3-11f1-9d22-6714c434f15d%7E3&requestid=20261221111029578256866881&token=31850C%7CMIXED&pt=1&slot=2",
           "product_id": 8391768862,
           "is_rocket": true,
           "is_free_shipping": false,
@@ -487,13 +518,13 @@
           "merchant": "gmarket",
           "program": "링크프라이스",
           "product_name": "하루온 붙이는 핫팩 50g 10개입",
-          "price": 7660,
+          "price": 8500,
           "shipping": "무료배송",
-          "checked_at": "2026-12-19",
+          "checked_at": "2026-12-21",
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
-          "prev_price": 7660,
+          "prev_price": 8500,
           "price_change": 0,
           "change_pct": 0,
           "target_url": "https://item.gmarket.co.kr/Item?goodscode=4200292798",
@@ -506,10 +537,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "하루온 붙이는 핫팩 50g (10개)",
+          "price": 3740,
+          "shipping": "배송비 별도",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 3740,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/53663904805",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -521,9 +561,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 7660,
-      "best_mall": "G마켓",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 3740,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 13
     },
     {
@@ -545,15 +585,15 @@
         "exclude": []
       },
       "same_product_flag": false,
-      "cheaper": "쿠팡",
-      "cheaper_platform": "coupang",
-      "cheaper_price": 8230,
-      "cheaper_amount": 5330,
-      "savings_pct": 39.3,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 7800,
+      "cheaper_amount": 430,
+      "savings_pct": 5.2,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 카탈로그 30cm×100m 최저 7,800원+3,500원(배송비 포함 10,800원, 판매처 1,058).",
       "cautions": [
         "쿠팡 가격은 30cm×100m 쿠폰가 기준입니다. 쿠폰 조건이 바뀌면 실제 결제가가 달라질 수 있어요."
       ],
@@ -612,10 +652,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "크린랲 오리지널 크린랩 30cm x 100m, 1개",
+          "price": 7800,
+          "shipping": "배송비 3,500원",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 7800,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/53072417095",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -627,9 +676,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 8230,
-      "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 7800,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 2
     },
     {
@@ -654,18 +703,16 @@
         "exclude": []
       },
       "same_product_flag": false,
-      "cheaper": "쿠팡",
-      "cheaper_platform": "coupang",
-      "cheaper_price": 22400,
-      "cheaper_amount": 1420,
-      "savings_pct": 6.0,
-      "price_drop": false,
-      "price_change": false,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 20820,
+      "cheaper_amount": 1580,
+      "savings_pct": 7.1,
+      "price_drop": true,
+      "price_change": true,
       "deal_alert": false,
-      "note": "",
-      "cautions": [
-        "네이버 배송 조건은 아직 확인되지 않았습니다(확인 필요)."
-      ],
+      "note": "네이버 카탈로그 210매 최저 20,820원(G마켓)+3,000원(배송비 포함 22,260원, 판매처 123). 기존 스마트스토어 직링크는 로그인으로 넘어가 카탈로그로 교체.",
+      "cautions": [],
       "offers": [
         {
           "platform": "coupang",
@@ -720,18 +767,18 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "product_name": "EZn이지엔 더블지퍼백 냉장 냉동 겸용, 대(L), 210개입, 1개",
-          "price": 24980,
-          "shipping": "확인 필요",
-          "checked_at": "2026-12-19",
+          "product_name": "이지엔 더블지퍼백 L(대형), 210매, 1개",
+          "price": 20820,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-21",
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
           "prev_price": 24980,
-          "price_change": 0,
-          "change_pct": 0,
-          "url": "https://smartstore.naver.com/main/products/12698478442",
-          "url_type": "store",
+          "price_change": -4160,
+          "change_pct": -16.7,
+          "url": "https://search.shopping.naver.com/catalog/60600997669",
+          "url_type": "catalog",
           "affiliate": false
         },
         {
@@ -744,9 +791,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 22400,
-      "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 20820,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 6
     },
     {
@@ -780,7 +827,9 @@
       "price_change": false,
       "deal_alert": false,
       "note": "",
-      "cautions": [],
+      "cautions": [
+        "쿠팡·G마켓 모두 '스마일스크럽 수세미 흡착홀더 포함 랜덤발송, 3개입' 동일 상품·수량으로 확인됐습니다(2026-12-21)."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -838,7 +887,7 @@
           "affiliate": false,
           "status": "pending",
           "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "pending_note": "네이버에서는 같은 정품 스마일스크럽 3개입 상품을 확인하지 못했어요."
         },
         {
           "platform": "11st",
@@ -852,7 +901,7 @@
       ],
       "best_price": 8810,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 10
     },
     {
@@ -878,17 +927,17 @@
         "exclude": []
       },
       "same_product_flag": false,
-      "cheaper": "쿠팡",
-      "cheaper_platform": "coupang",
-      "cheaper_price": 13900,
-      "cheaper_amount": 5900,
-      "savings_pct": 29.8,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 11310,
+      "cheaper_amount": 2590,
+      "savings_pct": 18.6,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 50개입×1개 최저 11,310원(정상가 12,700원 10% 할인)+3,000원. 쿠폰가 10,300원+3,500원·무료배송 14,920원 등. 카탈로그 없음.",
       "cautions": [
-        "쿠팡 상품명에 매수 표기가 없어 용량·구성(50개입×2 = 100매) 기준으로 단위가격을 계산했습니다."
+        "네이버 최저가는 11,310원(50개입 1개, 정상가 12,700원 10% 할인)+배송비 3,000원 기준입니다."
       ],
       "offers": [
         {
@@ -944,10 +993,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "프로그 하루에 한장씩 빨아쓰는 행주 50개입 x 1개",
+          "price": 11310,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 11310,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/search/all?query=%ED%94%84%EB%A1%9C%EA%B7%B8%20%ED%95%98%EB%A3%A8%EC%97%90%20%ED%95%9C%EC%9E%A5%EC%94%A9%20%EB%B9%A8%EC%95%84%EC%93%B0%EB%8A%94%20%ED%96%89%EC%A3%BC%2050%EA%B0%9C%EC%9E%85",
+          "url_type": "search",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -959,9 +1017,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 13900,
-      "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 11310,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 14
     },
     {
@@ -989,18 +1047,18 @@
         ]
       },
       "same_product_flag": false,
-      "cheaper": "G마켓",
-      "cheaper_platform": "gmarket",
-      "cheaper_price": 9900,
-      "cheaper_amount": 170,
-      "savings_pct": 1.7,
-      "price_drop": false,
-      "price_change": false,
+      "cheaper": "쿠팡",
+      "cheaper_platform": "coupang",
+      "cheaper_price": 8050,
+      "cheaper_amount": 1750,
+      "savings_pct": 17.9,
+      "price_drop": true,
+      "price_change": true,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 카탈로그 DK 텀블러 350ml 최저 9,800원(쿠팡)+3,000원(배송비 포함 10,430원, 판매처 77). 기존 스마트스토어 직링크는 로그인으로 넘어가 카탈로그로 교체.",
       "cautions": [
-        "쿠팡 가격은 350ml·카키그레이 1개 옵션 기준입니다.",
-        "네이버 배송 조건은 아직 확인되지 않았습니다(확인 필요)."
+        "쿠팡 가격은 350ml·카키그레이 1개 옵션 기준입니다(8,050원).",
+        "네이버 카탈로그 최저 9,800원+배송비 3,000원(배송비 포함 10,430원) 기준입니다."
       ],
       "offers": [
         {
@@ -1008,19 +1066,19 @@
           "platform_label": "쿠팡",
           "kind": "coupang",
           "program": "쿠팡 파트너스",
-          "product_name": "파미레 DK 스텐 보온 보냉 데일리 텀블러",
-          "price": 21270,
+          "product_name": "파미레 DK 스텐 보온 보냉 데일리 텀블러, 카키그레이, 350ml, 1개",
+          "price": 8050,
           "shipping": "로켓배송 · 배송비 별도",
           "checked_at": "2026-12-21",
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
-          "prev_price": 21270,
-          "previous_price": 21270,
+          "prev_price": 8050,
+          "previous_price": 8050,
           "price_change": 0,
-          "change_pct": 0.0,
+          "change_pct": 0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7475655713&itemId=25869463071&vendorItemId=96121460862&traceid=V0-153-9499db9c7a8e6509&requestid=20261221083500410164731846&token=31850C%7CMIXED&pt=0&slot=8",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7475655713&itemId=24402828336&vendorItemId=91417626333&traceid=V0-153-9499db9c7a8e6509&clickBeacon=15155a60-fce4-11f1-ac17-620bde3b6eeb%7E3&requestid=20261221111316137108266833&token=31850C%7CMIXED&pt=1&slot=2",
           "product_id": 7475655713,
           "is_rocket": true,
           "is_free_shipping": false,
@@ -1057,18 +1115,18 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "product_name": "파미레 DK 스텐 보온 보냉 데일리 텀블러, 카키그레이, 350ml, 1개",
-          "price": 10070,
-          "shipping": "확인 필요",
-          "checked_at": "2026-12-19",
+          "product_name": "DK 스텐 보온보냉 텀블러 350ml",
+          "price": 9800,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-21",
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
           "prev_price": 10070,
-          "price_change": 0,
-          "change_pct": 0,
-          "url": "https://smartstore.naver.com/main/products/12005055975",
-          "url_type": "store",
+          "price_change": -270,
+          "change_pct": -2.7,
+          "url": "https://search.shopping.naver.com/catalog/59847333859",
+          "url_type": "catalog",
           "affiliate": false
         },
         {
@@ -1081,9 +1139,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 9900,
-      "best_mall": "G마켓",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 8050,
+      "best_mall": "쿠팡",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 17
     },
     {
@@ -1108,15 +1166,15 @@
         "exclude": []
       },
       "same_product_flag": false,
-      "cheaper": "G마켓",
-      "cheaper_platform": "gmarket",
-      "cheaper_price": 22990,
-      "cheaper_amount": 1910,
-      "savings_pct": 7.7,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 22740,
+      "cheaper_amount": 250,
+      "savings_pct": 1.1,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "쿠팡은 일반배송·무료배송, G마켓은 스타배송·1.5만원 이상 무료배송입니다.",
+      "note": "네이버 카탈로그 NXH-721 최저 22,740원·무료배송(판매처 54, 배송비 포함 혜택가 22,400원).",
       "cautions": [],
       "offers": [
         {
@@ -1172,10 +1230,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "넥소버 초음파 가습기 NXH-721 3.5L 무드등 화이트",
+          "price": 22740,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 22740,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/56260583277",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -1187,9 +1254,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 22990,
-      "best_mall": "G마켓",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 22740,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 3
     },
     {
@@ -1210,19 +1277,19 @@
         ],
         "exclude": []
       },
-      "same_product_flag": true,
-      "cheaper": "G마켓",
-      "cheaper_platform": "gmarket",
-      "cheaper_price": 15110,
-      "cheaper_amount": 790,
-      "savings_pct": 5.0,
+      "same_product_flag": false,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 12720,
+      "cheaper_amount": 3180,
+      "savings_pct": 20.0,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "쿠팡 비교 상품은 'HOT3' 명칭의 5,000mAh 손난로(15,900원)입니다.",
+      "note": "G마켓 애니클리어 공식몰(iGPB-HOT3)·쿠팡·네이버 카탈로그가 모두 같은 애니클리어 HOT3 5,000mAh 상품으로 확인됐습니다.",
       "cautions": [
-        "쿠팡 검색 결과에 '애니클리어' 브랜드의 HOT3가 없어, 같은 'HOT3' 명칭의 5,000mAh 손난로(브랜드 표기 없음)와 비교했습니다. 동일 상품인지 확인이 필요합니다.",
-        "G마켓 가격은 쿠폰가 기준입니다(기존가 15,900원 → 쿠폰가 15,110원, 쿠폰 받기 후 적용). 2026-12-19 G마켓 상품 페이지에서 재확인했습니다."
+        "G마켓 가격은 2026-12-21 판매가(15,900원, 애니클리어 공식몰 iGPB-HOT3) 기준입니다. 12/19에는 쿠폰가 15,110원이었습니다.",
+        "네이버 카탈로그 최저는 12,720원(지그재그)+배송비 3,000원이며, 배송비 포함 혜택가 13,900원입니다."
       ],
       "offers": [
         {
@@ -1259,13 +1326,13 @@
           "merchant": "gmarket",
           "program": "링크프라이스",
           "product_name": "애니클리어 HOT3 충전식 손난로 5,000mAh",
-          "price": 15110,
+          "price": 15900,
           "shipping": "무료배송",
-          "checked_at": "2026-12-19",
+          "checked_at": "2026-12-21",
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
-          "prev_price": 15110,
+          "prev_price": 15900,
           "price_change": 0,
           "change_pct": 0,
           "target_url": "https://item.gmarket.co.kr/Item?goodscode=1949196343",
@@ -1278,10 +1345,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "애니클리어 양면발열 충전식 손난로 보조배터리 IGPB-HOT3",
+          "price": 12720,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 12720,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/62805917804",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -1293,9 +1369,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 15110,
-      "best_mall": "G마켓",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 12720,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 7
     },
     {
@@ -1325,10 +1401,8 @@
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "쿠팡 최저가는 로켓배송이며 배송비가 별도입니다.",
-      "cautions": [
-        "네이버 배송 조건은 아직 확인되지 않았습니다(확인 필요)."
-      ],
+      "note": "쿠팡 최저가는 로켓배송이며 배송비가 별도입니다. 네이버 카탈로그 최저 138,000원(쿠팡)이며, 공식몰 VIVRE KOREA 139,000원·무료배송 기준으로 표시합니다.",
+      "cautions": [],
       "offers": [
         {
           "platform": "coupang",
@@ -1371,16 +1445,16 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "product_name": "비브르 무선 스틱 청소기 BLDC V25000",
+          "product_name": "비브르 무선청소기 스톰파워 V25000 화이트",
           "price": 139000,
           "shipping": "무료배송",
-          "checked_at": "2026-12-18",
-          "age_days": 1,
+          "checked_at": "2026-12-21",
+          "age_days": 0,
           "status": "ok",
           "status_label": "정상",
           "prev_price": 139000,
           "price_change": 0,
-          "change_pct": 0,
+          "change_pct": 0.0,
           "url": "https://search.shopping.naver.com/catalog/59455611632",
           "url_type": "catalog",
           "affiliate": false
@@ -1397,7 +1471,7 @@
       ],
       "best_price": 139000,
       "best_mall": "네이버",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 11
     },
     {
@@ -1427,10 +1501,8 @@
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "쿠팡 제트클린은 일반배송·배송비 별도(119,000원)입니다.",
-      "cautions": [
-        "네이버 배송 조건은 아직 확인되지 않았습니다(확인 필요)."
-      ],
+      "note": "쿠팡 제트클린은 일반배송·배송비 별도(119,000원)입니다. 네이버는 아이룸 공식스토어 108,900원(쿠폰가 107,900원)·무료배송 기준입니다.",
+      "cautions": [],
       "offers": [
         {
           "platform": "coupang",
@@ -1473,16 +1545,16 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "product_name": "아이룸 차이슨 제트클린 무선청소기",
+          "product_name": "아이룸 무선 청소기 차이슨 제트클린 BLDC 핸디 스틱 진공 단품",
           "price": 108900,
           "shipping": "무료배송",
-          "checked_at": "2026-12-18",
-          "age_days": 1,
+          "checked_at": "2026-12-21",
+          "age_days": 0,
           "status": "ok",
           "status_label": "정상",
           "prev_price": 108900,
           "price_change": 0,
-          "change_pct": 0,
+          "change_pct": 0.0,
           "url": "https://search.shopping.naver.com/search/all?query=%EC%95%84%EC%9D%B4%EB%A3%B8%20%EC%B0%A8%EC%9D%B4%EC%8A%A8%20%EC%A0%9C%ED%8A%B8%ED%81%B4%EB%A6%B0%20%EB%AC%B4%EC%84%A0%EC%B2%AD%EC%86%8C%EA%B8%B0",
           "url_type": "search",
           "affiliate": false
@@ -1499,7 +1571,7 @@
       ],
       "best_price": 108900,
       "best_mall": "네이버",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 15
     },
     {
@@ -1524,12 +1596,12 @@
       "cheaper": "쿠팡",
       "cheaper_platform": "coupang",
       "cheaper_price": 19800,
-      "cheaper_amount": 8870,
-      "savings_pct": 30.9,
+      "cheaper_amount": 0,
+      "savings_pct": 0.0,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 검색 결과 블라우풍트 공식몰/브랜드스토어 BLP-HD2500 19,800원·무료배송(블랙·화이트 등). 카탈로그 미형성.",
       "cautions": [],
       "offers": [
         {
@@ -1586,10 +1658,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "블라우풍트 헤어드라이기 2400W BLP-HD2500",
+          "price": 19800,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 19800,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/search/all?query=%EB%B8%94%EB%9D%BC%EC%9A%B0%ED%92%8D%ED%8A%B8%20%ED%97%A4%EC%96%B4%EB%93%9C%EB%9D%BC%EC%9D%B4%EA%B8%B0%202400W",
+          "url_type": "search",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -1603,7 +1684,7 @@
       ],
       "best_price": 19800,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 18
     },
     {
@@ -1628,12 +1709,12 @@
       "cheaper": "쿠팡",
       "cheaper_platform": "coupang",
       "cheaper_price": 25320,
-      "cheaper_amount": 580,
-      "savings_pct": 2.2,
+      "cheaper_amount": 0,
+      "savings_pct": 0.0,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 카탈로그 유닉스 UN-A1690 최저 25,320원(쿠팡)·무료배송, G마켓·유닉스전자 25,900원.",
       "cautions": [],
       "offers": [
         {
@@ -1689,10 +1770,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "유닉스 UN-A1690 화이트골드",
+          "price": 25320,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 25320,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/52938201255",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -1706,7 +1796,7 @@
       ],
       "best_price": 25320,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 20
     },
     {
@@ -1731,12 +1821,12 @@
       "cheaper": "쿠팡",
       "cheaper_platform": "coupang",
       "cheaper_price": 52040,
-      "cheaper_amount": 14320,
-      "savings_pct": 21.6,
+      "cheaper_amount": 0,
+      "savings_pct": 0.0,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 카탈로그 마시멜로 CR-0215M 최저 54,340원(그레이스 화이트). 퓨어 핑크(CR-0215MP) 옵션 52,040원·무료배송(쿠팡).",
       "cautions": [],
       "offers": [
         {
@@ -1792,10 +1882,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "쿠쿠전자 마시멜로 CR-0215M 2인용 퓨어 핑크",
+          "price": 52040,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 52040,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/54239993820",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -1809,7 +1908,7 @@
       ],
       "best_price": 52040,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 21
     },
     {
@@ -1832,12 +1931,12 @@
       "cheaper": "쿠팡",
       "cheaper_platform": "coupang",
       "cheaper_price": 27900,
-      "cheaper_amount": 8430,
-      "savings_pct": 23.2,
+      "cheaper_amount": 0,
+      "savings_pct": 0.0,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 검색 결과 HL-D205 북극곰 M 100x180cm 27,900원·무료배송(쿠팡). HL-D205(25) 24,900원 무료 표기도 있음(사이즈 미확인).",
       "cautions": [
         "쿠팡 가격은 100×180cm 옵션의 쿠폰가 기준입니다. 쿠폰 조건이 바뀌면 실제 결제가가 달라질 수 있어요."
       ],
@@ -1895,10 +1994,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "한일의료기 탄소열선 고급 전기요 HL-D205 북극곰 M 100x180cm",
+          "price": 27900,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 27900,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/search/all?query=%ED%95%9C%EC%9D%BC%EC%9D%98%EB%A3%8C%EA%B8%B0%20HL-D205",
+          "url_type": "search",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -1912,7 +2020,7 @@
       ],
       "best_price": 27900,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 22
     },
     {
@@ -2028,7 +2136,7 @@
       ],
       "best_price": 98000,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 23
     },
     {
@@ -2057,15 +2165,15 @@
         ]
       },
       "same_product_flag": false,
-      "cheaper": "G마켓",
-      "cheaper_platform": "gmarket",
-      "cheaper_price": 11730,
-      "cheaper_amount": 1170,
-      "savings_pct": 9.1,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 8620,
+      "cheaper_amount": 3110,
+      "savings_pct": 26.5,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 카탈로그 AA 16개입 최저 8,620원+3,000원(배송비 포함 10,800원, 판매처 265).",
       "cautions": [
         "쿠팡 가격은 AA 12+4입(16개입) 쿠폰가 기준입니다. 쿠폰 조건이 바뀌면 실제 결제가가 달라질 수 있어요."
       ],
@@ -2123,10 +2231,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "에너자이저 맥스 알카라인 AA 건전지 16개입, 1개",
+          "price": 8620,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 8620,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/58042396409",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -2138,9 +2255,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 11730,
-      "best_mall": "G마켓",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 8620,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 4
     },
     {
@@ -2173,7 +2290,7 @@
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 EXCERIA G3 128GB 스토어 최저 36,900원+2,500원(G마켓·디스컴 등). 카탈로그 34,450원은 구형 EXCERIA(U1)라 제외.",
       "cautions": [],
       "offers": [
         {
@@ -2230,10 +2347,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "KIOXIA EXCERIA G3 microSD card 128GB",
+          "price": 36900,
+          "shipping": "배송비 2,500원",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 36900,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/search/all?query=%ED%82%A4%EC%98%A4%EC%8B%9C%EC%95%84%20EXCERIA%20G3%20microSD%20128GB",
+          "url_type": "search",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -2247,7 +2373,7 @@
       ],
       "best_price": 33950,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 8
     },
     {
@@ -2281,7 +2407,7 @@
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 카탈로그 U52 64GB 최저 22,300원+3,000원(배송비 포함 혜택가 22,300원, 판매처 24). 22,300원 무료배송 스토어도 있음.",
       "cautions": [],
       "offers": [
         {
@@ -2337,10 +2463,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "액센 U52 솔리드 USB 2.0 64GB",
+          "price": 22300,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 22300,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/51929298297",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -2354,7 +2489,7 @@
       ],
       "best_price": 19500,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 12
     },
     {
@@ -2387,7 +2522,7 @@
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 카탈로그 Apple 이어팟 USB-C 최저 27,720원(29CM)·무료배송(배송비 포함 혜택가 26,350원, 판매처 23). 애플 공식 28,000원.",
       "cautions": [],
       "offers": [
         {
@@ -2443,10 +2578,19 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "affiliate": false,
-          "status": "pending",
-          "status_label": "준비 중",
-          "pending_note": "네이버 가격은 아직 확인 전이에요. 확인되는 대로 채워 둘게요."
+          "product_name": "Apple 이어팟 USB-C 화이트",
+          "price": 27720,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-21",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 27720,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/53787429581",
+          "url_type": "catalog",
+          "affiliate": false
         },
         {
           "platform": "11st",
@@ -2460,7 +2604,7 @@
       ],
       "best_price": 26600,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 16
     },
     {
@@ -2485,15 +2629,15 @@
         ]
       },
       "same_product_flag": false,
-      "cheaper": "쿠팡",
-      "cheaper_platform": "coupang",
-      "cheaper_price": 7900,
-      "cheaper_amount": 0,
-      "savings_pct": 0.0,
-      "price_drop": false,
-      "price_change": false,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 7800,
+      "cheaper_amount": 100,
+      "savings_pct": 1.3,
+      "price_drop": true,
+      "price_change": true,
       "deal_alert": false,
-      "note": "",
+      "note": "네이버 브랜드 카탈로그 UB500 최저 7,800원(더와이파이·문구피플)+3,000원(배송비 포함 혜택가 7,900원, 판매처 50). 티피링크 공식몰 7,900원. 기존 스마트스토어 직링크는 카탈로그로 교체.",
       "cautions": [],
       "offers": [
         {
@@ -2537,18 +2681,18 @@
           "platform_label": "네이버",
           "kind": "direct",
           "program": null,
-          "product_name": "티피링크 블루투스 5.4 나노 USB 어댑터",
-          "price": 7900,
-          "shipping": "무료배송",
-          "checked_at": "2026-12-19",
+          "product_name": "티피링크 UB500",
+          "price": 7800,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-21",
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
           "prev_price": 7900,
-          "price_change": 0,
-          "change_pct": 0,
-          "url": "https://smartstore.naver.com/main/products/5808702405",
-          "url_type": "store",
+          "price_change": -100,
+          "change_pct": -1.3,
+          "url": "https://search.shopping.naver.com/catalog/28668621554",
+          "url_type": "catalog",
           "affiliate": false
         },
         {
@@ -2561,9 +2705,9 @@
           "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
         }
       ],
-      "best_price": 7900,
-      "best_mall": "쿠팡",
-      "updated_at": "2026-12-21T08:34:47+09:00",
+      "best_price": 7800,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-21T12:00:00+09:00",
       "global_rank": 19
     }
   ],

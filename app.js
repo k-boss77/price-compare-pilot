@@ -183,7 +183,20 @@
     var runner = sorted.length > 1 ? sorted[1] : null;
     var amount = winner && runner ? Math.max(0, runner.price - winner.price) : 0;
     var pct = runner && runner.price ? Math.round(amount / runner.price * 1000) / 10 : 0;
-    return { all: offers, priced: priced, sorted: sorted, winner: winner, runner: runner, amount: amount, pct: pct };
+    /* 동일가(최저가 타이) — 최저가와 같은 가격인 몰을 모두 최저가로 본다 */
+    var tied = winner ? sorted.filter(function (o) { return o.price === winner.price; }) : [];
+    return { all: offers, priced: priced, sorted: sorted, winner: winner, runner: runner, amount: amount, pct: pct, tied: tied, isTie: tied.length > 1 };
+  }
+
+  /* 최저가 몰(동일가면 여러 곳) 판별 도우미 */
+  function winPlats(os) {
+    var list = (os && os.tied && os.tied.length) ? os.tied : ((os && os.winner) ? [os.winner] : []);
+    return list.map(function (o) { return o.platform; });
+  }
+  function isWinPlat(platform, os) { return winPlats(os).indexOf(platform) >= 0; }
+  function tiedLabels(os) {
+    var list = (os && os.tied && os.tied.length) ? os.tied : [];
+    return list.map(function (o) { return o.platform_label || o.platform; }).join(' · ');
   }
   function dropPctOf(item) {
     var min = 0;
@@ -299,9 +312,10 @@
   }
 
   /* ── 카드 렌더 ─────────────────────────────────────── */
-  function badgesHtml(offer, winner) {
+  function badgesHtml(offer, os) {
     var out = [];
-    var isWin = winner && offer.platform === winner.platform;
+    var winner = os && os.winner;
+    var isWin = isWinPlat(offer.platform, os);
     var st = effStatus(offer);
     if (st === 'recheck' || st === 'expired' || st === 'changed') {
       out.push('<span class="tagWarn">' + esc(effStatusLabel(offer)) + '</span>');
@@ -320,6 +334,7 @@
       var gap = offer.price - winner.price;
       if (gap > 0) out.push('<span class="tagMuted">+' + esc(won(gap)) + '</span>');
     }
+    if (isWin && os && os.isTie) out.push('<span class="tagFresh">동일가</span>');
     return out.length ? '<span class="mBadges offerBadges">' + out.join('') + '</span>' : '';
   }
 
@@ -336,8 +351,8 @@
     return active.length ? active[0].price : Infinity;
   }
 
-  function miniRowActiveHtml(offer, item, winner) {
-    var isWin = winner && offer.platform === winner.platform;
+  function miniRowActiveHtml(offer, item, os) {
+    var isWin = isWinPlat(offer.platform, os);
     var go = resolveGo(offer);
     var inner = '' +
       '<span class="mTop">' +
@@ -347,7 +362,7 @@
         '<span class="mGo" aria-hidden="true">보기 →</span>' +
       '</span>' +
       '<span class="mShip">' + esc(offer.shipping || '배송 조건 확인 중') + '</span>' +
-      '<span class="mMetaRow"><span class="mMeta">' + metaHtml(offer) + '</span>' + badgesHtml(offer, winner) + '</span>';
+      '<span class="mMetaRow"><span class="mMeta">' + metaHtml(offer) + '</span>' + badgesHtml(offer, os) + '</span>';
 
     if (!go) {
       return '<li class="mRow is-off' + (isWin ? ' is-win' : '') + '" data-platform="' + esc(offer.platform) + '">' +
@@ -393,7 +408,7 @@
     var idx = index + 1 < 10 ? '0' + (index + 1) : String(index + 1);
     var watched = isWatched(item.id);
 
-    var rowsHtml = active.map(function (o) { return miniRowActiveHtml(o, item, winner); }).join('');
+    var rowsHtml = active.map(function (o) { return miniRowActiveHtml(o, item, os); }).join('');
 
     var cautions = (item.cautions || []).map(function (text) {
       return '<li><span class="cMark" aria-hidden="true">!</span><span>' + esc(text) + '</span></li>';
@@ -408,10 +423,12 @@
       return '<li><b>' + esc(offer.platform_label) + '</b> ' + esc(offer.product_name || '') + extra + '</li>';
     }).join('');
 
-    var amountHtml = os.amount > 0
-      ? '<b>' + esc(won(os.amount)) + '</b> 더 저렴해요' +
-        (os.pct ? ' <span class="savePct">' + String(os.pct).replace(/(\.\d)\d+$/, '$1').replace(/\.0$/, '') + '% 절약</span>' : '')
-      : '오늘 확인된 최저가예요';
+    var amountHtml = os.isTie
+      ? '<b>' + esc(tiedLabels(os)) + '</b> 같은 가격이에요'
+      : (os.amount > 0
+        ? '<b>' + esc(won(os.amount)) + '</b> 더 저렴해요' +
+          (os.pct ? ' <span class="savePct">' + String(os.pct).replace(/(\.\d)\d+$/, '$1').replace(/\.0$/, '') + '% 절약</span>' : '')
+        : '오늘 확인된 최저가예요');
 
     var winGo = resolveGo(winner);
     var winBtn = winGo
@@ -437,8 +454,10 @@
           '</header>' +
           '<div class="verdict">' +
             '<div class="verdictMain">' +
-              '<span class="lowBadge">최저가</span>' +
-              '<span class="verdictPlat plat plat-' + esc(winner.platform) + '">' + esc(winner.platform_label) + '</span>' +
+              '<span class="lowBadge">' + (os.isTie ? '동일 최저가' : '최저가') + '</span>' +
+              (os.isTie
+                ? os.tied.map(function (o) { return '<span class="verdictPlat plat plat-' + esc(o.platform) + '">' + esc(o.platform_label) + '</span>'; }).join('')
+                : '<span class="verdictPlat plat plat-' + esc(winner.platform) + '">' + esc(winner.platform_label) + '</span>') +
               '<span class="verdictPrice">' + esc(won(winner.price)) + '</span>' +
             '</div>' +
             '<p class="verdictSub">' + amountHtml + '</p>' +
@@ -465,10 +484,10 @@
     items.forEach(function (it) {
       var os = offerState(it);
       totalSaving += os.amount;
-      if (os.winner) {
-        var key = os.winner.platform_label || '기타';
+      (os.isTie ? os.tied : (os.winner ? [os.winner] : [])).forEach(function (w) {
+        var key = w.platform_label || '기타';
         counts[key] = (counts[key] || 0) + 1;
-      }
+      });
     });
 
     itemCountEl.textContent = String(items.length);
@@ -621,9 +640,9 @@
     return state.items.filter(function (it) { return it.id === itemId; })[0] || null;
   }
 
-  function detailRowHtml(offer, item, winner, selectedPlatform) {
+  function detailRowHtml(offer, item, os, selectedPlatform) {
     var active = hasPrice(offer);
-    var isWin = winner && active && offer.platform === winner.platform;
+    var isWin = active && isWinPlat(offer.platform, os);
     var isSel = offer.platform === selectedPlatform;
     var cls = 'dRow' + (isWin ? ' is-win' : '') + (isSel ? ' is-sel' : '') + (active ? '' : ' is-off');
 
@@ -653,7 +672,7 @@
       '</div>' +
       '<p class="dShip">' + esc(offer.shipping || '배송 조건 확인 중') + ' <span class="dShipIncl">배송비 포함: ' + esc(shippingIncluded(offer.shipping)) + '</span></p>' +
       '<p class="dMeta">확인 ' + esc(offer.checked_at || '-') + ' · ' + esc(programLabel(offer)) + '</p>' +
-      badgesHtml(offer, winner) +
+      badgesHtml(offer, os) +
     '</li>';
   }
 
@@ -672,9 +691,20 @@
   }
 
   function saveTextHtml(os) {
+    if (os.isTie) return '동일가 (' + os.tied.length + '곳)';
     return os.amount > 0
       ? '<b>' + esc(won(os.amount)) + '</b> 절약 (' + Number(os.pct).toFixed(1).replace(/\.0$/, '') + '%)'
       : '단일 최저가';
+  }
+
+  /* 상세·이동 시트 요약 줄 — 동일가면 쉼표로 묶어 "동일가 (2곳)"으로 표시 */
+  function verdictLineHtml(os) {
+    var winner = os.winner;
+    if (os.isTie) {
+      return '<p class="dSummary">최저가 <b>' + esc(tiedLabels(os)) + ' ' + esc(won(winner.price)) + '</b> · ' + esc(saveTextHtml(os)) + '</p>';
+    }
+    return '<p class="dSummary">최저가 <b>' + esc(winner.platform_label) + ' ' + esc(won(winner.price)) + '</b>' +
+      (os.amount > 0 ? ' · ' + saveTextHtml(os) : '') + '</p>';
   }
 
   function openDetailSheet(itemId) {
@@ -686,11 +716,9 @@
     var winner = os.winner;
 
     var ordered = orderedOffers(item);
-    var rowsHtml = ordered.map(function (o) { return detailRowHtml(o, item, winner, null); }).join('');
+    var rowsHtml = ordered.map(function (o) { return detailRowHtml(o, item, os, null); }).join('');
 
-    var saveText = saveTextHtml(os);
-    var verdictLine = '<p class="dSummary">최저가 <b>' + esc(winner.platform_label) + ' ' + esc(won(winner.price)) + '</b>' +
-      (os.amount > 0 ? ' · ' + saveText : '') + '</p>';
+    var verdictLine = verdictLineHtml(os);
     var tagText = (item.category_label || '상품') + (item.subcategory ? ' · ' + item.subcategory : '');
 
     detailBodyEl.innerHTML =
@@ -733,11 +761,9 @@
     var isDirect = selected.kind === 'direct';
 
     var ordered = orderedOffers(item);
-    var rowsHtml = ordered.map(function (o) { return detailRowHtml(o, item, winner, platform); }).join('');
+    var rowsHtml = ordered.map(function (o) { return detailRowHtml(o, item, os, platform); }).join('');
 
-    var saveText = saveTextHtml(os);
-    var verdictLine = '<p class="dSummary">최저가 <b>' + esc(winner.platform_label) + ' ' + esc(won(winner.price)) + '</b>' +
-      (os.amount > 0 ? ' · ' + saveText : '') + '</p>';
+    var verdictLine = verdictLineHtml(os);
     var tagText = (item.category_label || '상품') + (item.subcategory ? ' · ' + item.subcategory : '');
 
     var title = isDirect ? (label + '에서 가격을 확인합니다') : (label + '으로 이동합니다');
