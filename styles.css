@@ -493,6 +493,7 @@ button{font-family:inherit}
   font-size:13.5px;line-height:1.55;color:var(--warn);
 }
 .cautions li{display:flex;align-items:flex-start;gap:6px}
+.dSecCautions .cautions{margin-top:0}
 .cMark{
   flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
   width:17px;height:17px;margin-top:1px;border-radius:50%;

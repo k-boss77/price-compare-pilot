@@ -109,6 +109,12 @@
 - 썸네일 7종 추가(`assets/thumbs/{id}.jpg`, 쿠팡 파트너스 API `productImage` 600×600 JPEG q82). `global_rank`는 30종 기준 rank 라운드 로빈으로 재계산했습니다.
 - **보류(대기 유지)**: 구름이 보류 7종(퍼실·베베숲·헤트라스·크리넥스·퐁퐁·글래드·맥스틸)은 용량·매수·롤수·사이즈·모델코드 확정 전까지 노출하지 않습니다.
 
+## v14 (2026-12-22) — 확인 필요 사항(cautions)을 상세·이동 안내 시트에도 표시
+
+- 카드 하단에만 보이던 `items[].cautions`(확인 필요 사항)를 `상세 보기` 시트와 외부 이동 안내 시트에도 같은 목록으로 표시합니다(`app.js`의 `cautionsListHtml()` 공통 함수, 카드와 동일한 `.cautions` 마크업·문구).
+- 예: 써지오 개별 멀티탭 3구 DH-2039-RT의 `네이버는 1.3m 화이트 옵션, 상품 속성에는 전선길이 1.5m 표기 → 구매 전 옵션 확인` 문구가 카드·상세·이동 시트 모두에 보입니다.
+- `index.html` 정적 파일 버전 쿼리 `styles.css?v=10` · `app.js?v=8`. G마켓 딥링크의 `a=` 값은 `data/compare.json`의 `linkprice.affiliate_code = A100712343` 그대로(변경 없음)입니다.
+
 ## data/compare.json (schema_version 3)
 
 - v3 추가 필드: `sort_options[]`, `categories[].pending_note`, `items[].category_key`(living/kitchen/appliance/digital/beauty/food), `subcategory`, `rank`, `global_rank`, `unit_price {label, value}`, `match {brand, model_code, spec, exclude}`, `same_product_flag`, `offers[].coupang_query`·`product_id`·`match_type`·`match_label`, `offers[].pending_note`·`shipping_fee`·`goodscode`·`url_type`.

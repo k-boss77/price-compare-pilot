@@ -398,6 +398,14 @@
     return '<p class="unitPrice">' + esc(u.label || '') + ' <b>' + esc(won(u.value)) + '</b></p>';
   }
 
+  /* 주의문구(확인 필요 사항) — 카드·상세 시트·이동 안내 시트에서 같은 목록을 쓴다 */
+  function cautionsListHtml(item) {
+    var cautions = (item.cautions || []).map(function (text) {
+      return '<li><span class="cMark" aria-hidden="true">!</span><span>' + esc(text) + '</span></li>';
+    }).join('');
+    return cautions ? '<ul class="cautions" aria-label="확인 필요 사항">' + cautions + '</ul>' : '';
+  }
+
   function cardHtml(item, index) {
     var os = offerState(item);
     var active = os.sorted;
@@ -410,10 +418,7 @@
 
     var rowsHtml = active.map(function (o) { return miniRowActiveHtml(o, item, os); }).join('');
 
-    var cautions = (item.cautions || []).map(function (text) {
-      return '<li><span class="cMark" aria-hidden="true">!</span><span>' + esc(text) + '</span></li>';
-    }).join('');
-    var cautionsHtml = cautions ? '<ul class="cautions" aria-label="확인 필요 사항">' + cautions + '</ul>' : '';
+    var cautionsHtml = cautionsListHtml(item);
 
     var detailRows = active.map(function (offer) {
       var extra = '';
@@ -735,6 +740,12 @@
         '<h3 class="dSecTitle">몰별 가격 비교 <span class="dSecHint">' + active.length + '개 몰 확인됨</span></h3>' +
         '<ul class="dRows">' + rowsHtml + '</ul>' +
       '</div>' +
+      (cautionsListHtml(item)
+        ? '<div class="dSec dSecCautions">' +
+            '<h3 class="dSecTitle">확인 필요 사항 <span class="dSecHint">구매 전 꼭 확인하세요</span></h3>' +
+            cautionsListHtml(item) +
+          '</div>'
+        : '') +
       '<p class="detailBasis detailBasisDiscount">표시 가격은 비로그인 기준가이며, 로그인·멤버십·쿠폰 적용 여부에 따라 실제 할인가가 달라질 수 있어요.</p>' +
       '<p class="goHint">몰을 고르면 외부 이동 안내가 열려요 · 가격은 이동한 페이지에서 최종 확인하세요</p>';
 
@@ -807,6 +818,12 @@
           '</div>' +
         '</div>' +
         noticeBox + feeBox +
+        (cautionsListHtml(item)
+          ? '<div class="dSec dSecCautions">' +
+              '<h3 class="dSecTitle">확인 필요 사항 <span class="dSecHint">구매 전 꼭 확인하세요</span></h3>' +
+              cautionsListHtml(item) +
+            '</div>'
+          : '') +
         '<div class="goActions">' +
           '<button class="btn btnGhost" type="button" data-close-sheet>이동 취소</button>' +
           '<a class="btn btnPrimary" id="goLink" href="' + esc(go.url) + '" target="_blank" rel="' + rel + '" data-affiliate="' + (go.affiliate ? 'true' : 'false') + '">' + esc(linkText) + '</a>' +
