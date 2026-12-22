@@ -6,7 +6,7 @@
     "request_banner_title": "찾고 있는 상품이 있나요?",
     "request_banner_text": "상품명 또는 모델명을 남겨 주세요. 확인 후 이 페이지에 비교 결과를 올려둘게요."
   },
-  "generated_at": "2026-12-22T08:30:02+09:00",
+  "generated_at": "2026-12-22T09:13:11+09:00",
   "updated_date": "2026-12-22",
   "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
   "affiliate_notice": "쿠팡 파트너스 · 링크프라이스(G마켓) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
@@ -565,6 +565,254 @@
       "best_mall": "네이버",
       "updated_at": "2026-12-22T08:30:02+09:00",
       "global_rank": 13
+    },
+    {
+      "id": "living-downy-softener-refill",
+      "model": "다우니 초고농축 섬유유연제 리필 4.1L 미스티크",
+      "subname": "다우니 초고농축 호텔 컬렉션 섬유유연제 미스티크 리필, 4.1L, 1개",
+      "category_key": "living",
+      "category_label": "생활용품",
+      "subcategory": "세제·섬유유연제",
+      "rank": 5,
+      "image_url": "assets/thumbs/living-downy-softener-refill.jpg",
+      "unit_price": {
+        "label": "100ml당",
+        "value": 481
+      },
+      "match": {
+        "brand": "다우니",
+        "model_code": "",
+        "spec": [
+          "4.1L",
+          "1개"
+        ],
+        "exclude": [
+          "세탁세제",
+          "빨래비누",
+          "2.6L",
+          "1.35L",
+          "2개",
+          "5개"
+        ]
+      },
+      "same_product_flag": false,
+      "cheaper": "쿠팡",
+      "cheaper_platform": "coupang",
+      "cheaper_price": 19710,
+      "cheaper_amount": 6180,
+      "savings_pct": 23.9,
+      "price_drop": false,
+      "price_change": false,
+      "deal_alert": false,
+      "note": "쿠팡 4.1L×1개 옵션 19,710원(로켓배송·배송비 별도), G마켓 25,890원·무료배송, 네이버 카탈로그 최저 26,400원·무료배송(피다몰) 기준입니다.",
+      "cautions": [
+        "쿠팡 가격은 '4.1L×1개' 옵션 기준입니다(4.1L 2개·5개, 2.6L 등 다른 옵션은 가격이 다릅니다).",
+        "네이버 카탈로그 최저 26,400원(피다몰·무료배송)은 4.1L 1개 옵션 기준입니다."
+      ],
+      "offers": [
+        {
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "다우니 초고농축 호텔 컬렉션 섬유유연제 미스티크 리필",
+          "price": 19710,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 19710,
+          "previous_price": 19710,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "deal_alert": false,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8276935584&itemId=26576680004&vendorItemId=91817487380&traceid=V0-153-cbe405ecbe3c106f&requestid=20261222085155939256954144&token=31850C%7CMIXED&pt=0&slot=8",
+          "product_id": 8276935584,
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "match_type": "exact_option",
+          "match_label": "옵션 일치(4.1L 1개)",
+          "query": "다우니 초고농축 섬유유연제 리필",
+          "coupang_query": "다우니 초고농축 섬유유연제 리필",
+          "updated_at": "2026-12-22T09:13:11+09:00"
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "program": "링크프라이스",
+          "product_name": "다우니 호텔 컬렉션 미스티크 4.1L 초고농축 섬유유연제 리필 1개",
+          "price": 25890,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 25890,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://item.gmarket.co.kr/Item?goodscode=4914463667",
+          "goodscode": "4914463667",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "product_name": "P&G 다우니 초고농축 섬유유연제 호텔 컬렉션 미스티크, 4.1L, 1개",
+          "price": 26400,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 26400,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/59815517528",
+          "url_type": "catalog",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+        }
+      ],
+      "best_price": 19710,
+      "best_mall": "쿠팡",
+      "updated_at": "2026-12-22T09:13:11+09:00",
+      "global_rank": 17
+    },
+    {
+      "id": "living-easysweep-toilet-refill",
+      "model": "이지스윕 변기쏙 변기클리너 리필 36개입",
+      "subname": "이지스윕 변기쏙 변기클리너 리필 36개입, 레몬향, 1세트, 화이트",
+      "category_key": "living",
+      "category_label": "생활용품",
+      "subcategory": "욕실·위생",
+      "rank": 6,
+      "image_url": "assets/thumbs/living-easysweep-toilet-refill.jpg",
+      "unit_price": {
+        "label": "1개당",
+        "value": 219
+      },
+      "match": {
+        "brand": "이지스윕",
+        "model_code": "",
+        "spec": [
+          "36개입",
+          "레몬향"
+        ],
+        "exclude": [
+          "핸들",
+          "전용고리"
+        ]
+      },
+      "same_product_flag": false,
+      "cheaper": "쿠팡",
+      "cheaper_platform": "coupang",
+      "cheaper_price": 7900,
+      "cheaper_amount": 3330,
+      "savings_pct": 29.7,
+      "price_drop": false,
+      "price_change": false,
+      "deal_alert": false,
+      "note": "쿠팡 7,900원(로켓배송·배송비 별도), G마켓 14,500원·무료배송, 네이버 카탈로그 최저 11,230원·무료배송(DAZZLE대즐) 기준입니다.",
+      "cautions": [
+        "이지스윕 변기쏙 '리필 36개입 레몬향' 단품 기준입니다. 핸들·전용고리 포함 세트(쿠팡 11,900원)는 제외했습니다.",
+        "네이버 카탈로그 최저 11,230원(DAZZLE대즐·무료배송)은 36개입 1개 기준입니다."
+      ],
+      "offers": [
+        {
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "이지스윕 변기쏙 변기클리너 리필 36개입, 레몬향, 1세트, 화이트",
+          "price": 7900,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 7900,
+          "previous_price": 7900,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "deal_alert": false,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9019306448&itemId=26443882476&vendorItemId=95397264514&traceid=V0-153-03d50a8394c6e6ea&clickBeacon=7bcbbf50-fd99-11f1-8efa-820555dabeba%7E3&requestid=20261222085147330018424767&token=31850C%7CMIXED&pt=1&slot=1",
+          "product_id": 9019306448,
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "match_type": "exact_option",
+          "match_label": "옵션 일치(36개입 레몬향)",
+          "query": "이지스윕 변기쏙 리필 36개입",
+          "coupang_query": "이지스윕 변기쏙 리필 36개입",
+          "updated_at": "2026-12-22T09:13:11+09:00"
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "program": "링크프라이스",
+          "product_name": "이지스윕 변기쏙 변기클리너 리필 36개입 레몬향 화이트 1세트",
+          "price": 14500,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 14500,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://item.gmarket.co.kr/Item?goodscode=4821139483",
+          "goodscode": "4821139483",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "product_name": "이지스윕 변기쏙 변기클리너 리필 36개입, 1개",
+          "price": 11230,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 11230,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/59691514505",
+          "url_type": "catalog",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+        }
+      ],
+      "best_price": 7900,
+      "best_mall": "쿠팡",
+      "updated_at": "2026-12-22T09:13:11+09:00",
+      "global_rank": 21
     },
     {
       "id": "kitchen-cleanwrap-wrap-100m",
@@ -1142,7 +1390,120 @@
       "best_price": 8050,
       "best_mall": "쿠팡",
       "updated_at": "2026-12-22T08:30:02+09:00",
-      "global_rank": 17
+      "global_rank": 18
+    },
+    {
+      "id": "kitchen-unitree-airfryer-paper",
+      "model": "유니트리 에어프라이어 종이호일 20cm 100매",
+      "subname": "유니트리 무표백 에어프라이어 종이호일, 1개, 100개입, 20cm",
+      "category_key": "kitchen",
+      "category_label": "주방용품",
+      "subcategory": "주방 소모품",
+      "rank": 6,
+      "image_url": "assets/thumbs/kitchen-unitree-airfryer-paper.jpg",
+      "unit_price": {
+        "label": "1매당",
+        "value": 67
+      },
+      "match": {
+        "brand": "유니트리",
+        "model_code": "",
+        "spec": [
+          "20cm",
+          "100개입"
+        ],
+        "exclude": [
+          "23cm",
+          "2개",
+          "3개",
+          "5개",
+          "6개"
+        ]
+      },
+      "same_product_flag": false,
+      "cheaper": "쿠팡",
+      "cheaper_platform": "coupang",
+      "cheaper_price": 6700,
+      "cheaper_amount": 0,
+      "savings_pct": 0.0,
+      "price_drop": false,
+      "price_change": false,
+      "deal_alert": false,
+      "note": "쿠팡·네이버 모두 유니트리 무표백 에어프라이어 종이호일 20cm×100매 6,700원입니다. 쿠팡은 로켓배송·배송비 별도, 네이버(유니트리아몰)는 무료배송입니다.",
+      "cautions": [
+        "20cm×100매 기준입니다. 23cm 등 다른 규격·수량 옵션과 구분해 주세요.",
+        "G마켓에서는 같은 상품을 확인하지 못해 준비 중입니다."
+      ],
+      "offers": [
+        {
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "유니트리 무표백 에어프라이어 종이호일, 1개, 100개입, 20cm",
+          "price": 6700,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 6700,
+          "previous_price": 6700,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "deal_alert": false,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9472572477&itemId=29571974684&vendorItemId=95150240565&traceid=V0-153-751b67ae5e7c1fb5&clickBeacon=7cc03170-fd99-11f1-846e-8e2124d503e5%7E3&requestid=20261222085148921254354201&token=31850C%7CMIXED&pt=1&slot=1",
+          "product_id": 9472572477,
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "match_type": "exact_option",
+          "match_label": "옵션 일치(20cm 100개입)",
+          "query": "유니트리 에어프라이어 종이호일 20cm 100매",
+          "coupang_query": "유니트리 에어프라이어 종이호일 20cm 100매",
+          "updated_at": "2026-12-22T09:13:11+09:00"
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "status": "pending",
+          "status_label": "준비 중",
+          "pending_note": "G마켓에서는 같은 유니트리 20cm×100매 상품을 확인하지 못했어요."
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "product_name": "유니트리 무표백 에어프라이어 종이호일 (20×20cm, 100매)",
+          "price": 6700,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 6700,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/search/all?query=유니트리 무표백 에어프라이어 종이호일",
+          "url_type": "search",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+        }
+      ],
+      "best_price": 6700,
+      "best_mall": "쿠팡",
+      "updated_at": "2026-12-22T09:13:11+09:00",
+      "global_rank": 22
     },
     {
       "id": "nexover-humidifier",
@@ -1685,7 +2046,7 @@
       "best_price": 19800,
       "best_mall": "쿠팡",
       "updated_at": "2026-12-22T08:30:02+09:00",
-      "global_rank": 18
+      "global_rank": 19
     },
     {
       "id": "appliance-unix-folding-dryer",
@@ -1797,7 +2158,7 @@
       "best_price": 25320,
       "best_mall": "네이버",
       "updated_at": "2026-12-22T08:30:02+09:00",
-      "global_rank": 20
+      "global_rank": 23
     },
     {
       "id": "appliance-cuckoo-marshmallow-ricecooker",
@@ -1909,7 +2270,7 @@
       "best_price": 52040,
       "best_mall": "쿠팡",
       "updated_at": "2026-12-22T08:30:02+09:00",
-      "global_rank": 21
+      "global_rank": 25
     },
     {
       "id": "appliance-hanil-blanket-hld205",
@@ -2021,7 +2382,7 @@
       "best_price": 27900,
       "best_mall": "쿠팡",
       "updated_at": "2026-12-22T08:30:02+09:00",
-      "global_rank": 22
+      "global_rank": 27
     },
     {
       "id": "livebox-purejet",
@@ -2137,7 +2498,7 @@
       "best_price": 98000,
       "best_mall": "쿠팡",
       "updated_at": "2026-12-22T08:30:02+09:00",
-      "global_rank": 23
+      "global_rank": 29
     },
     {
       "id": "digital-energizer-aa-16",
@@ -2708,7 +3069,470 @@
       "best_price": 7800,
       "best_mall": "네이버",
       "updated_at": "2026-12-22T08:30:02+09:00",
-      "global_rank": 19
+      "global_rank": 20
+    },
+    {
+      "id": "digital-logitech-lift-mr0094",
+      "model": "로지텍 리프트 MR0094",
+      "subname": "로지텍 리프트 버티컬 인체공학 무선 블루투스 마우스 LIFT VERTICAL, MR0094, 그래파이트",
+      "category_key": "digital",
+      "category_label": "디지털",
+      "subcategory": "마우스·거치대",
+      "rank": 6,
+      "image_url": "assets/thumbs/digital-logitech-lift-mr0094.jpg",
+      "unit_price": null,
+      "match": {
+        "brand": "로지텍",
+        "model_code": "MR0094",
+        "spec": [
+          "그래파이트"
+        ],
+        "exclude": [
+          "유선",
+          "세트",
+          "왼손",
+          "FOR MAC"
+        ]
+      },
+      "same_product_flag": false,
+      "cheaper": "쿠팡",
+      "cheaper_platform": "coupang",
+      "cheaper_price": 64300,
+      "cheaper_amount": 0,
+      "savings_pct": 0.0,
+      "price_drop": false,
+      "price_change": false,
+      "deal_alert": false,
+      "note": "쿠팡 64,300원(로켓배송·배송비 별도), 네이버 카탈로그 최저 64,300원·무료배송(쿠팡), G마켓 77,620원+배송비 3,000원 기준입니다.",
+      "cautions": [
+        "그래파이트 색상 · MR0094 오른손용 기준입니다. 왼손용·LIFT FOR MAC·웜그레이 등 다른 옵션은 가격이 다릅니다.",
+        "G마켓 가격은 '블랙(GRAPHITE)' 옵션 77,620원+배송비 3,000원 기준입니다. 정품/병행 구분 표기가 없어 구매 전 확인이 필요합니다."
+      ],
+      "offers": [
+        {
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "로지텍 리프트 버티컬 인체공학 무선 블루투스 마우스 LIFT VERTICAL, MR0094, 그래파이트",
+          "price": 64300,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 64300,
+          "previous_price": 64300,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "deal_alert": false,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7295558262&itemId=20340965740&vendorItemId=94880728421&traceid=V0-153-d77ec1f97d1ba8c1&clickBeacon=83f54930-fd99-11f1-b417-14dd0414c361%7E3&requestid=20261222085201018085750890&token=31850C%7CMIXED&pt=1&slot=1",
+          "product_id": 7295558262,
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "match_type": "exact_model",
+          "match_label": "모델명 일치(MR0094)",
+          "query": "로지텍 리프트 MR0094",
+          "coupang_query": "로지텍 리프트 MR0094",
+          "updated_at": "2026-12-22T09:13:11+09:00"
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "program": "링크프라이스",
+          "product_name": "로지텍 LIFT 리프트 버티컬마우스 인체공학 무선마우스 블랙색상 (블랙(GRAPHITE) 옵션)",
+          "price": 77620,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 77620,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://item.gmarket.co.kr/Item?goodscode=4598209173",
+          "goodscode": "4598209173",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두",
+          "shipping_fee": 3000
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "product_name": "로지텍 버티컬 무선 마우스 LIFT VERTICAL MR0094 무소음 인체공학 정품, 그래파이트",
+          "price": 64300,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 64300,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/55597118147",
+          "url_type": "catalog",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+        }
+      ],
+      "best_price": 64300,
+      "best_mall": "쿠팡",
+      "updated_at": "2026-12-22T09:13:11+09:00",
+      "global_rank": 24
+    },
+    {
+      "id": "digital-logitech-g102ic",
+      "model": "로지텍 G102IC 2세대 LIGHTSYNC 유선마우스",
+      "subname": "로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스",
+      "category_key": "digital",
+      "category_label": "디지털",
+      "subcategory": "마우스·거치대",
+      "rank": 7,
+      "image_url": "assets/thumbs/digital-logitech-g102ic.jpg",
+      "unit_price": null,
+      "match": {
+        "brand": "로지텍",
+        "model_code": "G102IC",
+        "spec": [
+          "2세대"
+        ],
+        "exclude": [
+          "무선",
+          "세트"
+        ]
+      },
+      "same_product_flag": false,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 20900,
+      "cheaper_amount": 1570,
+      "savings_pct": 7.0,
+      "price_drop": false,
+      "price_change": false,
+      "deal_alert": false,
+      "note": "쿠팡 23,100원(로켓배송·배송비 별도), G마켓 22,470원+배송비 2,500원(벌크), 네이버 카탈로그 최저 20,900원+배송비 2,500원(배송비 포함 23,100원) 기준입니다.",
+      "cautions": [
+        "G마켓 가격은 '블랙(벌크/AS 1년)' 옵션 22,470원+배송비 2,500원 기준입니다(박스 없는 PC방 에디션). 쿠팡·네이버 최저가는 일반 패키지 기준입니다.",
+        "네이버 최저가는 컴퓨존 20,900원+배송비 2,500원이며, 배송비 포함 23,100원입니다."
+      ],
+      "offers": [
+        {
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스",
+          "price": 23100,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 23100,
+          "previous_price": 23100,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "deal_alert": false,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6011227725&itemId=19848126302&vendorItemId=70778258892&traceid=V0-153-38d0e1f44bf0cf88&requestid=20261222085202695090493253&token=31850C%7CMIXED&pt=0&slot=5",
+          "product_id": 6011227725,
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "match_type": "exact_model",
+          "match_label": "모델명 일치(G102IC)",
+          "query": "로지텍 G102IC 2세대",
+          "coupang_query": "로지텍 G102IC 2세대",
+          "updated_at": "2026-12-22T09:13:11+09:00"
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "program": "링크프라이스",
+          "product_name": "국내정품 로지텍코리아 G102IC 2세대 LIGHTSYNC 벌크 유선 게이밍 광마우스 PC방 /KH (블랙(벌크/AS1년) 옵션)",
+          "price": 22470,
+          "shipping": "배송비 2,500원",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 22470,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://item.gmarket.co.kr/Item?goodscode=4225752637",
+          "goodscode": "4225752637",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두",
+          "shipping_fee": 2500
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "product_name": "로지텍 로지텍G 유선 게이밍 마우스 G102 2세대 LIGHTSYNC G102IC 블랙",
+          "price": 20900,
+          "shipping": "배송비 2,500원",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 20900,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/catalog/56640377100",
+          "url_type": "catalog",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+        }
+      ],
+      "best_price": 20900,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-22T09:13:11+09:00",
+      "global_rank": 26
+    },
+    {
+      "id": "digital-seojio-multitap-3",
+      "model": "써지오 개별 멀티탭 3구 DH-2039-RT",
+      "subname": "써지오 개별 멀티탭 3구 DH-2039-RT + 안전커버 랜덤발송 1p, 1.3m, 혼합색상, 1개",
+      "category_key": "digital",
+      "category_label": "디지털",
+      "subcategory": "멀티탭",
+      "rank": 8,
+      "image_url": "assets/thumbs/digital-seojio-multitap-3.jpg",
+      "unit_price": {
+        "label": "1개당",
+        "value": 8700
+      },
+      "match": {
+        "brand": "써지오",
+        "model_code": "DH-2039-RT",
+        "spec": [
+          "3구",
+          "1.3m"
+        ],
+        "exclude": [
+          "6구",
+          "4구",
+          "1.5m",
+          "3m",
+          "5m"
+        ]
+      },
+      "same_product_flag": false,
+      "cheaper": "쿠팡",
+      "cheaper_platform": "coupang",
+      "cheaper_price": 8700,
+      "cheaper_amount": 0,
+      "savings_pct": 0.0,
+      "price_drop": false,
+      "price_change": false,
+      "deal_alert": false,
+      "note": "쿠팡 1.3m 혼합색상·네이버(대신이앤엘) 1.3m 화이트 모두 8,700원 기준입니다. 쿠팡은 로켓배송·배송비 별도, 네이버는 무료배송입니다.",
+      "cautions": [
+        "쿠팡은 1.3m 혼합색상(랜덤), 네이버는 1.3m 화이트 옵션 기준입니다. 네이버 상품 속성에는 전선길이 1.5m로 표기돼 있어 구매 전 옵션 확인이 필요합니다.",
+        "G마켓에서는 같은 모델 상품을 확인하지 못해 준비 중입니다. 1.5m·3m 등 다른 길이는 가격이 다릅니다."
+      ],
+      "offers": [
+        {
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "써지오 개별 멀티탭 3구 DH-2039-RT + 안전커버 랜덤발송 1p",
+          "price": 8700,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 8700,
+          "previous_price": 8700,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "deal_alert": false,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=19136228&itemId=76831341&vendorItemId=3129309748&traceid=V0-153-de69184e02f550ba&requestid=20261222085207983044466361&token=31850C%7CMIXED&pt=0&slot=10",
+          "product_id": 19136228,
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "match_type": "exact_option",
+          "match_label": "옵션 일치(3구 1.3m)",
+          "query": "써지오 멀티탭 3구 DH-2039-RT",
+          "coupang_query": "써지오 멀티탭 3구 DH-2039-RT",
+          "updated_at": "2026-12-22T09:13:11+09:00"
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "status": "pending",
+          "status_label": "준비 중",
+          "pending_note": "G마켓에서는 같은 모델(DH-2039-RT) 상품을 확인하지 못했어요."
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "product_name": "써지오 개별 멀티탭 3구 DH-2039-RT + 안전커버 랜덤발송 1.3m, 화이트, 1개",
+          "price": 8700,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 8700,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/search/all?query=써지오 개별 멀티탭 3구 DH-2039-RT",
+          "url_type": "search",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+        }
+      ],
+      "best_price": 8700,
+      "best_mall": "쿠팡",
+      "updated_at": "2026-12-22T09:13:11+09:00",
+      "global_rank": 28
+    },
+    {
+      "id": "digital-acer-hdmi21-cable",
+      "model": "에이서 HDMI 2.1 케이블 2m",
+      "subname": "에이서 HDMI 2.1 케이블 8K 60Hz 4K 120Hz 48Gbps UHD HDR 게이밍 PS5 모니터 TV 연결, 2m, 1개",
+      "category_key": "digital",
+      "category_label": "디지털",
+      "subcategory": "케이블·충전기",
+      "rank": 9,
+      "image_url": "assets/thumbs/digital-acer-hdmi21-cable.jpg",
+      "unit_price": {
+        "label": "1개당",
+        "value": 15900
+      },
+      "match": {
+        "brand": "에이서",
+        "model_code": "",
+        "spec": [
+          "2m"
+        ],
+        "exclude": [
+          "1m",
+          "3m",
+          "USB-C"
+        ]
+      },
+      "same_product_flag": false,
+      "cheaper": "네이버",
+      "cheaper_platform": "naver",
+      "cheaper_price": 15000,
+      "cheaper_amount": 900,
+      "savings_pct": 5.7,
+      "price_drop": false,
+      "price_change": false,
+      "deal_alert": false,
+      "note": "쿠팡 15,900원(로켓배송·배송비 별도), 네이버 15,000원+배송비 3,500원(금멧돼지, 배송비 포함 18,500원) 기준입니다.",
+      "cautions": [
+        "G마켓에서는 에이서 HDMI 2.1 2m 동일 상품을 확인하지 못해 준비 중입니다.",
+        "네이버 가격은 2m 1개 기준 15,000원+배송비 3,500원이며, 배송비 포함 18,500원입니다."
+      ],
+      "offers": [
+        {
+          "platform": "coupang",
+          "platform_label": "쿠팡",
+          "kind": "coupang",
+          "program": "쿠팡 파트너스",
+          "product_name": "에이서 HDMI 2.1 케이블 8K 60Hz 4K 120Hz 48Gbps UHD HDR 게이밍 PS5 모니터 TV 연결, 2m, 1개",
+          "price": 15900,
+          "shipping": "로켓배송 · 배송비 별도",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 15900,
+          "previous_price": 15900,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "deal_alert": false,
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9586979630&itemId=28618091224&vendorItemId=95561377653&traceid=V0-153-043edb45db8b6116&clickBeacon=89145230-fd99-11f1-aba0-657032fc4b95%7E3&requestid=20261222085209590010867350&token=31850C%7CMIXED&pt=1&slot=1",
+          "product_id": 9586979630,
+          "is_rocket": true,
+          "is_free_shipping": false,
+          "match_type": "exact_option",
+          "match_label": "옵션 일치(2m 1개)",
+          "query": "에이서 HDMI 2.1 케이블 2m",
+          "coupang_query": "에이서 HDMI 2.1 케이블 2m",
+          "updated_at": "2026-12-22T09:13:11+09:00"
+        },
+        {
+          "platform": "gmarket",
+          "platform_label": "G마켓",
+          "kind": "linkprice",
+          "merchant": "gmarket",
+          "status": "pending",
+          "status_label": "준비 중",
+          "pending_note": "G마켓에서는 에이서 HDMI 2.1 2m 동일 상품을 확인하지 못했어요."
+        },
+        {
+          "platform": "naver",
+          "platform_label": "네이버",
+          "kind": "direct",
+          "program": null,
+          "product_name": "에이서 8K 60Hz 모니터 HDMI 2.1 케이블 2m 1개",
+          "price": 15000,
+          "shipping": "배송비 3,500원",
+          "checked_at": "2026-12-22",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 15000,
+          "price_change": 0,
+          "change_pct": 0.0,
+          "url": "https://search.shopping.naver.com/search/all?query=에이서 HDMI 2.1 케이블 2m",
+          "url_type": "search",
+          "affiliate": false
+        },
+        {
+          "platform": "11st",
+          "platform_label": "11번가",
+          "kind": "linkprice",
+          "merchant": "11st",
+          "status": "pending",
+          "status_label": "승인 대기",
+          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+        }
+      ],
+      "best_price": 15000,
+      "best_mall": "네이버",
+      "updated_at": "2026-12-22T09:13:11+09:00",
+      "global_rank": 30
     }
   ],
   "batch": {
