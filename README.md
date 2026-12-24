@@ -31,12 +31,10 @@
 | 쿠팡 | 쿠팡 파트너스 API 딥링크 유지 | `https://link.coupang.com/re/AFFSDP?...&lptag=AF3372225...` |
 | G마켓 | **링크프라이스 딥링크 자동 생성** | `https://newtip.net/click.php?m=gmarket&a=A100712343&l=9999&l_cd1=3&l_cd2=0&tu=<encodeURIComponent(상품URL)>` |
 | 네이버 | **수익 없음 · 가격 확인용 다이렉트 링크** (쇼핑커넥트는 블로그 전용) | `https://search.shopping.naver.com/catalog/...` 등 순수 상품/가격 페이지 |
-| 11번가 | **링크프라이스 수동승인 대기** | 승인 후 `data.linkprice.merchants["11st"]`에 `code`·`approved`만 채우면 같은 함수로 자동 생성 |
+| 11번가 | **링크프라이스 딥링크 자동 생성** (머천트 코드 `11st`) | `https://newtip.net/click.php?m=11st&a=A100712343&l=9999&l_cd1=3&l_cd2=0&tu=<encodeURIComponent(상품URL)>` |
 
 - G마켓 : `data/compare.json`의 `offers[].target_url`(상품 URL)만 저장하고, 앱(`app.js`의 `buildLinkpriceUrl`)이 링크프라이스 딥링크를 만듭니다.
-- 11번가 승인 후: `data/compare.json`의
-  `linkprice.merchants["11st"] = {"code": "<머천트코드>", "label": "11번가", "approved": true}` 로 바꾸고,
-  해당 상품 `offers[]`의 11번가 항목에 `price`·`target_url`을 넣으면 카드·상세시트에 자동으로 표시되고 딥링크가 생성됩니다.
+- 11번가: 링크프라이스 수동승인 완료(2026-12-24). `linkprice.merchants["11st"] = {"code": "11st", "label": "11번가", "approved": true}` 를 채웠고, 해당 상품 `offers[]`의 11번가 항목에 `price`·`target_url`을 넣으면 카드·상세시트에 자동으로 표시되고 딥링크가 생성됩니다. 같은 모델·옵션을 확인하지 못한 상품은 `status: "pending"`(준비 중)으로 둡니다.
 
 ## 토스 인앱(앱인토스) 외부 링크 2조건 대응
 
@@ -127,14 +125,14 @@
   "generated_at": "2026-12-19T12:25:14+09:00",
   "updated_date": "2026-12-19",
   "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
-  "programs": ["쿠팡 파트너스", "링크프라이스(G마켓)", "네이버(가격 확인용·제휴 아님)"],
+  "programs": ["쿠팡 파트너스", "링크프라이스(G마켓·11번가)", "네이버(가격 확인용·제휴 아님)"],
   "linkprice": {
     "endpoint": "https://newtip.net/click.php",
     "affiliate_code": "A100712343",
     "l": "9999", "l_cd1": "3", "l_cd2": "0",
     "merchants": {
       "gmarket": { "code": "gmarket", "label": "G마켓", "approved": true },
-      "11st": { "code": null, "label": "11번가", "approved": false, "pending_note": "링크프라이스 수동승인 완료 후 연결돼요." }
+      "11st": { "code": "11st", "label": "11번가", "approved": true }
     }
   },
   "request_form_url": "",

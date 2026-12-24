@@ -9,10 +9,10 @@
   "generated_at": "2026-12-24T13:48:22+09:00",
   "updated_date": "2026-12-24",
   "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
-  "affiliate_notice": "쿠팡 파트너스 · 링크프라이스(G마켓) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "affiliate_notice": "쿠팡 파트너스 · 링크프라이스(G마켓·11번가) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "programs": [
     "쿠팡 파트너스",
-    "링크프라이스(G마켓)",
+    "링크프라이스(G마켓·11번가)",
     "네이버(가격 확인용·제휴 아님)"
   ],
   "linkprice": {
@@ -28,10 +28,9 @@
         "approved": true
       },
       "11st": {
-        "code": null,
+        "code": "11st",
         "label": "11번가",
-        "approved": false,
-        "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+        "approved": true
       }
     }
   },
@@ -124,7 +123,9 @@
       "price_change": false,
       "deal_alert": false,
       "note": "네이버 카탈로그 1팩(24롤) 옵션 최저 15,900원·무료배송(판매처 20). 카탈로그 기본 2팩은 30,070원.",
-      "cautions": [],
+      "cautions": [
+        "11번가 가격은 GSSHOP_ 1팩(24롤) 17,390원+배송비 3,000원 기준입니다(하프클럽 1팩 18,900원·무료배송도 있음)."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -198,9 +199,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "크리넥스 럭스 시그니처 두루마리 화장지 30m 24롤",
+          "price": 17390,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 17390,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/3712311028",
+          "product_id": "3712311028",
+          "seller": "GSSHOP_",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 15900,
@@ -230,16 +244,18 @@
         ]
       },
       "same_product_flag": false,
-      "cheaper": "G마켓",
-      "cheaper_platform": "gmarket",
-      "cheaper_price": 19800,
-      "cheaper_amount": 1200,
-      "savings_pct": 5.7,
+      "cheaper": "11번가",
+      "cheaper_platform": "11st",
+      "cheaper_price": 18700,
+      "cheaper_amount": 1100,
+      "savings_pct": 5.6,
       "price_drop": true,
       "price_change": true,
       "deal_alert": true,
       "note": "네이버 280R10G 스토어 최저 22,000원·무료배송. 카탈로그는 280R10B(블루)뿐이라 제외.",
-      "cautions": [],
+      "cautions": [
+        "11번가 18,700원은 매직캔 공식스토어 280R10G(27리터 10개) 옵션 가격입니다(20개 옵션 37,000원)."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -313,13 +329,26 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "매직캔 리필봉투 280R10G (27리터10개)",
+          "price": 18700,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 18700,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/11255558",
+          "product_id": "11255558",
+          "seller": "매직캔(공식스토어)",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
-      "best_price": 19800,
-      "best_mall": "G마켓",
+      "best_price": 18700,
+      "best_mall": "11번가",
       "updated_at": "2026-12-24T13:48:22+09:00",
       "global_rank": 5
     },
@@ -357,7 +386,8 @@
       "deal_alert": false,
       "note": "",
       "cautions": [
-        "네이버 220ml 단품 최저가는 2,900원에 배송비 4,000원이 별도로 붙습니다(배송비 포함 6,900원)."
+        "네이버 220ml 단품 최저가는 2,900원에 배송비 4,000원이 별도로 붙습니다(배송비 포함 6,900원).",
+        "11번가 4,140원은 나인티나인 BEX WD-40 220ml 단품+배송비 2,500원(10만원 이상 무료배송) 기준입니다."
       ],
       "offers": [
         {
@@ -433,9 +463,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "BEX WD-40-220ml",
+          "price": 4140,
+          "shipping": "배송비 2,500원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 4140,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9784941260",
+          "product_id": "9784941260",
+          "seller": "나인티나인",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 2900,
@@ -472,8 +515,8 @@
       "cheaper": "네이버",
       "cheaper_platform": "naver",
       "cheaper_price": 3740,
-      "cheaper_amount": 2210,
-      "savings_pct": 37.1,
+      "cheaper_amount": 0,
+      "savings_pct": 0.0,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
@@ -556,9 +599,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "하루온팩 붙이는 핫팩 대용량 파스형 장시간 지속 야외활동 필수 50g, 10개",
+          "price": 3740,
+          "shipping": "배송비 2,500원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 3740,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9255813673",
+          "product_id": "9255813673",
+          "seller": "무무랜드",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 3740,
@@ -599,8 +655,8 @@
       "cheaper": "쿠팡",
       "cheaper_platform": "coupang",
       "cheaper_price": 21930,
-      "cheaper_amount": 3960,
-      "savings_pct": 15.3,
+      "cheaper_amount": 3060,
+      "savings_pct": 12.2,
       "price_drop": false,
       "price_change": true,
       "deal_alert": false,
@@ -682,9 +738,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "다우니 호텔 컬렉션 미스티크 4.1L 초고농축 섬유유연제 리필 1개",
+          "price": 24990,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 24990,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9782818215",
+          "product_id": "9782818215",
+          "seller": "JE1shop",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 21930,
@@ -729,7 +798,8 @@
       "note": "쿠팡 7,900원(로켓배송·배송비 별도), G마켓 14,500원·무료배송, 네이버 카탈로그 최저 11,230원·무료배송(DAZZLE대즐) 기준입니다.",
       "cautions": [
         "이지스윕 변기쏙 '리필 36개입 레몬향' 단품 기준입니다. 핸들·전용고리 포함 세트(쿠팡 11,900원)는 제외했습니다.",
-        "네이버 카탈로그 최저 11,230원(DAZZLE대즐·무료배송)은 36개입 1개 기준입니다."
+        "네이버 카탈로그 최저 11,230원(DAZZLE대즐·무료배송)은 36개입 1개 기준입니다.",
+        "11번가 11,490원은 호호마켓샵 상품가+배송비 3,000원(총 14,490원) 기준입니다. 배송비 포함 최저는 양품마마 12,100원(무료배송)입니다."
       ],
       "offers": [
         {
@@ -804,9 +874,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "이지스윕 변기쏙 변기클리너 리필 36개입 레몬향",
+          "price": 11490,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 11490,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9423131922",
+          "product_id": "9423131922",
+          "seller": "호호마켓샵",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 7900,
@@ -836,14 +919,15 @@
       "cheaper": "네이버",
       "cheaper_platform": "naver",
       "cheaper_price": 7800,
-      "cheaper_amount": 4250,
-      "savings_pct": 35.3,
+      "cheaper_amount": 530,
+      "savings_pct": 6.4,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
       "note": "네이버 카탈로그 30cm×100m 최저 7,800원+3,500원(배송비 포함 10,800원, 판매처 1,058).",
       "cautions": [
-        "쿠팡 가격은 30cm×100m 쿠폰가 기준입니다. 쿠폰 조건이 바뀌면 실제 결제가가 달라질 수 있어요."
+        "쿠팡 가격은 30cm×100m 쿠폰가 기준입니다. 쿠폰 조건이 바뀌면 실제 결제가가 달라질 수 있어요.",
+        "11번가 8,330원은 더원쇼핑 단품(30cm×100m 1개)+배송비 3,500원 기준입니다(쿠폰 자동적용 표기)."
       ],
       "offers": [
         {
@@ -919,9 +1003,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "크린랩 30cmX100m 1개 식품포장랩/위생랩/포장랩",
+          "price": 8330,
+          "shipping": "배송비 3,500원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 8330,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/409581610",
+          "product_id": "409581610",
+          "seller": "더원쇼핑",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 7800,
@@ -954,13 +1051,15 @@
       "cheaper": "네이버",
       "cheaper_platform": "naver",
       "cheaper_price": 20820,
-      "cheaper_amount": 2480,
-      "savings_pct": 10.6,
+      "cheaper_amount": 1790,
+      "savings_pct": 7.9,
       "price_drop": true,
       "price_change": true,
       "deal_alert": false,
       "note": "네이버 카탈로그 210매 최저 20,820원(G마켓)+3,000원(배송비 포함 22,260원, 판매처 123). 기존 스마트스토어 직링크는 로그인으로 넘어가 카탈로그로 교체.",
-      "cautions": [],
+      "cautions": [
+        "11번가 22,610원은 숲속장터+배송비 3,900원(총 26,510원) 기준입니다. 배송비 포함 최저는 셀러허브 24,780원(무료배송)입니다."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -1034,9 +1133,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "코스트코 이지엔 대형 이중 더블 지퍼백 210매",
+          "price": 22610,
+          "shipping": "배송비 3,900원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 22610,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9566654156",
+          "product_id": "9566654156",
+          "seller": "숲속장터",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 20820,
@@ -1076,7 +1188,8 @@
       "deal_alert": false,
       "note": "",
       "cautions": [
-        "쿠팡·G마켓 모두 '스마일스크럽 수세미 흡착홀더 포함 랜덤발송, 3개입' 동일 상품·수량으로 확인됐습니다(2026-12-21)."
+        "쿠팡·G마켓 모두 '스마일스크럽 수세미 흡착홀더 포함 랜덤발송, 3개입' 동일 상품·수량으로 확인됐습니다(2026-12-21).",
+        "11번가 20,300원은 하리마켓츠고 3개입 옵션+배송비 3,000원(5만원 이상 무료배송) 기준입니다. 배송비 포함 최저는 오늘의픽 20,400원(무료배송)입니다."
       ],
       "offers": [
         {
@@ -1142,9 +1255,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "정품 스마일스크럽 수세미 흡착홀더 포함 랜덤발송 (3개입 옵션)",
+          "price": 20300,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 20300,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9831913878",
+          "product_id": "9831913878",
+          "seller": "하리마켓츠고",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 8810,
@@ -1175,11 +1301,11 @@
         "exclude": []
       },
       "same_product_flag": false,
-      "cheaper": "네이버",
-      "cheaper_platform": "naver",
-      "cheaper_price": 11310,
-      "cheaper_amount": 1350,
-      "savings_pct": 10.7,
+      "cheaper": "11번가",
+      "cheaper_platform": "11st",
+      "cheaper_price": 7900,
+      "cheaper_amount": 3410,
+      "savings_pct": 30.2,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
@@ -1260,13 +1386,26 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "프로그 하루에 한장씩 빨아쓰는 행주 50개입",
+          "price": 7900,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 7900,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/4236549719",
+          "product_id": "4236549719",
+          "seller": "프로그_공식스토어",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
-      "best_price": 11310,
-      "best_mall": "네이버",
+      "best_price": 7900,
+      "best_mall": "11번가",
       "updated_at": "2026-12-24T13:48:22+09:00",
       "global_rank": 14
     },
@@ -1306,7 +1445,8 @@
       "note": "네이버 카탈로그 DK 텀블러 350ml 최저 9,800원(쿠팡)+3,000원(배송비 포함 10,430원, 판매처 77). 기존 스마트스토어 직링크는 로그인으로 넘어가 카탈로그로 교체.",
       "cautions": [
         "쿠팡 가격은 350ml·카키그레이 1개 옵션 기준입니다(8,050원).",
-        "네이버 카탈로그 최저 9,800원+배송비 3,000원(배송비 포함 10,430원) 기준입니다."
+        "네이버 카탈로그 최저 9,800원+배송비 3,000원(배송비 포함 10,430원) 기준입니다.",
+        "11번가 가격은 신세계몰 DK 텀블러 350ml 카키그레이 옵션 12,410원+배송비 3,300원 기준입니다."
       ],
       "offers": [
         {
@@ -1382,9 +1522,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "DK 보온보냉 텀블러 350ml 4003 카키그레이",
+          "price": 12410,
+          "shipping": "배송비 3,300원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 12410,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9852831447",
+          "product_id": "9852831447",
+          "seller": "신세계몰",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 8050,
@@ -1495,9 +1648,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "유니트리 무표백 에어프라이어 종이호일 1개 100개입",
+          "price": 20200,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 20200,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9779176598",
+          "product_id": "9779176598",
+          "seller": "폴로우커머스",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 6700,
@@ -1527,11 +1693,11 @@
         "exclude": []
       },
       "same_product_flag": false,
-      "cheaper": "네이버",
-      "cheaper_platform": "naver",
-      "cheaper_price": 22740,
-      "cheaper_amount": 160,
-      "savings_pct": 0.7,
+      "cheaper": "11번가",
+      "cheaper_platform": "11st",
+      "cheaper_price": 21990,
+      "cheaper_amount": 750,
+      "savings_pct": 3.3,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
@@ -1610,13 +1776,26 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "넥소버 간편 통세척 사무실 저소음 초음파 가습기 3.5L NXH-721",
+          "price": 21990,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 21990,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/6704223669",
+          "product_id": "6704223669",
+          "seller": "GSSHOP_",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
-      "best_price": 22740,
-      "best_mall": "네이버",
+      "best_price": 21990,
+      "best_mall": "11번가",
       "updated_at": "2026-12-24T13:48:22+09:00",
       "global_rank": 3
     },
@@ -1642,8 +1821,8 @@
       "cheaper": "네이버",
       "cheaper_platform": "naver",
       "cheaper_price": 12720,
-      "cheaper_amount": 3180,
-      "savings_pct": 20.0,
+      "cheaper_amount": 2550,
+      "savings_pct": 16.7,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
@@ -1725,9 +1904,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "애니클리어 충전식 양면발열 손난로 보조배터리 5000mAh+전용 파우치 iGPB-HOT3",
+          "price": 15270,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 15270,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/3975548452",
+          "product_id": "3975548452",
+          "seller": "CJONSTYLE",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 12720,
@@ -1826,8 +2018,8 @@
           "kind": "linkprice",
           "merchant": "11st",
           "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "status_label": "준비 중",
+          "pending_note": "11번가에 V25000 단품 구성이 없어요(부품·거치대 번들만 판매)."
         }
       ],
       "best_price": 139000,
@@ -1926,8 +2118,8 @@
           "kind": "linkprice",
           "merchant": "11st",
           "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "status_label": "준비 중",
+          "pending_note": "11번가에 제트클린 본품이 없어요(물걸레키트·호환 필터만 판매)."
         }
       ],
       "best_price": 108900,
@@ -1963,7 +2155,9 @@
       "price_change": false,
       "deal_alert": false,
       "note": "네이버 검색 결과 블라우풍트 공식몰/브랜드스토어 BLP-HD2500 19,800원·무료배송(블랙·화이트 등). 카탈로그 미형성.",
-      "cautions": [],
+      "cautions": [
+        "11번가 24,100원은 블라우풍트 공식스토어 T멤버십 특가(최대할인가) 기준이며, 비회원가는 24,600원입니다."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -2038,9 +2232,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "[T멤버십 특.가] 블라우풍트 초고출력 헤어 드라이기 BLP-HD2500 2400W",
+          "price": 24100,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 24100,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/8015961508",
+          "product_id": "8015961508",
+          "seller": "블라우풍트 공식스토어",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 19800,
@@ -2076,7 +2283,9 @@
       "price_change": false,
       "deal_alert": false,
       "note": "네이버 카탈로그 유닉스 UN-A1690 최저 25,320원(쿠팡)·무료배송, G마켓·유닉스전자 25,900원.",
-      "cautions": [],
+      "cautions": [
+        "11번가 가격은 LM_마켓 UN-A1690 옵션 32,200원(무료배송, 제주·도서산간 5,000원 추가) 기준입니다."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -2150,9 +2359,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "유닉스 이온드라이기 UN-A1690 접이식 1700W",
+          "price": 32200,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 32200,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9835908674",
+          "product_id": "9835908674",
+          "seller": "LM_마켓",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 22010,
@@ -2262,9 +2484,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "[쿠쿠]2인용 마시멜로 밥솥 그레이스 화이트 CR-0215MW",
+          "price": 54340,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 54340,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/8018461882",
+          "product_id": "8018461882",
+          "seller": "신세계몰",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 52040,
@@ -2289,17 +2524,18 @@
         "exclude": []
       },
       "same_product_flag": false,
-      "cheaper": "쿠팡",
-      "cheaper_platform": "coupang",
-      "cheaper_price": 27900,
-      "cheaper_amount": 0,
-      "savings_pct": 0.0,
+      "cheaper": "11번가",
+      "cheaper_platform": "11st",
+      "cheaper_price": 25900,
+      "cheaper_amount": 2000,
+      "savings_pct": 7.2,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
       "note": "네이버 검색 결과 HL-D205 북극곰 M 100x180cm 27,900원·무료배송(쿠팡). HL-D205(25) 24,900원 무료 표기도 있음(사이즈 미확인).",
       "cautions": [
-        "쿠팡 가격은 100×180cm 옵션의 쿠폰가 기준입니다. 쿠폰 조건이 바뀌면 실제 결제가가 달라질 수 있어요."
+        "쿠팡 가격은 100×180cm 옵션의 쿠폰가 기준입니다. 쿠폰 조건이 바뀌면 실제 결제가가 달라질 수 있어요.",
+        "11번가 가격은 한일의료기 공식 슈팅배송 그레이 중(100x180cm) 25,900원 기준입니다. 소형 24,900원·대형 26,900원·비숑 색상 동일가입니다."
       ],
       "offers": [
         {
@@ -2374,13 +2610,26 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "한일의료기 탄소열선 고급전기요 그레이 중, 100x180cm",
+          "price": 25900,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 25900,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/6257268014",
+          "product_id": "6257268014",
+          "seller": "슈팅배송(공식)",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
-      "best_price": 27900,
-      "best_mall": "쿠팡",
+      "best_price": 25900,
+      "best_mall": "11번가",
       "updated_at": "2026-12-24T13:48:22+09:00",
       "global_rank": 27
     },
@@ -2491,8 +2740,8 @@
           "kind": "linkprice",
           "merchant": "11st",
           "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "status_label": "준비 중",
+          "pending_note": "11번가에 퓨어제트 TH11410B 취급이 없어요."
         }
       ],
       "best_price": 98000,
@@ -2529,8 +2778,8 @@
       "cheaper": "네이버",
       "cheaper_platform": "naver",
       "cheaper_price": 8620,
-      "cheaper_amount": 3110,
-      "savings_pct": 26.5,
+      "cheaper_amount": 1280,
+      "savings_pct": 12.9,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
@@ -2611,9 +2860,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "에너자이저 알카라인 맥스 건전지 AA 12+4 (16개입)",
+          "price": 9900,
+          "shipping": "무료배송",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 9900,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/8451044792",
+          "product_id": "8451044792",
+          "seller": "MY마트",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 8620,
@@ -2646,13 +2908,15 @@
       "cheaper": "쿠팡",
       "cheaper_platform": "coupang",
       "cheaper_price": 33950,
-      "cheaper_amount": 2950,
-      "savings_pct": 8.0,
+      "cheaper_amount": 0,
+      "savings_pct": 0.0,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
       "note": "네이버 EXCERIA G3 128GB 스토어 최저 36,900원+2,500원(G마켓·디스컴 등). 카탈로그 34,450원은 구형 EXCERIA(U1)라 제외.",
-      "cautions": [],
+      "cautions": [
+        "11번가 가격은 KIOXIA 공식총판대리점 EXCERIA G3(LMEX3L128GG4) 128GB 33,950원+배송비 2,500원 기준입니다."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -2727,9 +2991,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "[키오시아 공식수입사]EXCERIA G3 microSD 128GB",
+          "price": 33950,
+          "shipping": "배송비 2,500원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 33950,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/4015476749",
+          "product_id": "4015476749",
+          "seller": "KIOXIA공식총판대리점",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 33950,
@@ -2844,8 +3121,8 @@
           "kind": "linkprice",
           "merchant": "11st",
           "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "status_label": "준비 중",
+          "pending_note": "11번가에 액센 U52 64GB 상품이 없어요(4GB 1건만 확인)."
         }
       ],
       "best_price": 13900,
@@ -2875,16 +3152,18 @@
         ]
       },
       "same_product_flag": false,
-      "cheaper": "G마켓",
-      "cheaper_platform": "gmarket",
-      "cheaper_price": 26600,
-      "cheaper_amount": 840,
-      "savings_pct": 3.1,
+      "cheaper": "11번가",
+      "cheaper_platform": "11st",
+      "cheaper_price": 23350,
+      "cheaper_amount": 3250,
+      "savings_pct": 12.2,
       "price_drop": true,
       "price_change": true,
       "deal_alert": false,
       "note": "네이버 카탈로그 Apple 이어팟 USB-C 최저 27,720원(29CM)·무료배송(배송비 포함 혜택가 26,350원, 판매처 23). 애플 공식 28,000원.",
-      "cautions": [],
+      "cautions": [
+        "11번가 가격은 비오케이디지털 Apple USB-C 이어폰(MYQY3ZP/A) 23,350원+배송비 3,000원(총 26,350원) 기준입니다."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -2958,13 +3237,26 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "Apple usb-c 타입 유선 이어폰 MYQY3ZP/A",
+          "price": 23350,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 23350,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/7797698265",
+          "product_id": "7797698265",
+          "seller": "비오케이디지털",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
-      "best_price": 26600,
-      "best_mall": "G마켓",
+      "best_price": 23350,
+      "best_mall": "11번가",
       "updated_at": "2026-12-24T13:48:22+09:00",
       "global_rank": 16
     },
@@ -2999,7 +3291,9 @@
       "price_change": true,
       "deal_alert": false,
       "note": "네이버 브랜드 카탈로그 UB500 최저 7,800원(더와이파이·문구피플)+3,000원(배송비 포함 혜택가 7,900원, 판매처 50). 티피링크 공식몰 7,900원. 기존 스마트스토어 직링크는 카탈로그로 교체.",
-      "cautions": [],
+      "cautions": [
+        "11번가 가격은 티피링크 공식몰 UB500 Plus(블루투스 5.4) 9,080원+배송비 3,000원 기준입니다."
+      ],
       "offers": [
         {
           "platform": "coupang",
@@ -3061,9 +3355,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "UB500 Plus 블루투스 5.4 무선 USB 어댑터",
+          "price": 9080,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 9080,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/7579845142",
+          "product_id": "7579845142",
+          "seller": "티피링크공식몰",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 7800,
@@ -3106,7 +3413,8 @@
       "note": "쿠팡 64,300원(로켓배송·배송비 별도), 네이버 카탈로그 최저 64,300원·무료배송(쿠팡), G마켓 77,620원+배송비 3,000원 기준입니다.",
       "cautions": [
         "그래파이트 색상 · MR0094 오른손용 기준입니다. 왼손용·LIFT FOR MAC·웜그레이 등 다른 옵션은 가격이 다릅니다.",
-        "G마켓 가격은 '블랙(GRAPHITE)' 옵션 77,620원+배송비 3,000원 기준입니다. 정품/병행 구분 표기가 없어 구매 전 확인이 필요합니다."
+        "G마켓 가격은 '블랙(GRAPHITE)' 옵션 77,620원+배송비 3,000원 기준입니다. 정품/병행 구분 표기가 없어 구매 전 확인이 필요합니다.",
+        "11번가 64,500원은 마이티마우스2 그래파이트 상품(병행수입 박스패키지 표기)+배송비 3,000원 기준입니다. 국내정품 브랜드공식스토어 88,320원, 스토리링크 병행 68,500원+3,000원도 있습니다."
       ],
       "offers": [
         {
@@ -3182,9 +3490,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "로지텍 리프트 LIFT 버티컬 무선마우스 인체공학 그래파이트",
+          "price": 64500,
+          "shipping": "배송비 3,000원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 64500,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/9813772103",
+          "product_id": "9813772103",
+          "seller": "마이티마우스2",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 61930,
@@ -3217,15 +3538,16 @@
       "cheaper": "네이버",
       "cheaper_platform": "naver",
       "cheaper_price": 20900,
-      "cheaper_amount": 1570,
-      "savings_pct": 7.0,
+      "cheaper_amount": 1550,
+      "savings_pct": 6.9,
       "price_drop": false,
       "price_change": false,
       "deal_alert": false,
       "note": "쿠팡 23,100원(로켓배송·배송비 별도), G마켓 22,470원+배송비 2,500원(벌크), 네이버 카탈로그 최저 20,900원+배송비 2,500원(배송비 포함 23,100원) 기준입니다.",
       "cautions": [
         "G마켓 가격은 '블랙(벌크/AS 1년)' 옵션 22,470원+배송비 2,500원 기준입니다(박스 없는 PC방 에디션). 쿠팡·네이버 최저가는 일반 패키지 기준입니다.",
-        "네이버 최저가는 컴퓨존 20,900원+배송비 2,500원이며, 배송비 포함 23,100원입니다."
+        "네이버 최저가는 컴퓨존 20,900원+배송비 2,500원이며, 배송비 포함 23,100원입니다.",
+        "11번가 22,450원은 KH프라자 블랙 벌크(PC방 에디션) 22,450원+배송비 2,500원 기준입니다. 신세계몰 벌크 24,720원·하나커머스 25,830원(무료배송)도 있습니다."
       ],
       "offers": [
         {
@@ -3301,9 +3623,22 @@
           "platform_label": "11번가",
           "kind": "linkprice",
           "merchant": "11st",
-          "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "program": "링크프라이스",
+          "product_name": "국내정품 로지텍코리아 G102IC 2세대 LIGHTSYNC 블랙 벌크 유선 게이밍 광마우스 PC방",
+          "price": 22450,
+          "shipping": "배송비 2,500원",
+          "checked_at": "2026-12-24",
+          "age_days": 0,
+          "status": "ok",
+          "status_label": "정상",
+          "prev_price": 22450,
+          "price_change": 0,
+          "change_pct": 0,
+          "target_url": "https://www.11st.co.kr/products/7774168226",
+          "product_id": "7774168226",
+          "seller": "KH프라자",
+          "source_link_type": "링크프라이스",
+          "verified_by": "자두"
         }
       ],
       "best_price": 20900,
@@ -3415,8 +3750,8 @@
           "kind": "linkprice",
           "merchant": "11st",
           "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "status_label": "준비 중",
+          "pending_note": "11번가에 DH-2039-RT 1.3m 단품이 없어요(1.5m·3m·5m 옵션만, 1.3m는 3개 묶음만)."
         }
       ],
       "best_price": 8700,
@@ -3525,8 +3860,8 @@
           "kind": "linkprice",
           "merchant": "11st",
           "status": "pending",
-          "status_label": "승인 대기",
-          "pending_note": "링크프라이스 수동승인 완료 후 연결돼요."
+          "status_label": "준비 중",
+          "pending_note": "11번가에 에이서 HDMI 2.1 2m 국내 상품이 없어요(1m 국내·2m 해외직구 1건만 확인)."
         }
       ],
       "best_price": 15000,
