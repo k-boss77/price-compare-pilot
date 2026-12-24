@@ -12,14 +12,18 @@ offer 의 가격·배송조건·확인 시각·최저가 요약만 갱신한다.
         같은 값으로 등록해 쓴다. 키 값은 어떤 로그·파일에 도 남기지 않는다.
   - 대상 offer: offers[] 중 `kind == "coupang"` 또는 `platform == "coupang"`.
       검색어 = offer.coupang_query → offer.query → item.coupang_query → item.model 우선순위.
-  - 매칭: 기존 offer.product_id 와 같은 productId 만 갱신한다(오탐 방지).
-      product_id 가 없을 때만 정규화 상품명이 정확히 같은 결과를 쓴다.
+  - 매칭 (2026-12-24 강화): 기존 offer.product_id 와 같은 productId 이면서, offer.vendor_item_id 와
+      vendorItemId 가 정확히 같은 판매 항목만 갱신한다(오탐·다른 옵션 오선택 방지).
+      * offer.vendor_item_id 가 없으면 기존 offer.url 의 vendorItemId 를 쓴다.
+      * 그 vendorItemId 가 이번 검색 응답(상위 10건)에 없으면 **다른 옵션·다른 판매처·최근접 가격으로
+        폴백하지 않고** 기존 가격·URL 을 그대로 보존한다(reason=vendor_item_not_found).
+      * vendor_item_id 도 url 의 vendorItemId 도 없으면 갱신하지 않고 보존한다(reason=no_vendor_item_id).
   - 성공 시 갱신 필드(offer):
       price, shipping, checked_at(YYYY-MM-DD KST), updated_at(ISO 8601 KST),
       previous_price(이번 갱신 직전 가격), prev_price(동일 값 · 기존 필드 호환),
       price_change, change_pct, url(파트너스 딥링크), product_name,
       is_rocket, is_free_shipping, status("ok")/status_label("정상"), age_days(0), deal_alert
-  - 실패(키 없음 · API 오류 · 일치 상품 없음)한 offer 는 **기존 값을 그대로 보존**한다.
+  - 실패(키 없음 · API 오류 · product_id 없음 · 고정 vendorItemId 없음)한 offer 는 **기존 값을 그대로 보존**한다.
       status·price·checked_at 등 아무것도 바꾸지 않는다.
   - 상품 요약 재계산(item): cheaper, cheaper_platform, cheaper_price, cheaper_amount,
       savings_pct, best_price / best_mall(최저가 별칭), price_drop, price_change, deal_alert, updated_at
@@ -131,42 +135,32 @@ def _vendor_item_id(product):
         return ""
 
 
-def pick_same_pid(same, offer):
-    """같은 product_id 가 여러 건(옵션·판매자별 가격 상이)일 때 같은 상품·옵션을 고른다.
-
-    규칙
-      0) (2026-12-21 추가) 기존 offer.url 의 vendorItemId 와 같은 판매 항목이 있으면 그것.
-         -> 하루온 핫팩(7,980->14,930원)·파미레 텀블러(8,050->21,270원)처럼
-            같은 product_id 안에서 다른 판매처·옵션으로 가격이 튀는 것을 막는다.
-      1) 기존 offer.product_name 과 정규화 이름이 정확히 같은 후보 (여럿이면 그 안에서)
-      2) 현재 offer.price 와 가장 가까운 가격
-      3) 그래도 같으면 먼저 나온 후보
-    -> 옵션이 다른 값(예: 1개 8,050원 vs 5개 34,450원)으로 가격이 튀는 것을 막는다.
-    """
-    if len(same) == 1:
-        return same[0]
+def offer_vendor_item_id(offer):
+    """offer 에 고정해 둔 vendor_item_id. 없으면 기존 url 의 vendorItemId 로 보완한다."""
+    vid = str(offer.get("vendor_item_id") or "").strip()
+    if vid:
+        return vid
     m = re.search(r"vendorItemId=(\d+)", str(offer.get("url") or ""))
-    if m:
-        hit = [p for p in same if _vendor_item_id(p) == m.group(1)]
-        if hit:
-            return hit[0]
-    group = same
-    old_name = norm_name(offer.get("product_name"))
-    if old_name:
-        exact = [p for p in same if norm_name(p.get("productName")) == old_name]
-        if exact:
-            group = exact
-    if len(group) == 1:
-        return group[0]
-    old_price = offer.get("price")
-    if isinstance(old_price, (int, float)):
-        def gap(p):
-            try:
-                return abs(int(float(p.get("productPrice"))) - int(old_price))
-            except (TypeError, ValueError):
-                return 10 ** 18
-        return min(group, key=gap)
-    return group[0]
+    return m.group(1) if m else ""
+
+
+def pick_same_pid(same, offer):
+    """같은 product_id 후보(옵션·판매처별 가격 상이) 중 고정 vendorItemId 와 정확히 같은 항목만 고른다.
+
+    규칙 (2026-12-24)
+      - offer.vendor_item_id(없으면 offer.url 의 vendorItemId) 와 vendorItemId 가 같은 후보 1건만 반환.
+      - 그 vendorItemId 가 응답에 없으면 None. 예전의 "같은 상품명 후보" · "현재 가격과 가장 가까운 가격"
+        · "후보가 1건이면 그대로" 폴백은 모두 제거했다.
+        -> 그 폴백이 같은 product_id 안의 다른 옵션(수량·길이·판매처)을 집어
+           매직캔 21,000->697,300원(-97%) · 써지오 8,700->22,100/14,900원 같은 이상값을 만들었다.
+    """
+    vid = offer_vendor_item_id(offer)
+    if not vid:
+        return None
+    for p in same:
+        if _vendor_item_id(p) == vid:
+            return p
+    return None
 
 
 def search_query(item, offer):
@@ -187,24 +181,30 @@ def refresh_offer(item, offer, today_iso, now_iso, access_key, secret_key):
     if not query:
         return False, "no_query"
 
+    # 어떤 옵션인지 고정할 수 없으면 갱신하지 않는다(이름·가격 근접 폴백 금지).
+    vid = offer_vendor_item_id(offer)
+    if not vid:
+        return False, "no_vendor_item_id"
+
     try:
         products = coupang_search(query, access_key, secret_key)
     except CoupangError as e:
         return False, f"api_error:{e}"
 
     old_pid = offer.get("product_id")
-    match = None
     if old_pid is not None:
         same = [p for p in products if str(p.get("productId")) == str(old_pid)]
         if not same:
             # product_id 가 검색 결과에 없으면 다른 상품으로 채우지 않고 기존 값 보존
             return False, f"pid_not_found:{old_pid}"
         match = pick_same_pid(same, offer)
-    else:
-        target = norm_name(offer.get("product_name") or item.get("model"))
-        match = next((p for p in products if target and norm_name(p.get("productName")) == target), None)
         if match is None:
-            return False, "no_exact_name_match"
+            # 고정 vendorItemId 가 이번 응답에 없으면 다른 옵션·최근접 가격으로 폴백하지 않고 보존
+            return False, f"vendor_item_not_found:{old_pid}/{vid}"
+    else:
+        match = next((p for p in products if _vendor_item_id(p) == vid), None)
+        if match is None:
+            return False, f"vendor_item_not_found:{vid}"
 
     try:
         new_price = int(match.get("productPrice"))
@@ -238,6 +238,7 @@ def refresh_offer(item, offer, today_iso, now_iso, access_key, secret_key):
         offer["product_name"] = match.get("productName")
     if match.get("productId") is not None:
         offer["product_id"] = match.get("productId")
+    offer["vendor_item_id"] = vid
     offer["status"] = "ok"
     offer["status_label"] = STATUS_LABEL["ok"]
     offer.pop("status_reason", None)

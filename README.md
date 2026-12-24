@@ -19,7 +19,8 @@
 | `assets/hero-banner.jpg` · `assets/hero-banner-mobile.jpg` | 히어로 배너 이미지 (원본 2048×1152 시안을 데스크톱 1600×900 / 모바일 피사체 크롭 1000×760으로 최적화) |
 | `assets/thumbs/{id}.jpg` | 상품 카드 썸네일 30종 (쿠팡 파트너스 API `productImage`를 600×600·JPEG·q82로 내려받아 로컬 보관, `loading="lazy"`) |
 | `assets/illus/*.svg` | 상품 이미지가 없거나 로드 실패 시 쓰는 카테고리 일러스트(가습기·손난로·무선청소기·기타) |
-| `scripts/refresh_coupang_prices.py` | 쿠팡 하루 3회(08·13·19시 KST) 자동 가격 갱신 스크립트 (쿠팡 파트너스 Search API) |
+| `scripts/refresh_coupang_prices.py` | 쿠팡 하루 3회(08·13·19시 KST) 자동 가격 갱신 스크립트 (쿠팡 파트너스 Search API) — 고정 `vendor_item_id` 일치만 반영 |
+| `tests/test_refresh_coupang_prices.py` | `refresh_coupang_prices.py` 단위·통합 테스트 (stdlib `unittest`, 외부 호출 없음) |
 | `.github/workflows/refresh-coupang.yml` | GitHub Actions — `cron: '0 23,4,10 * * *'` + `workflow_dispatch`, 변경 시 `data/compare.json` 커밋·푸시 |
 | `fetch_prices.py` | 수동 실행용 가격 갱신 스크립트 (쿠팡 + 수동 확인가 파일, 하루 1회용 초기 버전) |
 | `robots.txt` | 전체 허용 |
@@ -113,6 +114,20 @@
 - 예: 써지오 개별 멀티탭 3구 DH-2039-RT의 `네이버는 1.3m 화이트 옵션, 상품 속성에는 전선길이 1.5m 표기 → 구매 전 옵션 확인` 문구가 카드·상세·이동 시트 모두에 보입니다.
 - `index.html` 정적 파일 버전 쿼리 `styles.css?v=10` · `app.js?v=8`. G마켓 딥링크의 `a=` 값은 `data/compare.json`의 `linkprice.affiliate_code = A100712343` 그대로(변경 없음)입니다.
 
+## v15 (2026-12-24) — 쿠팡 갱신 `vendor_item_id` 고정(폴백 제거) · 오염 5종 리셋
+
+- **쿠팡 갱신 스크립트(`scripts/refresh_coupang_prices.py`) 폴백 버그 수정**: 같은 `product_id` 안에서 검색 응답(상위 10건)에 고정 옵션(`vendorItemId`)이 빠지면 예전에는 ① 같은 상품명 → ② 현재 가격과 가장 가까운 가격 후보로 폴백해 **다른 옵션·판매처(수량·길이·용량이 다른 상품)** 를 집어 가격이 튀었습니다(매직캔 21,000→697,300원, 써지오 8,700→22,100/14,900원, 이지엔 지퍼백 대 210매→특대 160매, 크린랩 100m→12,050원, 액센 64GB→32GB).
+  - 모든 쿠팡 offer 에 `vendor_item_id`를 고정(30종 30개, url 의 `vendorItemId`와 동일)하고, 갱신은 **`product_id` + `vendor_item_id`(검색 결과의 `vendorItemId`)가 정확히 같은 항목 1건만** 반영합니다. 상품명 일치·가격 최근접·후보 1건 통과 폴백은 모두 제거했습니다.
+  - 고정 `vendor_item_id` 가 이번 응답에 없으면 **가격·URL·변경 필드를 그대로 보존**하고 `batch.results`에 `result: "kept"`, `reason: "vendor_item_not_found:<product_id>/<vendor_item_id>"` 만 남깁니다. `vendor_item_id`(또는 url 의 `vendorItemId`)가 없는 offer 는 `no_vendor_item_id`로 보존합니다.
+- **폴백 버그로 오염된 5종 리셋** (`prev_price`·`previous_price`는 현재가와 같게, `price_change 0`·`change_pct 0.0`·`deal_alert false`, 상품 요약 재계산):
+  - 매직캔 정품리필봉투 280R10G(`8703221845`, vid `93990458285`): 697,300원(-97.0%) 잔재 제거 → **21,000원**. 상품 요약 `price_drop/deal_alert` false(최저가는 11번가 18,700원 그대로).
+  - 써지오 개별 멀티탭 3구 DH-2039-RT(`19136228`, vid `3129309748`, 1.3m): 14,900원/22,100원 잔재 제거 → **8,700원**(확인일 2026-12-22 기준값, 현재가·네이버 8,700원 동일가).
+  - 이지엔 더블지퍼백 대(L) 210개입(`7987059630`, vid `88193340495`): 특대(XL) 160개입 23,300원 → **22,330원**(2026-12-24 API 확인).
+  - 크린랩 위생랩 100m(`6122427900`, vid `86681217228`): 12,050원 → **8,230원**(2026-12-24 API 확인, 로켓배송).
+  - 액센 U52 64GB(`7804265558`, vid `88205974683`): 32GB 13,900원(-28.7% 가짜 하락 배지) → **19,500원**(확인일 2026-12-22 기준값; 현재 검색 응답에 해당 product_id 없음).
+- 보류: `digital-logitech-lift-mr0094`는 고정 vid(94880728421·64,300원)가 현재 응답에 없어 61,930원(현 vid 86330525952, 옵션 표기 없음)이 동일 옵션인지 미확인 — 현행 유지.
+- 테스트: `python3 -m unittest discover -s tests -v` (13개 — 폴백 없음·보존·갱신·통합 main·데이터 불변식).
+
 ## data/compare.json (schema_version 3)
 
 - v3 추가 필드: `sort_options[]`, `categories[].pending_note`, `items[].category_key`(living/kitchen/appliance/digital/beauty/food), `subcategory`, `rank`, `global_rank`, `unit_price {label, value}`, `match {brand, model_code, spec, exclude}`, `same_product_flag`, `offers[].coupang_query`·`product_id`·`match_type`·`match_label`, `offers[].pending_note`·`shipping_fee`·`goodscode`·`url_type`.
@@ -175,11 +190,13 @@
   - `data/compare.json` 각 상품 `offers[]` 중 쿠팡 offer(`kind=coupang` / `platform=coupang`)만 갱신합니다. G마켓·네이버·11번가 offer 는 건드리지 않습니다.
   - 검색어: `offer.coupang_query` → `offer.query` → `item.coupang_query` → `item.model` 우선순위.
   - 기존 `offer.product_id` 와 일치하는 검색 결과만 반영합니다(오탐 방지). 일치 상품이 없거나 API 오류면 **기존 값을 그대로 보존**합니다.
-  - 같은 `product_id`가 옵션·판매자별로 여러 건이면(예: 텀블러 1개 8,050원 vs 5개 34,450원) ① 기존 `product_name`과 정규화 이름이 같은 후보 → ② 현재 `price`와 가장 가까운 후보 순으로 골라 **옵션이 바뀌어 가격이 튀지 않게** 합니다(`pick_same_pid`).
+  - 같은 `product_id` 안에 옵션·판매자별 가격이 여러 건(예: 텀블러 1개 8,050원 vs 5개 34,450원)일 수 있으므로 **`offer.vendor_item_id`와 `vendorItemId`가 정확히 같은 후보 1건만** 반영합니다(`pick_same_pid`). 이번 응답에 그 `vendorItemId`가 없으면 다른 옵션·최근접 가격으로 폴백하지 않고 **기존 값 보존**(`vendor_item_not_found`).
+  - `vendor_item_id`가 없는 기존 데이터는 `offer.url`의 `vendorItemId`를 사용하고, 둘 다 없으면 갱신하지 않고 보존합니다(`no_vendor_item_id`). 갱신 성공 시 `offer.vendor_item_id`를 저장합니다.
   - 갱신 필드: `price` · `shipping` · `checked_at`(YYYY-MM-DD KST) · `updated_at`(ISO 8601 KST) · `previous_price`(갱신 직전 가격, `prev_price` 와 같은 값) · `price_change` · `change_pct` · `url`(파트너스 딥링크) · `product_name` · `is_rocket` · `is_free_shipping` · `deal_alert`
   - 상품 요약 재계산: `cheaper` · `cheaper_platform` · `cheaper_price` · `cheaper_amount` · `savings_pct` + 최저가 별칭 `best_price` · `best_mall`, `price_drop` · `price_change` · `deal_alert` · `updated_at`
   - 성공한 갱신이 하나라도 있을 때만 `data/compare.json` 을 저장합니다. 전부 실패하면 종료 코드 1과 함께 파일을 그대로 둡니다.
   - 로컬 실행: `COUPANG_ACCESS_KEY=… COUPANG_SECRET_KEY=… python3 scripts/refresh_coupang_prices.py [--dry-run]`
+  - 테스트: `python3 -m unittest discover -s tests -v`
 
 ## 수동 가격 갱신 (`fetch_prices.py` — 쿠팡 + 수동 확인가 파일, 초기 버전)
 
