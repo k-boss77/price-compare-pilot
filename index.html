@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="소소햄 가격비교">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -35,57 +35,39 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="heroCard">
-      <div class="heroMedia">
-        <picture class="heroPicture">
-          <source media="(max-width: 719px)" srcset="assets/hero-banner-mobile.jpg?v=2">
-          <img class="heroImg" src="assets/hero-banner.jpg?v=2" width="1600" height="761" alt="돋보기로 상품을 살펴보는 소소햄과 쇼핑백·가격표·가습기·무선청소기 일러스트" fetchpriority="high" decoding="async">
-        </picture>
-      </div>
-      <div class="heroInner">
-        <div class="heroTop">
-          <p class="brand"><span class="brandDot" aria-hidden="true"></span><span id="brandName">소소햄이 추천하는 가격비교</span></p>
-        </div>
-        <div class="heroCopy">
-          <h1>내가 살 제품,<br><span>어디가 제일 쌀까요?</span></h1>
-          <p class="lede">같은 상품이면 최저가부터 보여드려요. 옵션·용량·구성이 같은 상품만 쿠팡 · G마켓 · 네이버 · 11번가에서 비교하고, 확인 날짜를 함께 표시해요.</p>
-          <p class="heroMeta"><span class="updatedChip" id="heroUpdated">갱신 시각 확인 중</span><span class="heroFact" id="heroFact">비교 상품 불러오는 중</span><button class="pillBtn heroCta" type="button" data-open-request>이 상품 찾아줘요</button></p>
-        </div>
-        <div class="heroStats" aria-label="가격 비교 한눈에 보기">
-          <div class="heroStat"><b id="heroStatItems">–</b><span>비교 상품</span></div>
-          <div class="heroStat"><b id="heroStatMalls">4개 몰</b><span>가격 비교</span></div>
-          <div class="heroStat"><b>매일</b><span>가격 확인</span></div>
-        </div>
-      </div>
+    <div class="heroTop">
+      <p class="brand"><img class="brandAvatar" src="assets/apple-touch-icon.png?v=1" alt="" width="34" height="34" decoding="async"><span id="brandName">소소햄이 추천하는 가격비교</span></p>
+      <span class="updatedChip" id="heroUpdated">갱신 시각 확인 중</span>
+    </div>
+    <h1 class="heroTitle">내가 살 제품,<br> <span class="hl">어디가 제일 쌀까요?</span></h1>
+    <p class="lede">같은 상품이면 최저가부터 보여드려요. 옵션·용량·구성이 같은 상품만 쿠팡 · G마켓 · 네이버 · 11번가에서 비교하고, 확인 날짜를 함께 표시해요.</p>
+    <div class="heroStats" aria-label="가격 비교 한눈에 보기">
+      <span class="statPill"><b id="heroStatItems">–</b>개 상품</span>
+      <span class="statPill"><b id="heroStatMalls">4</b>개 몰 비교</span>
+      <span class="statPill">최대 <b id="heroFact">–</b> 절약</span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <p class="disclosure" role="note"><strong class="discLabel">대가성 고지</strong><span id="discTop">쿠팡 파트너스 · 링크프라이스(G마켓·11번가) — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다. 네이버 링크는 수수료가 없는 가격 확인용입니다.</span></p>
+  <p class="disclosure disclosureTop" role="note"><strong class="discLabel">대가성 고지</strong><span id="discTop">쿠팡 파트너스 · 링크프라이스(G마켓·11번가) — 이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다. 네이버 링크는 제휴(수수료) 링크가 아닌 가격 확인용입니다.</span></p>
 
-  <section id="summary" class="summary" aria-label="비교 요약" hidden>
-    <div class="summaryMain">
-      <div class="summaryHead">
-        <p class="summaryLabel">오늘 최대 절약 가능 · 두 번째로 싼 몰 대비 합계(비로그인·배송비·쿠폰 별도)</p>
-        <span class="updatedChip" id="updatedChip">갱신 시각 확인 중</span>
-      </div>
-      <p class="summarySave"><b id="maxSaving">0원</b></p>
-      <p class="summaryMeta"><b id="itemCount">0</b>개 상품 · <span id="updatedAt">-</span> 기준</p>
+  <section class="top3" id="top3" aria-label="오늘의 베스트 절약 TOP 3" hidden>
+    <div class="secHead">
+      <h2 class="secTitle">오늘의 베스트 절약 <span>TOP 3</span></h2>
     </div>
-    <div class="summarySide">
-      <p class="summarySub" id="dropSummary">가격 변동 없음</p>
-      <ul id="winCounts" class="winCounts"></ul>
-      <p class="basisNote" id="basisNote">쿠팡은 하루 3회(08·13·19시) 자동 갱신 · G마켓·네이버·11번가는 확인일 기준 수동 확인가(3일 지나면 재확인 필요) · 비로그인 기준가 · 로그인·회원·쿠폰 조건에 따라 실제 결제가 상이할 수 있음</p>
-    </div>
+    <div class="track" id="topTrack" tabindex="0" aria-label="오늘의 베스트 절약 TOP 3 가로 스와이프"></div>
+    <div class="dotsNav" id="topDots" aria-label="TOP 3 순서"></div>
+    <p class="topNote">절약 금액 큰 순 · 두 번째로 싼 몰 대비 기준(비로그인·배송비 별도) · 카드를 누르면 상세 비교</p>
   </section>
 
   <section class="searchRow" aria-label="상품 검색과 카테고리">
     <label class="srOnly" for="searchInput">상품명 또는 모델명 검색</label>
     <input id="searchInput" class="searchInput" type="search" inputmode="search" autocomplete="off" maxlength="60" placeholder="상품명 또는 모델명을 검색하세요">
-    <div id="catChips" class="chips" role="tablist" aria-label="카테고리 필터"></div>
+    <div id="catChips" class="chips catChips" role="tablist" aria-label="카테고리 필터"></div>
   </section>
+
   <nav class="filters" aria-label="상품 필터">
     <div class="filterRow">
       <button id="dropFilter" class="chip chipDrop" type="button" aria-pressed="false">▼ 가격 하락 <span id="dropCount" class="chipNum">0</span></button>
@@ -96,6 +78,10 @@
         <button class="chip chipSort" type="button" data-sort="save" aria-pressed="false">절약액순</button>
         <button class="chip chipSort" type="button" data-sort="drop" aria-pressed="false">하락률순</button>
       </div>
+    </div>
+    <div class="marketNote" aria-label="오늘의 가격 요약">
+      <p class="marketLine" id="dropSummary">가격 변동 없음</p>
+      <ul id="winCounts" class="winCounts" aria-label="몰별 최저가 상품 수"></ul>
     </div>
   </nav>
 
@@ -124,10 +110,11 @@
 
   <footer class="foot">
     <div class="footCard">
-      <p class="disclosure disclosureFoot" role="note"><strong class="discLabel">대가성 고지</strong><span id="discBottom">이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.</span></p>
+      <p class="disclosure disclosureFoot" role="note"><strong class="discLabel">대가성 고지</strong><span id="discBottom">이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다. 네이버 링크는 제휴(수수료) 링크가 아닌 가격 확인용입니다.</span></p>
       <ul class="footNotes">
         <li class="fine">가격은 각 플랫폼에서 확인한 시점 기준이며, 로그인·멤버십 할인·쿠폰·카드할인·배송비 등에 따라 실제 결제 금액과 다를 수 있어요. 가격은 예고 없이 변동될 수 있습니다.</li>
-        <li class="fine">네이버 버튼은 제휴(수수료) 링크가 아닌 가격 확인용 순수 상품 페이지 링크입니다. 이 페이지는 쿠팡·G마켓·네이버·11번가의 공식 페이지가 아니며, 각 상품명·상표의 권리는 해당 권리자에게 있습니다.</li>
+        <li class="fine" id="basisNote">쿠팡은 하루 3회(08·13·19시) 자동 갱신 · G마켓·네이버·11번가는 확인일 기준 수동 확인가(3일 지나면 재확인 필요) · 비로그인 기준가 · 로그인·회원·쿠폰 조건에 따라 실제 결제가 상이할 수 있음</li>
+        <li class="fine">네이버 링크는 제휴(수수료) 링크가 아닌 가격 확인용입니다. 이 페이지는 쿠팡·G마켓·네이버·11번가의 공식 페이지가 아니며, 각 상품명·상표의 권리는 해당 권리자에게 있습니다.</li>
         <li class="fine footOps">운영: 소소햄이 추천하는 가격비교(개인 운영) · 4개 몰의 공식 판매처가 아닌 가격 비교 정보 페이지입니다.</li>
       </ul>
     </div>
@@ -213,6 +200,6 @@
   </div>
 </noscript>
 
-<script src="app.js?v=11" defer></script>
+<script src="app.js?v=12" defer></script>
 </body>
 </html>
