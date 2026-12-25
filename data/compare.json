@@ -6,7 +6,7 @@
     "request_banner_title": "찾고 있는 상품이 있나요?",
     "request_banner_text": "상품명 또는 모델명을 남겨 주세요. 확인 후 이 페이지에 비교 결과를 올려둘게요."
   },
-  "generated_at": "2026-12-25T13:50:39+09:00",
+  "generated_at": "2026-12-25T19:41:01+09:00",
   "updated_date": "2026-12-25",
   "disclosure": "이 페이지의 링크를 통해 구매하시면 운영자에게 일정액의 수수료가 제공되며, 구매 가격에는 추가 비용이 없습니다.",
   "affiliate_notice": "쿠팡 파트너스 · 링크프라이스(G마켓·11번가) 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
@@ -144,7 +144,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9743058827&itemId=29163753762&vendorItemId=96085746024&traceid=V0-153-bb7bd3b614fe9379&clickBeacon=bbcdc3f0-001e-11f2-b24d-f47b4ff55cc5%7E3&requestid=20261225135040108082844299&token=31850C%7CMIXED&pt=1&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9743058827&itemId=29163753762&vendorItemId=96085746024&traceid=V0-153-bb7bd3b614fe9379&clickBeacon=adba97d0-004f-11f2-9ca4-4c88740fb8e5%7E3&requestid=20261225194101837239772304&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 9743058827,
           "vendor_item_id": "96085746024",
           "is_rocket": true,
@@ -153,7 +153,7 @@
           "match_label": "키워드 일치",
           "query": "크리넥스 럭스 시그니처 화장지 24롤",
           "coupang_query": "크리넥스 럭스 시그니처 화장지 24롤",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -220,7 +220,7 @@
       ],
       "best_price": 15900,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 1
     },
     {
@@ -275,7 +275,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8703221845&itemId=27722852172&vendorItemId=93990458285&traceid=V0-153-805caef5080dc2bd&clickBeacon=bcbcb7d0-001e-11f2-a238-e94009fab1b8%7E3&requestid=20261225135041665172457579&token=31850C%7CMIXED&pt=1&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8703221845&itemId=27722852172&vendorItemId=93990458285&traceid=V0-153-805caef5080dc2bd&clickBeacon=aea482a0-004f-11f2-ac5b-e4c701e46e93%7E3&requestid=20261225194103371238894399&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 8703221845,
           "vendor_item_id": "93990458285",
           "is_rocket": false,
@@ -284,7 +284,7 @@
           "match_label": "모델명 일치",
           "query": "매직캔 정품리필봉투 280그린 280R10G",
           "coupang_query": "매직캔 정품리필봉투 280그린 280R10G",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -351,7 +351,7 @@
       ],
       "best_price": 18700,
       "best_mall": "11번가",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 5
     },
     {
@@ -409,7 +409,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6296437697&itemId=12996300148&vendorItemId=5235588721&traceid=V0-153-4cafd2d5662da64e&requestid=20261225135043210001950902&token=31850C%7CMIXED&pt=0&slot=7",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6296437697&itemId=12996300148&vendorItemId=5235588721&traceid=V0-153-4cafd2d5662da64e&requestid=20261225194104895319473066&token=31850C%7CMIXED&pt=0&slot=6",
           "product_id": 6296437697,
           "vendor_item_id": "5235588721",
           "is_rocket": true,
@@ -418,7 +418,7 @@
           "match_label": "키워드 일치",
           "query": "WD40 방청제 220ml",
           "coupang_query": "WD40 방청제 220ml",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -486,7 +486,7 @@
       ],
       "best_price": 2900,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 9
     },
     {
@@ -547,7 +547,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8391768862&itemId=24478037232&vendorItemId=96398871438&traceid=V0-153-97106676b8d12b43&clickBeacon=bea57500-001e-11f2-bf84-c316a1b6f697%7E3&requestid=20261225135044868263007387&token=31850C%7CMIXED&pt=1&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8391768862&itemId=24478037232&vendorItemId=96398871438&traceid=V0-153-97106676b8d12b43&clickBeacon=b08836c0-004f-11f2-af1a-8bddbf64376f%7E3&requestid=20261225194106533258208681&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 8391768862,
           "vendor_item_id": "96398871438",
           "is_rocket": false,
@@ -556,7 +556,7 @@
           "match_label": "키워드 일치",
           "query": "하루온 붙이는 핫팩",
           "coupang_query": "하루온 붙이는 핫팩",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -623,7 +623,7 @@
       ],
       "best_price": 3740,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 13
     },
     {
@@ -658,10 +658,10 @@
       "same_product_flag": false,
       "cheaper": "쿠팡",
       "cheaper_platform": "coupang",
-      "cheaper_price": 22900,
-      "cheaper_amount": 2090,
-      "savings_pct": 8.4,
-      "price_drop": false,
+      "cheaper_price": 22210,
+      "cheaper_amount": 2780,
+      "savings_pct": 11.1,
+      "price_drop": true,
       "price_change": true,
       "deal_alert": false,
       "note": "쿠팡 4.1L×1개 옵션 19,710원(로켓배송·배송비 별도), G마켓 25,890원·무료배송, 네이버 카탈로그 최저 26,400원·무료배송(피다몰) 기준입니다.",
@@ -676,18 +676,18 @@
           "kind": "coupang",
           "program": "쿠팡 파트너스",
           "product_name": "다우니 초고농축 호텔 컬렉션 섬유유연제 미스티크 리필",
-          "price": 22900,
+          "price": 22210,
           "shipping": "로켓배송 · 배송비 별도",
           "checked_at": "2026-12-25",
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
-          "prev_price": 22250,
-          "previous_price": 22250,
-          "price_change": 650,
-          "change_pct": 2.9,
+          "prev_price": 22900,
+          "previous_price": 22900,
+          "price_change": -690,
+          "change_pct": -3.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8276935584&itemId=26576680004&vendorItemId=91817487380&traceid=V0-153-cbe405ecbe3c106f&requestid=20261225135046415319478948&token=31850C%7CMIXED&pt=0&slot=8",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8276935584&itemId=26576680004&vendorItemId=91817487380&traceid=V0-153-cbe405ecbe3c106f&requestid=20261225194108173147298902&token=31850C%7CMIXED&pt=0&slot=9",
           "product_id": 8276935584,
           "vendor_item_id": "91817487380",
           "is_rocket": true,
@@ -696,7 +696,7 @@
           "match_label": "옵션 일치(4.1L 1개)",
           "query": "다우니 초고농축 섬유유연제 리필",
           "coupang_query": "다우니 초고농축 섬유유연제 리필",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -761,9 +761,9 @@
           "verified_by": "자두"
         }
       ],
-      "best_price": 22900,
+      "best_price": 22210,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 17
     },
     {
@@ -824,7 +824,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9019306448&itemId=26443882476&vendorItemId=95397264514&traceid=V0-153-03d50a8394c6e6ea&clickBeacon=c096bdb0-001e-11f2-97aa-785bba955ead%7E3&requestid=20261225135048143169763012&token=31850C%7CMIXED&pt=1&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9019306448&itemId=26443882476&vendorItemId=95397264514&traceid=V0-153-03d50a8394c6e6ea&clickBeacon=b27a1bb0-004f-11f2-b667-dda4582df3d5%7E3&requestid=20261225194109804049076543&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 9019306448,
           "vendor_item_id": "95397264514",
           "is_rocket": true,
@@ -833,7 +833,7 @@
           "match_label": "옵션 일치(36개입 레몬향)",
           "query": "이지스윕 변기쏙 리필 36개입",
           "coupang_query": "이지스윕 변기쏙 리필 36개입",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -900,7 +900,7 @@
       ],
       "best_price": 7900,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 21
     },
     {
@@ -953,7 +953,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6122427900&itemId=19573479434&vendorItemId=86681217228&traceid=V0-153-b6c4d1741f7a425d&clickBeacon=c1858a80-001e-11f2-8657-918260a135e9%7E3&requestid=20261225135049691169763380&token=31850C%7CMIXED&pt=1&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6122427900&itemId=19573479434&vendorItemId=86681217228&traceid=V0-153-b6c4d1741f7a425d&clickBeacon=b36231c0-004f-11f2-948b-1617bac94547%7E3&requestid=20261225194111314084096084&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 6122427900,
           "vendor_item_id": "86681217228",
           "is_rocket": true,
@@ -962,7 +962,7 @@
           "match_label": "키워드 일치",
           "query": "크린랩 위생랩 100m",
           "coupang_query": "크린랩 위생랩 100m",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -1030,7 +1030,7 @@
       ],
       "best_price": 7800,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 2
     },
     {
@@ -1074,18 +1074,18 @@
           "kind": "coupang",
           "program": "쿠팡 파트너스",
           "product_name": "EZn이지엔 더블지퍼백 냉장 냉동 겸용, 대(L), 210개입, 1개",
-          "price": 22720,
+          "price": 22690,
           "shipping": "로켓배송 · 배송비 별도",
           "checked_at": "2026-12-25",
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
-          "prev_price": 22330,
-          "previous_price": 22330,
-          "price_change": 390,
-          "change_pct": 1.7,
+          "prev_price": 22720,
+          "previous_price": 22720,
+          "price_change": -30,
+          "change_pct": -0.1,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7987059630&itemId=21131618567&vendorItemId=88193340495&traceid=V0-153-767862c370c6a441&clickBeacon=c288f0c0-001e-11f2-b2a3-5652a6433de2%7E3&requestid=20261225135051401258205908&token=31850C%7CMIXED&pt=1&slot=2",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7987059630&itemId=21131618567&vendorItemId=88193340495&traceid=V0-153-767862c370c6a441&clickBeacon=b4701f50-004f-11f2-ad6b-e3a3cd054449%7E3&requestid=20261225194113082001955463&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 7987059630,
           "vendor_item_id": "88193340495",
           "is_rocket": true,
@@ -1094,7 +1094,7 @@
           "match_label": "모델명 일치",
           "query": "이지엔 더블지퍼백 대형 210개입",
           "coupang_query": "이지엔 더블지퍼백 대형 210개입",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -1161,7 +1161,7 @@
       ],
       "best_price": 20820,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 6
     },
     {
@@ -1217,7 +1217,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8904788219&itemId=26006357416&vendorItemId=92988384513&traceid=V0-153-b81b0bc3574f8925&clickBeacon=c371a310-001e-11f2-aead-c1d35a1d9e75%7E3&requestid=20261225135052922297698335&token=31850C%7CMIXED&pt=1&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8904788219&itemId=26006357416&vendorItemId=92988384513&traceid=V0-153-b81b0bc3574f8925&clickBeacon=b5537a70-004f-11f2-a371-cd142118a4ae%7E3&requestid=20261225194114589129530559&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 8904788219,
           "vendor_item_id": "92988384513",
           "is_rocket": true,
@@ -1226,7 +1226,7 @@
           "match_label": "키워드 일치",
           "query": "스마일스크럽 수세미 3개입",
           "coupang_query": "스마일스크럽 수세미 3개입",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -1284,7 +1284,7 @@
       ],
       "best_price": 8810,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 10
     },
     {
@@ -1340,7 +1340,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6119998271&itemId=22022842398&vendorItemId=4443281606&traceid=V0-153-665da0e10f8f6acf&requestid=20261225135054581077086900&token=31850C%7CMIXED&pt=0&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6119998271&itemId=22022842398&vendorItemId=4443281606&traceid=V0-153-665da0e10f8f6acf&requestid=20261225194116110203955582&token=31850C%7CMIXED&pt=0&slot=1",
           "product_id": 6119998271,
           "vendor_item_id": "4443281606",
           "is_rocket": true,
@@ -1349,7 +1349,7 @@
           "match_label": "키워드 일치",
           "query": "프로그 빨아쓰는 행주",
           "coupang_query": "프로그 빨아쓰는 행주",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -1416,7 +1416,7 @@
       ],
       "best_price": 7900,
       "best_mall": "11번가",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 14
     },
     {
@@ -1476,7 +1476,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7475655713&itemId=24402828336&vendorItemId=91417626333&traceid=V0-153-9499db9c7a8e6509&requestid=20261225135056102263000057&token=31850C%7CMIXED&pt=0&slot=6",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7475655713&itemId=24402828336&vendorItemId=91417626333&traceid=V0-153-9499db9c7a8e6509&requestid=20261225194117604169764879&token=31850C%7CMIXED&pt=0&slot=6",
           "product_id": 7475655713,
           "vendor_item_id": "91417626333",
           "is_rocket": true,
@@ -1485,7 +1485,7 @@
           "match_label": "모델명 일치",
           "query": "파미레 DK 스텐 텀블러 350ml",
           "coupang_query": "파미레 DK 스텐 텀블러 350ml",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -1553,7 +1553,7 @@
       ],
       "best_price": 8050,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 18
     },
     {
@@ -1616,7 +1616,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9472572477&itemId=29571974684&vendorItemId=95150240565&traceid=V0-153-751b67ae5e7c1fb5&clickBeacon=c64e8440-001e-11f2-9200-5734f97738ea%7E3&requestid=20261225135057671144765771&token=31850C%7CMIXED&pt=1&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9472572477&itemId=29571974684&vendorItemId=95150240565&traceid=V0-153-751b67ae5e7c1fb5&clickBeacon=b811b010-004f-11f2-9f84-73c36edd90d0%7E3&requestid=20261225194119173024444570&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 9472572477,
           "vendor_item_id": "95150240565",
           "is_rocket": true,
@@ -1625,7 +1625,7 @@
           "match_label": "옵션 일치(20cm 100개입)",
           "query": "유니트리 에어프라이어 종이호일 20cm 100매",
           "coupang_query": "유니트리 에어프라이어 종이호일 20cm 100매",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -1680,7 +1680,7 @@
       ],
       "best_price": 6700,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 22
     },
     {
@@ -1733,7 +1733,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7047804826&itemId=17445276862&vendorItemId=84613866913&traceid=V0-153-d7b5bd18ce7e259f&requestid=20261225135059350213888268&token=31850C%7CMIXED&pt=0&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7047804826&itemId=17445276862&vendorItemId=84613866913&traceid=V0-153-d7b5bd18ce7e259f&requestid=20261225194120807147291906&token=31850C%7CMIXED&pt=0&slot=1",
           "product_id": 7047804826,
           "vendor_item_id": "84613866913",
           "is_rocket": false,
@@ -1742,7 +1742,7 @@
           "match_label": "키워드 일치",
           "query": "넥소버 가습기",
           "coupang_query": "넥소버 가습기",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -1809,7 +1809,7 @@
       ],
       "best_price": 21990,
       "best_mall": "11번가",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 3
     },
     {
@@ -1862,7 +1862,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6215138666&itemId=12408581448&vendorItemId=79678051530&traceid=V0-153-97a43f206f07e31e&requestid=20261225135100850297690156&token=31850C%7CMIXED&pt=0&slot=8",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6215138666&itemId=12408581448&vendorItemId=79678051530&traceid=V0-153-97a43f206f07e31e&requestid=20261225194122374286880219&token=31850C%7CMIXED&pt=0&slot=8",
           "product_id": 6215138666,
           "vendor_item_id": "79678051530",
           "is_rocket": false,
@@ -1871,7 +1871,7 @@
           "match_label": "브랜드 미확인",
           "query": "애니클리어 HOT3 손난로",
           "coupang_query": "애니클리어 HOT3 손난로",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -1938,7 +1938,7 @@
       ],
       "best_price": 12720,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 7
     },
     {
@@ -1988,7 +1988,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7706232248&itemId=20645329542&vendorItemId=88421220703&traceid=V0-153-ee90934a4efc9536&clickBeacon=c9154560-001e-11f2-93a2-ab00058c6b36%7E3&requestid=20261225135102376286887080&token=31850C%7CMIXED&pt=1&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7706232248&itemId=20645329542&vendorItemId=88421220703&traceid=V0-153-ee90934a4efc9536&clickBeacon=baef2d80-004f-11f2-b7f9-6f163e66d919%7E3&requestid=20261225194124000155012584&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 7706232248,
           "vendor_item_id": "88421220703",
           "is_rocket": true,
@@ -1997,7 +1997,7 @@
           "match_label": "모델명 일치",
           "query": "비브르 V25000",
           "coupang_query": "비브르 V25000",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -2039,7 +2039,7 @@
       ],
       "best_price": 139000,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 11
     },
     {
@@ -2089,7 +2089,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9371495057&itemId=27815255378&vendorItemId=94783502752&traceid=V0-153-2196b57063aff169&clickBeacon=ca117fb0-001e-11f2-8df0-ac4624000ee5%7E3&requestid=20261225135104014267938760&token=31850C%7CMIXED&pt=1&slot=5",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9371495057&itemId=27815255378&vendorItemId=94783502752&traceid=V0-153-2196b57063aff169&clickBeacon=bbe881a0-004f-11f2-b320-e334ff057348%7E3&requestid=20261225194125618213889621&token=31850C%7CMIXED&pt=1&slot=5",
           "product_id": 9371495057,
           "vendor_item_id": "94783502752",
           "is_rocket": false,
@@ -2098,7 +2098,7 @@
           "match_label": "모델명 일치",
           "query": "아이룸 차이슨",
           "coupang_query": "아이룸 차이슨",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -2140,7 +2140,7 @@
       ],
       "best_price": 108900,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 15
     },
     {
@@ -2192,7 +2192,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8584993909&itemId=24887322820&vendorItemId=91894001767&traceid=V0-153-2494ed5ca6d6469b&requestid=20261225135105554001955754&token=31850C%7CMIXED&pt=0&slot=6",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8584993909&itemId=24887322820&vendorItemId=91894001767&traceid=V0-153-2494ed5ca6d6469b&requestid=20261225194127150169766872&token=31850C%7CMIXED&pt=0&slot=7",
           "product_id": 8584993909,
           "vendor_item_id": "91894001767",
           "is_rocket": true,
@@ -2201,7 +2201,7 @@
           "match_label": "키워드 일치",
           "query": "블라우풍트 헤어드라이기 2400W",
           "coupang_query": "블라우풍트 헤어드라이기 2400W",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -2269,7 +2269,7 @@
       ],
       "best_price": 19800,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 19
     },
     {
@@ -2296,8 +2296,8 @@
       "cheaper_price": 25320,
       "cheaper_amount": 570,
       "savings_pct": 2.2,
-      "price_drop": true,
-      "price_change": true,
+      "price_drop": false,
+      "price_change": false,
       "deal_alert": false,
       "note": "네이버 카탈로그 유닉스 UN-A1690 최저 25,320원(쿠팡)·무료배송, G마켓·유닉스전자 25,900원.",
       "cautions": [
@@ -2316,12 +2316,12 @@
           "age_days": 0,
           "status": "ok",
           "status_label": "정상",
-          "prev_price": 25900,
-          "previous_price": 25900,
-          "price_change": -10,
-          "change_pct": -0.0,
+          "prev_price": 25890,
+          "previous_price": 25890,
+          "price_change": 0,
+          "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=237746555&itemId=753265132&vendorItemId=4902730008&traceid=V0-153-6423d4520a3762f0&requestid=20261225135107214286888089&token=31850C%7CMIXED&pt=0&slot=6",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=237746555&itemId=753265132&vendorItemId=4902730008&traceid=V0-153-6423d4520a3762f0&requestid=20261225194128698178995996&token=31850C%7CMIXED&pt=0&slot=6",
           "product_id": 237746555,
           "vendor_item_id": "4902730008",
           "is_rocket": true,
@@ -2330,7 +2330,7 @@
           "match_label": "키워드 일치",
           "query": "유닉스 접이식 헤어드라이어 1700W",
           "coupang_query": "유닉스 접이식 헤어드라이어 1700W",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -2397,7 +2397,7 @@
       ],
       "best_price": 25320,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 23
     },
     {
@@ -2447,7 +2447,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8609406080&itemId=24969518833&vendorItemId=92134018847&traceid=V0-153-f44060a237eefb88&requestid=20261225135108752082840520&token=31850C%7CMIXED&pt=0&slot=6",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8609406080&itemId=24969518833&vendorItemId=92134018847&traceid=V0-153-f44060a237eefb88&requestid=20261225194130255103067154&token=31850C%7CMIXED&pt=0&slot=6",
           "product_id": 8609406080,
           "vendor_item_id": "92134018847",
           "is_rocket": true,
@@ -2456,7 +2456,7 @@
           "match_label": "모델명 일치",
           "query": "쿠쿠 마시멜로 밥솥 2인용",
           "coupang_query": "쿠쿠 마시멜로 밥솥 2인용",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -2523,7 +2523,7 @@
       ],
       "best_price": 52040,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 25
     },
     {
@@ -2574,7 +2574,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9150828084&itemId=23742803694&vendorItemId=70964612078&traceid=V0-153-f97adfce32a80899&requestid=20261225135110393203951027&token=31850C%7CMIXED&pt=0&slot=6",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9150828084&itemId=23742803694&vendorItemId=70964612078&traceid=V0-153-f97adfce32a80899&requestid=20261225194131755253113726&token=31850C%7CMIXED&pt=0&slot=6",
           "product_id": 9150828084,
           "vendor_item_id": "70964612078",
           "is_rocket": true,
@@ -2583,7 +2583,7 @@
           "match_label": "모델명 일치",
           "query": "한일의료기 전기요 HL-D205",
           "coupang_query": "한일의료기 전기요 HL-D205",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -2650,7 +2650,7 @@
       ],
       "best_price": 25900,
       "best_mall": "11번가",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 27
     },
     {
@@ -2704,7 +2704,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7751252267&itemId=20879003320&vendorItemId=94380226821&traceid=V0-153-2c6ad6708fbab50b&requestid=20261225135111955297692509&token=31850C%7CMIXED&pt=0&slot=8",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7751252267&itemId=20879003320&vendorItemId=94380226821&traceid=V0-153-2c6ad6708fbab50b&requestid=20261225194133274103067936&token=31850C%7CMIXED&pt=0&slot=8",
           "product_id": 7751252267,
           "vendor_item_id": "94380226821",
           "is_rocket": true,
@@ -2713,7 +2713,7 @@
           "match_label": "키워드 일치",
           "query": "퓨어제트 BLDC 헤어 드라이어",
           "coupang_query": "퓨어제트 BLDC 헤어 드라이어",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -2767,7 +2767,7 @@
       ],
       "best_price": 98000,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 29
     },
     {
@@ -2957,7 +2957,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8549272685&itemId=29273904927&vendorItemId=92402071052&traceid=V0-153-2fa0668b9b90edb2&requestid=20261225135114999129532690&token=31850C%7CMIXED&pt=0&slot=7",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8549272685&itemId=29273904927&vendorItemId=92402071052&traceid=V0-153-2fa0668b9b90edb2&requestid=20261225194136381084091427&token=31850C%7CMIXED&pt=0&slot=7",
           "product_id": 8549272685,
           "vendor_item_id": "92402071052",
           "is_rocket": true,
@@ -2966,7 +2966,7 @@
           "match_label": "모델명 일치",
           "query": "키오시아 EXCERIA 마이크로SD 128GB",
           "coupang_query": "키오시아 EXCERIA 마이크로SD 128GB",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -3034,7 +3034,7 @@
       ],
       "best_price": 33950,
       "best_mall": "11번가",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 8
     },
     {
@@ -3206,7 +3206,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8300107736&itemId=25246423475&vendorItemId=90965273088&traceid=V0-153-6d3bd893a0f3e865&requestid=20261225135118116178990672&token=31850C%7CMIXED&pt=0&slot=7",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8300107736&itemId=25246423475&vendorItemId=90965273088&traceid=V0-153-6d3bd893a0f3e865&requestid=20261225194139863129928471&token=31850C%7CMIXED&pt=0&slot=6",
           "product_id": 8300107736,
           "vendor_item_id": "90965273088",
           "is_rocket": true,
@@ -3215,7 +3215,7 @@
           "match_label": "모델명 일치",
           "query": "Apple USB-C EarPods",
           "coupang_query": "Apple USB-C EarPods",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -3282,7 +3282,7 @@
       ],
       "best_price": 23350,
       "best_mall": "11번가",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 16
     },
     {
@@ -3337,7 +3337,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9181600036&itemId=11261660591&vendorItemId=78538629946&traceid=V0-153-28a52f0c6517720c&requestid=20261225135119666298293553&token=31850C%7CMIXED&pt=0&slot=6",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9181600036&itemId=11261660591&vendorItemId=78538629946&traceid=V0-153-28a52f0c6517720c&requestid=20261225194141414165225414&token=31850C%7CMIXED&pt=0&slot=6",
           "product_id": 9181600036,
           "vendor_item_id": "78538629946",
           "is_rocket": true,
@@ -3346,7 +3346,7 @@
           "match_label": "키워드 일치",
           "query": "티피링크 블루투스 5.4 나노 USB 어댑터",
           "coupang_query": "티피링크 블루투스 5.4 나노 USB 어댑터",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -3401,7 +3401,7 @@
       ],
       "best_price": 7800,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 20
     },
     {
@@ -3460,7 +3460,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7295558262&itemId=20340965740&vendorItemId=86330525952&traceid=V0-153-d77ec1f97d1ba8c1&requestid=20261225135121642144761288&token=31850C%7CMIXED&pt=0&slot=6",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=7295558262&itemId=20340965740&vendorItemId=86330525952&traceid=V0-153-d77ec1f97d1ba8c1&requestid=20261225194142906001952263&token=31850C%7CMIXED&pt=0&slot=6",
           "product_id": 7295558262,
           "vendor_item_id": "86330525952",
           "is_rocket": true,
@@ -3469,7 +3469,7 @@
           "match_label": "모델명 일치(MR0094)",
           "query": "로지텍 리프트 MR0094",
           "coupang_query": "로지텍 리프트 MR0094",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -3537,7 +3537,7 @@
       ],
       "best_price": 61930,
       "best_mall": "쿠팡",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 24
     },
     {
@@ -3594,7 +3594,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6011227725&itemId=21072364755&vendorItemId=70778258883&traceid=V0-153-38d0e1f44bf0cf88&requestid=20261225135123173165221367&token=31850C%7CMIXED&pt=0&slot=9",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=6011227725&itemId=21072364755&vendorItemId=70778258883&traceid=V0-153-38d0e1f44bf0cf88&requestid=20261225194144571017714557&token=31850C%7CMIXED&pt=0&slot=9",
           "product_id": 6011227725,
           "vendor_item_id": "70778258883",
           "is_rocket": true,
@@ -3603,7 +3603,7 @@
           "match_label": "모델명 일치(G102IC)",
           "query": "로지텍 G102IC 2세대",
           "coupang_query": "로지텍 G102IC 2세대",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -3671,7 +3671,7 @@
       ],
       "best_price": 20900,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 26
     },
     {
@@ -3845,7 +3845,7 @@
           "price_change": 0,
           "change_pct": 0.0,
           "deal_alert": false,
-          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9586979630&itemId=28618091224&vendorItemId=95561377653&traceid=V0-153-043edb45db8b6116&clickBeacon=d7716b20-001e-11f2-af54-6645ed9c38d0%7E3&requestid=20261225135126469082844207&token=31850C%7CMIXED&pt=1&slot=1",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=9586979630&itemId=28618091224&vendorItemId=95561377653&traceid=V0-153-043edb45db8b6116&clickBeacon=c9191fb0-004f-11f2-bda2-a25199fa29ad%7E3&requestid=20261225194147752103061185&token=31850C%7CMIXED&pt=1&slot=1",
           "product_id": 9586979630,
           "vendor_item_id": "95561377653",
           "is_rocket": true,
@@ -3854,7 +3854,7 @@
           "match_label": "옵션 일치(2m 1개)",
           "query": "에이서 HDMI 2.1 케이블 2m",
           "coupang_query": "에이서 HDMI 2.1 케이블 2m",
-          "updated_at": "2026-12-25T13:50:39+09:00"
+          "updated_at": "2026-12-25T19:41:01+09:00"
         },
         {
           "platform": "gmarket",
@@ -3896,12 +3896,12 @@
       ],
       "best_price": 15000,
       "best_mall": "네이버",
-      "updated_at": "2026-12-25T13:50:39+09:00",
+      "updated_at": "2026-12-25T19:41:01+09:00",
       "global_rank": 30
     }
   ],
   "batch": {
-    "last_run_at": "2026-12-25T13:50:39+09:00",
+    "last_run_at": "2026-12-25T19:41:01+09:00",
     "schedule": "쿠팡 하루 3회(08·13·19시 KST) 자동 갱신",
     "coupang_api_used": true,
     "succeeded": 27,
@@ -3947,10 +3947,10 @@
         "item": "living-downy-softener-refill",
         "platform": "coupang",
         "result": "ok",
-        "price": 22900,
-        "previous_price": 22250,
-        "change": 650,
-        "change_pct": 2.9
+        "price": 22210,
+        "previous_price": 22900,
+        "change": -690,
+        "change_pct": -3.0
       },
       {
         "item": "living-easysweep-toilet-refill",
@@ -3974,10 +3974,10 @@
         "item": "kitchen-ezn-zipperbag-l",
         "platform": "coupang",
         "result": "ok",
-        "price": 22720,
-        "previous_price": 22330,
-        "change": 390,
-        "change_pct": 1.7
+        "price": 22690,
+        "previous_price": 22720,
+        "change": -30,
+        "change_pct": -0.1
       },
       {
         "item": "kitchen-smile-scrub",
@@ -4065,9 +4065,9 @@
         "platform": "coupang",
         "result": "ok",
         "price": 25890,
-        "previous_price": 25900,
-        "change": -10,
-        "change_pct": -0.0
+        "previous_price": 25890,
+        "change": 0,
+        "change_pct": 0.0
       },
       {
         "item": "appliance-cuckoo-marshmallow-ricecooker",
