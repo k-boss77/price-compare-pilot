@@ -74,6 +74,8 @@ def run():
                 more.click()
                 page.wait_for_timeout(400)
             check(R, "상품 카드 30개", page.locator("#cards .card").count() == 30, page.locator("#cards .card").count())
+            all_cards_text = page.locator("#cards").inner_text()
+            check(R, "'수수료 없음' 문구 미노출(전체 카드)", "수수료 없음" not in all_cards_text, [ln for ln in all_cards_text.splitlines() if "수수료 없음" in ln][:3])
 
             # save badge enlarged — compare font size and box size
             banner = article_of(page, "매직캔 정품리필봉투 280그린 280R10G")
@@ -101,6 +103,9 @@ def run():
             check(R, "동일 옵션 배지(매직캔)", "동일 옵션" in banner.inner_text(), banner.inner_text()[:200])
             # 4 malls in card incl pending
             check(R, "매직캔 카드 몰별 4행", banner.locator(".miniTable .mRow").count() == 4, banner.locator(".miniTable .mRow").count())
+            naver_meta = banner.locator('.mRow[data-platform="naver"] .mMeta').inner_text().strip()
+            check(R, "카드 네이버 행은 확인일만 표시", bool(re.match(r"^확인 \d{4}-\d{2}-\d{2}$", naver_meta)), naver_meta)
+            check(R, "제휴 몰 행 제휴 구분 유지(쿠팡)", "제휴" in banner.locator('.mRow[data-platform="coupang"] .mMeta').inner_text(), banner.locator('.mRow[data-platform="coupang"] .mMeta').inner_text())
             # CTA 금액 표시형
             cta = banner.locator("[data-go-best]").first
             check(R, "CTA 금액 표시형", bool(re.search(r"[\d,]+원에 보러 가기", cta.inner_text())), cta.inner_text())
@@ -127,6 +132,9 @@ def run():
             check(R, "상세 시트 구체 사유(비브르·11번가)", "11번가에 V25000 단품 구성이 없어요(부품·거치대 번들만 판매)." in stxt, stxt[:500])
             check(R, "상세 시트 pending 행에 준비 중 배지", sheet.locator('.dRow.is-off[data-pending="true"] .tagPending').count() >= 1)
             check(R, "상세 시트 동일 옵션 기준 줄", "동일 옵션 기준" in stxt, stxt[:300])
+            check(R, "'수수료 없음' 문구 미노출(상세 시트)", "수수료 없음" not in stxt, [ln for ln in stxt.splitlines() if "수수료 없음" in ln][:3])
+            dmeta_naver = sheet.locator('.dRow[data-platform="naver"] .dMeta').first.inner_text().strip()
+            check(R, "상세 네이버 행은 확인일만 표시", bool(re.match(r"^확인 \d{4}-\d{2}-\d{2}$", dmeta_naver)), dmeta_naver)
             check(R, "상세 시트 이동 전 확인 목록", "이동 전에 한 번만 확인할게요" in stxt and "취소 가능" in stxt and "도착일" in stxt)
             page.screenshot(path=f"{OUT}/{label}-detail-vivre.png")
             # 상세 시트를 준비 중 행까지 스크롤해 사유 노출 확인
@@ -149,6 +157,7 @@ def run():
             href = link.get_attribute("href") or ""
             check(R, "11번가 딥링크 파라미터", "m=11st" in href and "a=A100712343" in href and "tu=" in href, href[:220])
             check(R, "11번가 수수료 고지", "제휴 수수료 고지" in page.locator("#goSheet").inner_text())
+            check(R, "'수수료 없음' 문구 미노출(이동 시트)", "수수료 없음" not in page.locator("#goSheet").inner_text(), page.locator("#goSheet").inner_text()[:300])
             check(R, "이동 시트 체크리스트", "이동 전에 한 번만 확인할게요" in page.locator("#goSheet").inner_text() and "이동 취소" in page.locator("#goSheet").inner_text())
             page.screenshot(path=f"{OUT}/{label}-go-11st.png")
             page.locator("#goSheet .sheetClose").click()
@@ -191,6 +200,8 @@ def run():
             page.screenshot(path=f"{OUT}/{label}-full.png", full_page=True)
 
             # errors
+            body_text = page.locator("body").inner_text()
+            check(R, "화면 전체 '수수료 없음' 0건", "수수료 없음" not in body_text, [ln for ln in body_text.splitlines() if "수수료 없음" in ln][:3])
             check(R, "콘솔 오류 0", len(errs["console"]) == 0, errs["console"][:2])
             check(R, "pageerror 0", len(errs["pageerror"]) == 0, errs["pageerror"][:2])
             check(R, "요청 실패 0", len(errs["requestfailed"]) == 0, errs["requestfailed"][:2])

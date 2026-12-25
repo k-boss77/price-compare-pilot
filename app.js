@@ -313,7 +313,7 @@
   function programLabel(offer) {
     if (offer.kind === 'coupang') return '쿠팡 파트너스 제휴';
     if (offer.kind === 'linkprice') return '링크프라이스 제휴';
-    if (offer.kind === 'direct') return '수수료 없음';
+    /* direct(가격 확인용 링크)는 제휴 프로그램이 없으므로 카드·상세 문구를 비운다. */
     return '';
   }
 
@@ -361,8 +361,8 @@
 
   function metaHtml(offer) {
     var parts = ['확인 ' + esc(offer.checked_at || '-')];
-    if (offer.kind === 'direct') parts.push('수수료 없음');
-    else if (programLabel(offer)) parts.push('<span class="prog">' + esc(programLabel(offer)) + '</span>');
+    var prog = programLabel(offer);
+    if (prog) parts.push('<span class="prog">' + esc(prog) + '</span>');
     return parts.join(' · ');
   }
 
@@ -766,6 +766,8 @@
     var other = (offer.platform !== selectedPlatform) && resolveGo(offer)
       ? '<button class="dPickBtn" type="button" data-go="' + esc(item.id + ':' + offer.platform) + '">이 몰로 이동</button>'
       : '';
+    var progLabel = programLabel(offer);
+    var metaLine = '확인 ' + esc(offer.checked_at || '-') + (progLabel ? ' · ' + esc(progLabel) : '');
 
     return '<li class="' + cls + '" data-platform="' + esc(offer.platform) + '">' +
       '<div class="dRowTop">' + head + other + '</div>' +
@@ -773,7 +775,7 @@
         '<span class="dPrice">' + esc(won(offer.price)) + '</span>' +
       '</div>' +
       '<p class="dShip">' + esc(offer.shipping || '배송 조건 확인 중') + ' <span class="dShipIncl">배송비 포함: ' + esc(shippingIncluded(offer.shipping)) + '</span></p>' +
-      '<p class="dMeta">확인 ' + esc(offer.checked_at || '-') + ' · ' + esc(programLabel(offer)) + '</p>' +
+      '<p class="dMeta">' + metaLine + '</p>' +
       badgesHtml(offer, os) +
     '</li>';
   }
