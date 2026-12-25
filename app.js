@@ -68,6 +68,8 @@
   var quickReqNameEl = $('quickReqName');
   var searchInputEl = $('searchInput');
   var heroFactEl = $('heroFact');
+  var heroStatItemsEl = $('heroStatItems');
+  var heroStatMallsEl = $('heroStatMalls');
 
   var detailSheetEl = $('detailSheet');
   var detailBodyEl = $('detailBody');
@@ -355,7 +357,7 @@
       var gap = offer.price - winner.price;
       if (gap > 0) out.push('<span class="tagMuted">+' + esc(won(gap)) + '</span>');
     }
-    if (isWin && os && os.isTie) out.push('<span class="tagFresh">동일가</span>');
+    if (isWin && os && os.isTie) out.push('<span class="tagFresh">상품가 동일</span>');
     return out.length ? '<span class="mBadges offerBadges">' + out.join('') + '</span>' : '';
   }
 
@@ -468,22 +470,53 @@
     return out.length ? '<div class="cardBadges">' + out.join('') + '</div>' : '';
   }
 
-  /* 절약 금액 배지 — 승규님 피드백으로 확대·강조(가장 비싼 몰 대비 절약액). 동일가는 "같은 가격"으로 표시 */
+  /* 절약 금액 배지 — 승규님 피드백으로 확대·강조.
+     금액은 '두 번째로 싼 몰(runner-up)'과의 차이(runner.price - winner.price)이므로 라벨도 같은 기준으로 표시한다.
+     동일 최저가는 상품가만 같을 수 있으므로(배송비 별도) '상품가 기준 동일'로 표시한다. */
   function saveBadgeHtml(os) {
     if (os.isTie) {
       return '<div class="saveBadge is-tie" data-save-badge="tie">' +
-        '<span class="saveMain">같은 가격</span>' +
-        '<span class="saveSub">' + esc(tiedLabels(os)) + ' 같은 가격이에요</span>' +
+        '<span class="saveMain">상품가 기준 동일</span>' +
+        '<span class="saveSub">' + esc(tiedLabels(os)) + ' 상품가가 같아요 · 배송비는 몰별로 달라요</span>' +
       '</div>';
     }
     if (os.amount > 0) {
       var pctText = os.pct ? String(os.pct).replace(/(\.\d)\d+$/, '$1').replace(/\.0$/, '') : '';
-      return '<div class="saveBadge" data-save-badge="save" data-save-amount="' + esc(os.amount) + '" data-save-pct="' + esc(os.pct) + '">' +
+      return '<div class="saveBadge" data-save-badge="save" data-save-amount="' + esc(os.amount) + '" data-save-pct="' + esc(os.pct) + '" data-save-basis="runner-up">' +
         '<span class="saveMain"><b>' + esc(won(os.amount)) + '</b> 절약</span>' +
-        '<span class="saveSub">가장 비싼 몰 대비' + (pctText ? ' · ' + esc(pctText) + '% 절약' : '') + '</span>' +
+        '<span class="saveSub">두 번째로 싼 몰 대비' + (pctText ? ' · ' + esc(pctText) + '% 절약' : '') + '</span>' +
       '</div>';
     }
     return '<p class="verdictSub">오늘 확인된 최저가예요</p>';
+  }
+
+  /* 썸네일 위 절약 배지 (v2) — 사진 위에서 금액을 바로 보여 준다. 동일 최저가는 '상품가 동일' */
+  function thumbSaveHtml(os) {
+    if (os.isTie) {
+      return '<span class="thumbSave is-tie" data-thumb-save="tie">상품가 동일</span>';
+    }
+    if (os.amount > 0) {
+      return '<span class="thumbSave" data-thumb-save="save">' + esc(won(os.amount)) + ' 절약</span>';
+    }
+    return '';
+  }
+
+  /* 몰별 가격 칩 (v2) — 한 줄에 몰 이름과 가격을 칩으로 나열. 최저가 몰은 초록으로 강조, 준비 중 몰은 점선 칩 */
+  function mallChipsHtml(item, os) {
+    var offers = (item && item.offers) || [];
+    if (offers.length < 2) return '';
+    var chips = os.sorted.map(function (o) {
+      var best = isWinPlat(o.platform, os);
+      return '<span class="mallChip' + (best ? ' is-best' : '') + '" data-platform="' + esc(o.platform) + '">' +
+        esc(o.platform_label) + ' ' + esc(won(o.price)) + '</span>';
+    });
+    var pending = offers.filter(function (o) { return !hasPrice(o); })
+      .slice().sort(function (a, b) { return PLATFORMS_ORDER.indexOf(a.platform) - PLATFORMS_ORDER.indexOf(b.platform); });
+    pending.forEach(function (o) {
+      chips.push('<span class="mallChip is-pending" data-platform="' + esc(o.platform) + '">' +
+        esc(o.platform_label) + ' ' + esc(o.status_label || '준비 중') + '</span>');
+    });
+    return '<div class="mallChips" aria-label="몰별 가격 칩">' + chips.join('') + '</div>';
   }
 
   function unitPriceHtml(item) {
@@ -536,6 +569,7 @@
       '<article class="card" data-id="' + esc(item.id) + '" data-cat="' + esc(item.category_key || '') + '">' +
         '<div class="cardMedia">' +
           thumbHtml(item) +
+          thumbSaveHtml(os) +
           '<div class="cardTags">' +
             '<span class="catTag">' + esc(tagText) + '</span>' +
             '<span class="idx" aria-hidden="true">' + idx + '</span>' +
@@ -559,6 +593,7 @@
             unitPriceHtml(item) +
           '</div>' +
           freshBadgesHtml(item, os) +
+          mallChipsHtml(item, os) +
           '<p class="miniTitle"><span class="miniTitleMain">몰별 가격</span><span class="miniTitleSub">' + active.length + '곳 확인' + (pendingCount ? ' · ' + pendingCount + '곳 준비 중' : '') + '</span></p>' +
           '<ul class="miniTable" aria-label="몰별 가격 미니표">' + rowsHtml + '</ul>' +
           '<div class="cardCtas">' + winBtn + detailBtn + '</div>' +
@@ -592,7 +627,9 @@
     var chipText = chipStamp(genIso) || ((state.data && state.data.updated_date) || '-') + ' 갱신';
     if (updatedChipEl) updatedChipEl.textContent = chipText;
     if (heroUpdatedEl) heroUpdatedEl.textContent = chipText;
-    if (heroFactEl) heroFactEl.textContent = items.length + '개 상품 · ' + PLATFORMS_ORDER.length + '개 몰 비교';
+    if (heroFactEl) heroFactEl.textContent = '최대 ' + won(totalSaving) + ' 절약';
+    if (heroStatItemsEl) heroStatItemsEl.textContent = items.length + '개';
+    if (heroStatMallsEl) heroStatMallsEl.textContent = PLATFORMS_ORDER.length + '개 몰';
     if (footUpdatedEl) footUpdatedEl.textContent = stamp(state.data && state.data.generated_at) + ' (KST)';
     if (basisNoteEl) basisNoteEl.textContent = '쿠팡은 하루 3회(08·13·19시) 자동 갱신 · G마켓·네이버·11번가는 확인일 기준 수동 확인가(3일 지나면 재확인 필요) · 비로그인 기준가 · 로그인·회원·쿠폰 조건에 따라 실제 결제가 상이할 수 있음';
 
@@ -795,13 +832,13 @@
   }
 
   function saveTextHtml(os) {
-    if (os.isTie) return '동일가 (' + os.tied.length + '곳)';
+    if (os.isTie) return '상품가 기준 동일 (' + os.tied.length + '곳)';
     return os.amount > 0
-      ? '<b>' + esc(won(os.amount)) + '</b> 절약 (' + Number(os.pct).toFixed(1).replace(/\.0$/, '') + '%)'
+      ? '<b>' + esc(won(os.amount)) + '</b> 절약 (' + Number(os.pct).toFixed(1).replace(/\.0$/, '') + '%) · 두 번째로 싼 몰 대비'
       : '단일 최저가';
   }
 
-  /* 상세·이동 시트 요약 줄 — 동일가면 쉼표로 묶어 "동일가 (2곳)"으로 표시 */
+  /* 상세·이동 시트 요약 줄 — 동일 최저가면 "상품가 기준 동일 (2곳)"으로 표시 */
   function verdictLineHtml(os) {
     var winner = os.winner;
     if (os.isTie) {

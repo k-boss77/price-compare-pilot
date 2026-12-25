@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="소소햄 가격비교">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -51,6 +51,11 @@
           <p class="lede">같은 상품이면 최저가부터 보여드려요. 옵션·용량·구성이 같은 상품만 쿠팡 · G마켓 · 네이버 · 11번가에서 비교하고, 확인 날짜를 함께 표시해요.</p>
           <p class="heroMeta"><span class="updatedChip" id="heroUpdated">갱신 시각 확인 중</span><span class="heroFact" id="heroFact">비교 상품 불러오는 중</span><button class="pillBtn heroCta" type="button" data-open-request>이 상품 찾아줘요</button></p>
         </div>
+        <div class="heroStats" aria-label="가격 비교 한눈에 보기">
+          <div class="heroStat"><b id="heroStatItems">–</b><span>비교 상품</span></div>
+          <div class="heroStat"><b id="heroStatMalls">4개 몰</b><span>가격 비교</span></div>
+          <div class="heroStat"><b>매일</b><span>가격 확인</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -63,7 +68,7 @@
   <section id="summary" class="summary" aria-label="비교 요약" hidden>
     <div class="summaryMain">
       <div class="summaryHead">
-        <p class="summaryLabel">오늘 최대 절약 가능 · 표시 가격 기준(비로그인·배송비·쿠폰 별도)</p>
+        <p class="summaryLabel">오늘 최대 절약 가능 · 두 번째로 싼 몰 대비 합계(비로그인·배송비·쿠폰 별도)</p>
         <span class="updatedChip" id="updatedChip">갱신 시각 확인 중</span>
       </div>
       <p class="summarySave"><b id="maxSaving">0원</b></p>
@@ -208,6 +213,6 @@
   </div>
 </noscript>
 
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11" defer></script>
 </body>
 </html>
