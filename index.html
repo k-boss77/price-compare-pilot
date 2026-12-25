@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="소소햄 가격비교">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
@@ -35,16 +35,23 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="heroTop">
-      <p class="brand"><img class="brandAvatar" src="assets/apple-touch-icon.png?v=1" alt="" width="34" height="34" decoding="async"><span id="brandName">소소햄이 추천하는 가격비교</span></p>
-      <span class="updatedChip" id="heroUpdated">갱신 시각 확인 중</span>
-    </div>
-    <h1 class="heroTitle">내가 살 제품,<br> <span class="hl">어디가 제일 쌀까요?</span></h1>
-    <p class="lede">같은 상품이면 최저가부터 보여드려요. 옵션·용량·구성이 같은 상품만 쿠팡 · G마켓 · 네이버 · 11번가에서 비교하고, 확인 날짜를 함께 표시해요.</p>
-    <div class="heroStats" aria-label="가격 비교 한눈에 보기">
-      <span class="statPill"><b id="heroStatItems">–</b>개 상품</span>
-      <span class="statPill"><b id="heroStatMalls">4</b>개 몰 비교</span>
-      <span class="statPill">최대 <b id="heroFact">–</b> 절약</span>
+    <div class="heroPanel">
+      <div class="heroCopy">
+        <div class="heroTop">
+          <p class="brand"><img class="brandAvatar" src="assets/apple-touch-icon.png?v=1" alt="" width="34" height="34" decoding="async"><span id="brandName">소소햄이 추천하는 가격비교</span></p>
+          <span class="updatedChip" id="heroUpdated">갱신 시각 확인 중</span>
+        </div>
+        <h1 class="heroTitle">내가 살 제품,<br> <span class="hl">어디가 제일 쌀까요?</span></h1>
+        <p class="lede">같은 상품이면 최저가부터 보여드려요. 옵션·용량·구성이 같은 상품만 쿠팡 · G마켓 · 네이버 · 11번가에서 비교하고, 확인 날짜를 함께 표시해요.</p>
+        <div class="heroStats" aria-label="가격 비교 한눈에 보기">
+          <span class="statPill"><b id="heroStatItems">–</b>개 상품</span>
+          <span class="statPill"><b id="heroStatMalls">4</b>개 몰 비교</span>
+          <span class="statPill">최대 <b id="heroFact">–</b> 절약</span>
+        </div>
+      </div>
+      <figure class="heroCover">
+        <img class="heroCoverImg" src="assets/hero-cover-v3.webp" width="1200" height="675" alt="소소햄이 돋보기로 쿠팡·G마켓·네이버·11번가 네 개의 가격 카드를 비교하는 일러스트" decoding="async" fetchpriority="high">
+      </figure>
     </div>
   </div>
 </header>

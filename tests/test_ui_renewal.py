@@ -186,6 +186,43 @@ def run():
             check(R, "히어로 통계(상품 수)", f"{len(data['items'])}개 상품" in stats_text, stats_text)
             check(R, "히어로 통계(몰 수)", "4개 몰 비교" in stats_text, stats_text)
             check(R, "히어로 통계(최대 절약)", f"최대 {won(total_saving)} 절약" in stats_text, stats_text)
+            # ── 1-1. 히어로 커버 (승규님 확정 3번 딥 에메랄드 커버 — 모바일 오버레이 / 데스크톱 우측 2단) ──
+            cov = page.evaluate(
+                """() => {
+                    const fig = document.querySelector('.heroCover');
+                    const img = document.querySelector('.heroCoverImg');
+                    const title = document.querySelector('.heroTitle');
+                    if (!fig || !img || !title) return null;
+                    const fr = fig.getBoundingClientRect(), ir = img.getBoundingClientRect(), tr = title.getBoundingClientRect();
+                    const st = getComputedStyle(fig), ist = getComputedStyle(img), tst = getComputedStyle(title);
+                    const wrapEl = document.querySelector('header.hero .wrap');
+                    const wrap = wrapEl.getBoundingClientRect();
+                    const wst = getComputedStyle(wrapEl);
+                    const hl = title.querySelector('.hl');
+                    return {
+                      src: img.currentSrc || img.src, complete: img.complete, nw: img.naturalWidth, nh: img.naturalHeight,
+                      fig: {top: fr.top, bottom: fr.bottom, left: fr.left, right: fr.right, w: fr.width, h: fr.height},
+                      imgBox: {w: ir.width, h: ir.height}, fit: ist.objectFit, pos: ist.objectPosition,
+                      radius: parseFloat(st.borderTopLeftRadius), shadow: st.boxShadow, display: st.display,
+                      title: {top: tr.top, bottom: tr.bottom, left: tr.left, right: tr.right, color: tst.color, hl: hl ? getComputedStyle(hl).color : null},
+                      wrap: {left: wrap.left + parseFloat(wst.paddingLeft), right: wrap.right - parseFloat(wst.paddingRight)}
+                    };
+                }"""
+            )
+            check(R, "히어로 커버 이미지 로드(assets/hero-cover-v3.webp)", bool(cov) and cov["display"] != "none" and cov["complete"] and cov["nw"] > 0 and "hero-cover-v3.webp" in cov["src"], cov and cov["src"])
+            check(R, "히어로 커버 해상도(1200×675)", bool(cov) and cov["nw"] == 1200 and cov["nh"] == 675, cov and (cov["nw"], cov["nh"]))
+            check(R, "히어로 커버 비율 유지(object-fit: cover)", bool(cov) and cov["fit"] == "cover", cov and cov["fit"])
+            check(R, "히어로 커버 둥근 모서리·은은한 그림자", bool(cov) and cov["radius"] >= 14 and cov["shadow"] not in ("", "none"), cov and {"radius": cov["radius"], "shadow": cov["shadow"][:60]})
+            if mobile:
+                check(R, "모바일 커버 슬림 높이(140~175px)", bool(cov) and 140 <= cov["fig"]["h"] <= 175, cov and cov["fig"])
+                check(R, "모바일 커버 폭 = 본문 폭", bool(cov) and abs(cov["fig"]["w"] - (cov["wrap"]["right"] - cov["wrap"]["left"])) <= 2 and abs(cov["fig"]["left"] - cov["wrap"]["left"]) <= 1, cov and cov["fig"])
+                check(R, "모바일 제목이 커버 위에 오버레이", bool(cov) and cov["title"]["top"] >= cov["fig"]["top"] and cov["title"]["bottom"] <= cov["fig"]["bottom"] + 1 and cov["title"]["left"] >= cov["fig"]["left"] and cov["title"]["right"] <= cov["fig"]["right"] + 1, cov and cov["title"])
+                check(R, "모바일 커버 제목 흰색·포인트 노랑", bool(cov) and cov["title"]["color"] == "rgb(255, 255, 255)" and cov["title"]["hl"] == "rgb(255, 215, 100)", cov and (cov["title"]["color"], cov["title"]["hl"]))
+            else:
+                check(R, "데스크톱 히어로 2단(제목 왼쪽·커버 오른쪽)", bool(cov) and cov["title"]["right"] <= cov["fig"]["left"] + 1 and cov["fig"]["right"] <= cov["wrap"]["right"] + 1, cov and {"titleRight": cov["title"]["right"], "coverLeft": cov["fig"]["left"], "coverRight": cov["fig"]["right"]})
+                check(R, "데스크톱 커버 배너 크기(폭 360~460·높이 200~280)", bool(cov) and 360 <= cov["fig"]["w"] <= 460 and 200 <= cov["fig"]["h"] <= 280, cov and cov["fig"])
+                check(R, "데스크톱 커버 16:9 비율", bool(cov) and abs(cov["fig"]["w"] / cov["fig"]["h"] - 16 / 9) < 0.08, cov and round(cov["fig"]["w"] / cov["fig"]["h"], 3))
+
             check(R, "검색창 표시", page.locator("#searchInput").is_visible())
             check(R, "상단 대가성 고지 유지", page.locator("#discTop").is_visible() and "대가성 고지" in page.locator("header.hero + main").inner_text(), page.locator("#discTop").inner_text()[:120])
             check(R, "상단 네이버 안내 문구 통일", NAVER_NOTICE in page.locator("#discTop").inner_text(), page.locator("#discTop").inner_text()[-90:])
@@ -613,6 +650,17 @@ def run():
             check(D, f"{label}: 다크 배경 적용", bg == "rgb(23, 19, 15)", bg)
             check(D, f"{label}: 최저가 숫자 밝은 색", price_col == "rgb(246, 248, 251)", price_col)
             check(D, f"{label}: TOP 3 표시", page.locator("#topTrack .hs").count() == 3)
+            covd = page.evaluate(
+                """() => {
+                    const fig = document.querySelector('.heroCover'); const img = document.querySelector('.heroCoverImg');
+                    if (!fig || !img) return null;
+                    const st = getComputedStyle(fig); const r = fig.getBoundingClientRect();
+                    return {src: img.currentSrc || img.src, complete: img.complete, nw: img.naturalWidth, h: r.height, radius: parseFloat(st.borderTopLeftRadius), shadow: st.boxShadow, panelBg: getComputedStyle(document.querySelector('.heroPanel')).backgroundColor};
+                }"""
+            )
+            check(D, f"{label}: 다크 히어로 커버 로드·그림자", bool(covd) and covd["complete"] and covd["nw"] == 1200 and "hero-cover-v3.webp" in covd["src"] and covd["shadow"] not in ("", "none") and covd["radius"] >= 14, covd)
+            if not mobile:
+                check(D, f"{label}: 다크 히어로 카드 배경(다크 카드 톤)", bool(covd) and covd["panelBg"] == "rgb(33, 27, 21)", covd and covd["panelBg"])
             ov = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
             check(D, f"{label}: 가로 넘침 없음", ov <= 0, ov)
             check(D, f"{label}: 콘솔·pageerror 0", len(derrs["console"]) == 0 and len(derrs["pageerror"]) == 0, derrs)

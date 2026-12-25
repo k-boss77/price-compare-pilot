@@ -116,9 +116,11 @@ button{font-family:inherit}
   .wrap{padding-left:24px;padding-right:24px}
 }
 
-/* ── 헤더 (간결한 토스 톤: 큰 제목 + 굵은 숫자) ────── */
+/* ── 헤더 (커버 히어로: 모바일=슬림 딥 에메랄드 커버 위 제목 오버레이 / 데스크톱=좌 텍스트·우 커버 2단 히어로 카드) ── */
 .hero{padding:14px 0 2px}
-.heroTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.heroPanel{display:grid;grid-template-areas:"top" "cover" "stats";position:relative}
+.heroCopy{display:contents}
+.heroTop{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:8px;min-width:0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.35}
 .brandAvatar{width:34px;height:34px;border-radius:50%;flex:none;object-fit:cover;background:#FFF7EC;border:1.5px solid var(--pri-line)}
 .updatedChip{
@@ -129,17 +131,27 @@ button{font-family:inherit}
   white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 .updatedChip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good);display:inline-block;flex:none}
+.heroCover{
+  grid-area:cover;position:relative;margin:8px 0 0;height:164px;
+  border-radius:20px;overflow:hidden;background:#0B5D42;
+  border:1px solid rgba(11,93,66,.22);
+  box-shadow:0 12px 28px rgba(11,60,44,.20), 0 2px 8px rgba(43,33,24,.08);
+}
+.heroCoverImg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%}
+.heroCover::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,34,24,0) 42%,rgba(5,34,24,.62) 68%,rgba(4,28,20,.92) 100%);
+}
 .heroTitle{
-  margin-top:10px;
-  font-size:clamp(23px,6.4vw,29px);
-  line-height:1.24;letter-spacing:-.04em;font-weight:900;color:var(--ink-strong);
+  grid-area:cover;position:relative;z-index:1;align-self:end;
+  margin:0;padding:0 14px 11px;
+  font-size:clamp(20px,5.8vw,25px);
+  line-height:1.22;letter-spacing:-.04em;font-weight:900;color:#fff;
+  text-shadow:0 2px 12px rgba(0,18,12,.45);
 }
-.heroTitle .hl{
-  background:linear-gradient(transparent 62%, var(--pri) 62%);
-  padding:0 2px;color:var(--ink-strong);
-}
-.lede{margin-top:6px;max-width:660px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
-.heroStats{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.heroTitle .hl{background:none;padding:0;color:#FFD764}
+.lede{display:none}
+.heroStats{grid-area:stats;display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
 .statPill{
   display:inline-block;
   padding:5px 11px;border-radius:14px;
@@ -147,11 +159,39 @@ button{font-family:inherit}
   font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink-2);white-space:nowrap;
 }
 .statPill b{color:var(--ink-strong);font-size:15px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-@media (min-width:720px){
+@media (prefers-color-scheme: dark){
+  .heroCover{border-color:rgba(255,255,255,.08);box-shadow:0 12px 30px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.28)}
+}
+@media (min-width:720px) and (max-width:859px){
+  .heroCover{height:220px}
+  .heroCoverImg{object-position:50% 30%}
+  .heroTitle{font-size:27px;padding:0 18px 14px}
+}
+@media (min-width:860px){
   .hero{padding-top:18px}
+  .heroPanel{
+    display:flex;align-items:center;gap:28px;
+    padding:20px 22px 20px 24px;
+    background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+  }
+  .heroCopy{display:block;flex:1 1 auto;min-width:0}
+  .heroCover{flex:0 0 320px;height:180px;margin:0;border-radius:20px}
+  .heroCoverImg{object-position:50% 50%}
+  .heroCover::after{display:none}
+  .heroTitle{
+    position:static;align-self:auto;margin-top:10px;padding:0;
+    font-size:30px;line-height:1.24;color:var(--ink-strong);text-shadow:none;
+  }
   .heroTitle br{display:none}
-  .heroTitle{font-size:30px}
-  .lede{font-size:14.5px}
+  .heroTitle .hl{background:linear-gradient(transparent 62%, var(--pri) 62%);padding:0 2px;color:var(--ink-strong)}
+  .lede{display:block;margin-top:6px;max-width:660px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+  .heroStats{margin-top:10px}
+  @media (prefers-color-scheme: dark){
+    .heroTitle .hl{background:none;color:var(--pri)}
+  }
+}
+@media (min-width:1024px){
+  .heroCover{flex-basis:400px;height:225px}
 }
 
 /* ── 대가성 고지 ──────────────────────────────────── */
