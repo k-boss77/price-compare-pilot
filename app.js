@@ -27,6 +27,7 @@
     data: null,
     items: [],
     cat: 'all',
+    query: '',
     dropOnly: false,
     watchOnly: false,
     sort: 'rank',
@@ -65,6 +66,8 @@
   var heroUpdatedEl = $('heroUpdated');
   var quickReqFormEl = $('quickReqForm');
   var quickReqNameEl = $('quickReqName');
+  var searchInputEl = $('searchInput');
+  var heroFactEl = $('heroFact');
 
   var detailSheetEl = $('detailSheet');
   var detailBodyEl = $('detailBody');
@@ -127,6 +130,24 @@
 
   function hasPrice(offer) {
     return offer && typeof offer.price === 'number' && isFinite(offer.price);
+  }
+
+  /* 검색어 정규화 — 공백·대소문자 무시(예: "매직캔 리필" → "매직캔리필") */
+  function norm(value) {
+    return String(value == null ? '' : value).toLowerCase().replace(/\s+/g, '');
+  }
+
+  function itemMatchesQuery(item, q) {
+    if (!q) return true;
+    var m = item.match || {};
+    var parts = [
+      item.model, item.subname, item.category_label, item.subcategory,
+      m.brand, m.model_code, (m.spec || []).join(' ')
+    ];
+    (item.offers || []).forEach(function (o) {
+      parts.push(o.platform_label, o.product_name, o.seller);
+    });
+    return norm(parts.join(' ')).indexOf(q) >= 0;
   }
 
   function itemHasDrop(item) {
@@ -351,6 +372,28 @@
     return active.length ? active[0].price : Infinity;
   }
 
+  /* 준비 중 몰 — 카드 몰별 가격 아래 점선 한 줄에 구체 사유(pending_note)를 그대로 보여준다. */
+  function pendingReason(offer) {
+    if (offer && offer.pending_note) return String(offer.pending_note);
+    if (offer && offer.status === 'pending') {
+      return String((offer.platform_label || offer.platform || '') + '에서는 같은 옵션·구성의 상품을 아직 확인하지 못했어요.');
+    }
+    return '아직 가격이 등록되지 않았어요.';
+  }
+
+  function miniRowPendingHtml(offer) {
+    var label = offer.status_label || (offer.status === 'pending' ? '준비 중' : '가격 미등록');
+    return '<li class="mRow is-off" data-platform="' + esc(offer.platform) + '" data-pending="true">' +
+      '<div class="mRowStatic">' +
+        '<span class="mTop">' +
+          '<span class="plat plat-' + esc(offer.platform) + '">' + esc(offer.platform_label) + '</span>' +
+          '<span class="tagPending">' + esc(label) + '</span>' +
+        '</span>' +
+        '<span class="mOffNote">' + esc(pendingReason(offer)) + '</span>' +
+      '</div>' +
+    '</li>';
+  }
+
   function miniRowActiveHtml(offer, item, os) {
     var isWin = isWinPlat(offer.platform, os);
     var go = resolveGo(offer);
@@ -376,20 +419,71 @@
     '</li>';
   }
 
-  /* 카드 배지 — 확인일/재확인 배지(3일 초과 재확인 필요 · 7일 초과 가격 미확인) + 동일 상품 주의 배지 */
-  function freshBadgesHtml(item, os) {
+  /* 기준 옵션 한 줄 — match.spec 이 실제로 있는 상품만 표시한다(없는 상품은 문구를 지어내지 않음). */
+  function optionLineHtml(item) {
+    var m = (item && item.match) || {};
+    var spec = m.spec || [];
+    var code = m.model_code || '';
+    if (!spec.length && !code) return '';
+    var parts = [];
+    if (code) parts.push('모델 ' + code);
+    if (spec.length) parts.push(spec.join(' · '));
+    return '<p class="detailOption"><span class="detailOptionLabel">동일 옵션 기준</span>' + esc(parts.join(' · ')) + '</p>';
+  }
+
+  /* 이동 전 확인 목록 — 옵션·가격 기준·도착일·취소 가능. 도착일 데이터가 없으므로 주문 화면 확인 안내만 표시한다. */
+  function goChecklistHtml(item) {
+    var spec = ((item && item.match && item.match.spec) || []);
+    var optText = spec.length
+      ? '이번 상품은 ' + spec.join(' · ') + ' 기준으로 비교했어요. 용량·개수·색상이 같은 상품인지 확인하세요.'
+      : '용량·개수·색상이 같은 상품인지 확인하세요.';
+    return '<div class="goCheck">' +
+      '<h3 class="dSecTitle">이동 전에 한 번만 확인할게요</h3>' +
+      '<ul class="checkList" aria-label="이동 전 확인 사항">' +
+        '<li><b>옵션</b> ' + esc(optText) + '</li>' +
+        '<li><b>가격 기준</b> 쿠폰·회원가·배송비가 포함됐는지 확인하세요.</li>' +
+        '<li><b>도착일</b> 도착일은 주문 화면에서 확인하세요.</li>' +
+        '<li><b>취소 가능</b> 이동 전에는 언제든 닫고 다른 몰을 비교할 수 있어요.</li>' +
+      '</ul>' +
+    '</div>';
+  }
+
+  /* 카드 배지 — 확인일/재확인 배지(3일 초과 재확인 필요 · 7일 초과 가격 미확인) + 동일 옵션 + 동일 상품 주의 배지 */
+  function freshBadgesHtml(item, os, includeOption) {
     var out = [];
+    var spec = (item && item.match && item.match.spec) || [];
+    if (includeOption !== false) {
+      out.push('<span class="tagOption">동일 옵션' + (spec.length ? ' · ' + esc(spec.join(' · ')) : '') + '</span>');
+    }
     os.priced.forEach(function (o) {
       var st = effStatus(o);
       if (st === 'recheck' || st === 'expired') {
         out.push('<span class="tagWarn">' + esc(o.platform_label + ' ' + effStatusLabel(o)) + '</span>');
       }
     });
-    if (!out.length && os.winner && os.winner.checked_at) {
+    if (os.winner && os.winner.checked_at && !out.some(function (s) { return s.indexOf('tagWarn') >= 0; })) {
       out.push('<span class="tagFresh">확인 ' + esc(String(os.winner.checked_at).slice(0, 10)) + '</span>');
     }
     if (item.same_product_flag) out.push('<span class="tagWarn">동일 상품 확인 필요</span>');
     return out.length ? '<div class="cardBadges">' + out.join('') + '</div>' : '';
+  }
+
+  /* 절약 금액 배지 — 승규님 피드백으로 확대·강조(가장 비싼 몰 대비 절약액). 동일가는 "같은 가격"으로 표시 */
+  function saveBadgeHtml(os) {
+    if (os.isTie) {
+      return '<div class="saveBadge is-tie" data-save-badge="tie">' +
+        '<span class="saveMain">같은 가격</span>' +
+        '<span class="saveSub">' + esc(tiedLabels(os)) + ' 같은 가격이에요</span>' +
+      '</div>';
+    }
+    if (os.amount > 0) {
+      var pctText = os.pct ? String(os.pct).replace(/(\.\d)\d+$/, '$1').replace(/\.0$/, '') : '';
+      return '<div class="saveBadge" data-save-badge="save" data-save-amount="' + esc(os.amount) + '" data-save-pct="' + esc(os.pct) + '">' +
+        '<span class="saveMain"><b>' + esc(won(os.amount)) + '</b> 절약</span>' +
+        '<span class="saveSub">가장 비싼 몰 대비' + (pctText ? ' · ' + esc(pctText) + '% 절약' : '') + '</span>' +
+      '</div>';
+    }
+    return '<p class="verdictSub">오늘 확인된 최저가예요</p>';
   }
 
   function unitPriceHtml(item) {
@@ -417,6 +511,9 @@
     var watched = isWatched(item.id);
 
     var rowsHtml = active.map(function (o) { return miniRowActiveHtml(o, item, os); }).join('');
+    var pendingOffers = (item.offers || []).filter(function (o) { return !hasPrice(o); })
+      .slice().sort(function (a, b) { return PLATFORMS_ORDER.indexOf(a.platform) - PLATFORMS_ORDER.indexOf(b.platform); });
+    rowsHtml += pendingOffers.map(miniRowPendingHtml).join('');
 
     var cautionsHtml = cautionsListHtml(item);
 
@@ -428,16 +525,9 @@
       return '<li><b>' + esc(offer.platform_label) + '</b> ' + esc(offer.product_name || '') + extra + '</li>';
     }).join('');
 
-    var amountHtml = os.isTie
-      ? '<b>' + esc(tiedLabels(os)) + '</b> 같은 가격이에요'
-      : (os.amount > 0
-        ? '<b>' + esc(won(os.amount)) + '</b> 더 저렴해요' +
-          (os.pct ? ' <span class="savePct">' + String(os.pct).replace(/(\.\d)\d+$/, '$1').replace(/\.0$/, '') + '% 절약</span>' : '')
-        : '오늘 확인된 최저가예요');
-
     var winGo = resolveGo(winner);
     var winBtn = winGo
-      ? '<button class="btn btnWinning" type="button" data-go-best="' + esc(item.id + ':' + winner.platform) + '">최저가 보러 가기 <span aria-hidden="true">→</span></button>'
+      ? '<button class="btn btnWinning" type="button" data-go-best="' + esc(item.id + ':' + winner.platform) + '">' + esc(won(winner.price)) + '에 보러 가기 <span aria-hidden="true">→</span></button>'
       : '';
     var detailBtn = '<button class="btn btnGhost btnDetail" type="button" data-detail="' + esc(item.id) + '">상세 보기</button>';
     var tagText = (item.category_label || '상품') + (item.subcategory ? ' · ' + item.subcategory : '');
@@ -465,7 +555,7 @@
                 : '<span class="verdictPlat plat plat-' + esc(winner.platform) + '">' + esc(winner.platform_label) + '</span>') +
               '<span class="verdictPrice">' + esc(won(winner.price)) + '</span>' +
             '</div>' +
-            '<p class="verdictSub">' + amountHtml + '</p>' +
+            saveBadgeHtml(os) +
             unitPriceHtml(item) +
           '</div>' +
           freshBadgesHtml(item, os) +
@@ -502,8 +592,9 @@
     var chipText = chipStamp(genIso) || ((state.data && state.data.updated_date) || '-') + ' 갱신';
     if (updatedChipEl) updatedChipEl.textContent = chipText;
     if (heroUpdatedEl) heroUpdatedEl.textContent = chipText;
+    if (heroFactEl) heroFactEl.textContent = items.length + '개 상품 · ' + PLATFORMS_ORDER.length + '개 몰 비교';
     if (footUpdatedEl) footUpdatedEl.textContent = stamp(state.data && state.data.generated_at) + ' (KST)';
-    if (basisNoteEl) basisNoteEl.textContent = '쿠팡 하루 3회(08·13·19시) 자동 갱신 · G마켓·네이버는 확인일 기준(3일 지나면 재확인 필요) · 비로그인 기준가 · 로그인·멤버십·쿠폰 시 실제 할인가 상이할 수 있음';
+    if (basisNoteEl) basisNoteEl.textContent = '쿠팡은 하루 3회(08·13·19시) 자동 갱신 · G마켓·네이버·11번가는 확인일 기준 수동 확인가(3일 지나면 재확인 필요) · 비로그인 기준가 · 로그인·회원·쿠폰 조건에 따라 실제 결제가 상이할 수 있음';
 
     winCountsEl.innerHTML = Object.keys(counts).map(function (key) {
       return '<li><span class="winPlat">' + esc(key) + '</span> 최저 <b>' + counts[key] + '</b></li>';
@@ -566,8 +657,10 @@
   }
 
   function renderCards() {
+    var q = norm(state.query);
     var list = state.items.filter(function (it) {
       if (state.cat !== 'all' && it.category_key !== state.cat) return false;
+      if (!itemMatchesQuery(it, q)) return false;
       if (state.dropOnly && !itemHasDrop(it)) return false;
       if (state.watchOnly && !isWatched(it.id)) return false;
       return true;
@@ -581,7 +674,10 @@
       if (moreBtnEl) moreBtnEl.hidden = true;
       emptyFilterEl.hidden = false;
       var catInfo = ((state.data && state.data.categories) || []).filter(function (c) { return c.key === state.cat; })[0];
-      if (state.watchOnly) {
+      if (q) {
+        emptyTitleEl.textContent = '검색 결과가 없어요';
+        emptySubEl.textContent = '다른 상품명이나 모델명으로 검색해 보세요. 찾는 상품이 없으면 아래 “이 상품 찾아줘요”로 남겨 주세요.';
+      } else if (state.watchOnly) {
         emptyTitleEl.textContent = '조건에 맞는 상품이 없어요';
         emptySubEl.textContent = '아직 관심 상품이 없어요. 카드의 ☆ 관심 버튼을 눌러 저장해 보세요.';
       } else if (state.dropOnly) {
@@ -651,18 +747,19 @@
     var isSel = offer.platform === selectedPlatform;
     var cls = 'dRow' + (isWin ? ' is-win' : '') + (isSel ? ' is-sel' : '') + (active ? '' : ' is-off');
 
+    var pendingLabel = offer.status_label || (offer.status === 'pending' ? '준비 중' : '가격 미등록');
     var head = '<div class="dRowHead">' +
       '<span class="plat plat-' + esc(offer.platform) + '">' + esc(offer.platform_label) + '</span>' +
       (isWin ? '<span class="lowBadge">최저가</span>' : '') +
       (isSel ? '<span class="dPick">선택</span>' : '') +
+      (active ? '' : '<span class="tagPending">' + esc(pendingLabel) + '</span>') +
     '</div>';
 
     if (!active) {
-      var pendingLabel = offer.status_label || (offer.status === 'pending' ? '준비 중' : '가격 미등록');
-      var note = pendingLabel + (offer.pending_note ? ' · ' + offer.pending_note : '');
-      return '<li class="' + cls + '" data-platform="' + esc(offer.platform) + '">' +
+      /* 준비 중 사유 — data의 pending_note(상품별 구체 사유)를 그대로 보여 준다. */
+      return '<li class="' + cls + '" data-platform="' + esc(offer.platform) + '" data-pending="true">' +
         head +
-        '<p class="dOffText">' + esc(note) + '</p>' +
+        '<p class="dOffText">' + esc(pendingReason(offer)) + '</p>' +
       '</li>';
     }
 
@@ -731,15 +828,17 @@
         '<p class="detailCat">' + esc(tagText) + '</p>' +
         '<h2 class="detailModel" id="detailSheetTitle">' + esc(item.model) + '</h2>' +
         (item.subname ? '<p class="detailSub">' + esc(item.subname) + '</p>' : '') +
+        optionLineHtml(item) +
         verdictLine +
         unitPriceHtml(item) +
         '<p class="detailBasis">쿠팡 하루 3회(08·13·19시) 자동 갱신 · 가격 확인일과 배송비 포함 여부를 몰별로 표시해요</p>' +
       '</div>' +
-      freshBadgesHtml(item, os) +
+      freshBadgesHtml(item, os, false) +
       '<div class="dSec">' +
         '<h3 class="dSecTitle">몰별 가격 비교 <span class="dSecHint">' + active.length + '개 몰 확인됨</span></h3>' +
         '<ul class="dRows">' + rowsHtml + '</ul>' +
       '</div>' +
+      goChecklistHtml(item) +
       (cautionsListHtml(item)
         ? '<div class="dSec dSecCautions">' +
             '<h3 class="dSecTitle">확인 필요 사항 <span class="dSecHint">구매 전 꼭 확인하세요</span></h3>' +
@@ -801,6 +900,7 @@
         '<p class="detailCat">' + esc(tagText) + '</p>' +
         '<h2 class="detailModel" id="detailTitle">' + esc(item.model) + '</h2>' +
         (item.subname ? '<p class="detailSub">' + esc(item.subname) + '</p>' : '') +
+        optionLineHtml(item) +
         verdictLine +
         unitPriceHtml(item) +
         '<p class="detailBasis">쿠팡 하루 3회(08·13·19시) 자동 갱신 · 가격 확인일과 배송비 포함 여부를 몰별로 표시해요</p>' +
@@ -817,7 +917,7 @@
             '<p class="goSub">외부 웹페이지로 이동해요 · ' + esc(label) + '</p>' +
           '</div>' +
         '</div>' +
-        noticeBox + feeBox +
+        noticeBox + feeBox + goChecklistHtml(item) +
         (cautionsListHtml(item)
           ? '<div class="dSec dSecCautions">' +
               '<h3 class="dSecTitle">확인 필요 사항 <span class="dSecHint">구매 전 꼭 확인하세요</span></h3>' +
@@ -1159,12 +1259,27 @@
 
   resetFilterEl.addEventListener('click', function () {
     state.cat = 'all';
+    state.query = '';
+    if (searchInputEl) searchInputEl.value = '';
     state.dropOnly = false;
     state.watchOnly = false;
     state.limit = PAGE_SIZE;
     renderFilters();
     renderCards();
   });
+
+  if (searchInputEl) {
+    searchInputEl.addEventListener('input', function () {
+      state.query = searchInputEl.value || '';
+      state.limit = PAGE_SIZE;
+      renderCards();
+    });
+    searchInputEl.addEventListener('search', function () {
+      state.query = searchInputEl.value || '';
+      state.limit = PAGE_SIZE;
+      renderCards();
+    });
+  }
 
   document.addEventListener('click', function (ev) {
     var t = ev.target;

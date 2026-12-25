@@ -21,6 +21,13 @@
   --warn:#8A4B0B;
   --warn-bg:#FFF4E3;
   --warn-line:#F0CC9C;
+  --save-bg:#DCFCE7;
+  --save-line:#86EFAC;
+  --save-ink:#065F46;
+  --info-bg:#EAF3FF;
+  --info-line:#B6D4FE;
+  --info-ink:#1A56A8;
+  --bg-blur:rgba(255,249,240,.94);
   --danger:#B42318;
   --focus:#1F7A5C;
   --backdrop:rgba(24,16,8,.55);
@@ -54,6 +61,13 @@
     --warn:#F5C27A;
     --warn-bg:#33270F;
     --warn-line:#5E4A22;
+    --save-bg:#12382A;
+    --save-line:#2F7B5A;
+    --save-ink:#A7F3D0;
+    --info-bg:#152A44;
+    --info-line:#2C4E77;
+    --info-ink:#B7D6FF;
+    --bg-blur:rgba(23,19,15,.94);
     --danger:#FF9A90;
     --focus:#FFD764;
     --backdrop:rgba(0,0,0,.62);
@@ -176,6 +190,13 @@ button{font-family:inherit}
   content:"";width:7px;height:7px;border-radius:50%;
   background:var(--good);display:inline-block;flex:0 0 auto;
 }
+.heroFact{
+  display:inline-flex;align-items:center;
+  padding:5px 11px 6px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);
+  color:var(--ink-2);font-size:13px;font-weight:800;line-height:1.4;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
 
 /* ── 대가성 고지 ──────────────────────────────────── */
 .disclosure{
@@ -210,7 +231,7 @@ button{font-family:inherit}
 .summarySave{line-height:1.15}
 .summarySave b{
   font-size:clamp(30px,8vw,40px);
-  font-weight:800;letter-spacing:-.04em;color:var(--ink);
+  font-weight:800;letter-spacing:-.04em;color:var(--good-ink);
   font-variant-numeric:tabular-nums;
 }
 .summaryMeta{font-size:15px;line-height:1.5;color:var(--ink-2)}
@@ -229,13 +250,30 @@ button{font-family:inherit}
 .winCounts b{color:var(--good-ink);font-weight:800;font-size:15px}
 .winCounts .winPlat{color:var(--ink);font-weight:700}
 
-/* ── 필터 ─────────────────────────────────────────── */
+/* ── 검색·필터 ─────────────────────────────────────── */
 .filters{
-  margin-top:16px;
-  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  margin-top:8px;
+  display:grid;gap:8px;
 }
+.searchRow{
+  position:sticky;top:0;z-index:30;
+  display:grid;gap:8px;
+  margin:14px -16px 0;padding:8px 16px 6px;
+  background:var(--bg-blur);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.searchInput{
+  width:100%;min-height:50px;padding:12px 16px;
+  border:1px solid var(--line);border-radius:16px;
+  background:var(--card);color:var(--ink);
+  font-size:16px;font-family:inherit;
+  box-shadow:0 6px 18px rgba(43,33,24,.06);
+}
+.searchInput::placeholder{color:var(--ink-3)}
+.searchInput:focus{outline:none;border-color:var(--good);box-shadow:0 0 0 3px var(--good-soft),0 6px 18px rgba(43,33,24,.06)}
+.filterRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chips{
-  flex:0 0 100%;display:flex;flex-wrap:nowrap;gap:8px;
+  display:flex;flex-wrap:nowrap;gap:8px;
   overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
   padding:2px 2px 4px;scroll-snap-type:x proximity;
 }
@@ -353,11 +391,27 @@ button{font-family:inherit}
 .verdictMain{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .verdictPlat{font-size:15px;padding:3px 10px 4px;border-radius:8px}
 .verdictPrice{
-  font-size:clamp(24px,6.6vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.2;
+  font-size:clamp(27px,7.4vw,31px);font-weight:800;letter-spacing:-.03em;line-height:1.2;
   color:var(--good-ink);font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 .verdictSub{font-size:15px;line-height:1.5;color:var(--ink-2)}
 .verdictSub b{color:var(--ink);font-weight:800}
+/* 절약 금액 배지 — 승규님 피드백으로 확대·강조 */
+.saveBadge{
+  display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;
+  padding:12px 14px;border-radius:16px;
+  background:var(--save-bg);border:1px solid var(--save-line);
+  box-shadow:0 8px 18px rgba(16,185,129,.16);
+}
+.saveBadge .saveMain{
+  display:inline-flex;align-items:baseline;gap:5px;
+  font-size:16px;font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--save-ink);
+}
+.saveBadge .saveMain b{
+  font-size:clamp(28px,7.8vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.1;
+  font-variant-numeric:tabular-nums;
+}
+.saveBadge .saveSub{font-size:13px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--save-ink)}
 /* 단위가격(100ml당·1개당 등 — 계산 가능한 상품만) */
 .unitPrice{font-size:14px;line-height:1.45;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .unitPrice b{color:var(--ink);font-weight:800}
@@ -434,7 +488,7 @@ button{font-family:inherit}
 .mMeta .prog{font-weight:700;color:var(--ink-2)}
 .mBadges,.offerBadges{display:flex;flex-wrap:wrap;gap:4px}
 .mOffStatus{font-size:15px;font-weight:800;line-height:1.4;color:var(--ink-3)}
-.mOffNote{font-size:13px;line-height:1.4;color:var(--ink-3)}
+.mOffNote{display:block;margin-top:5px;font-size:14px;line-height:1.5;color:var(--ink-2)}
 
 /* 플랫폼 태그 — 색 점+이름 병기, 라이트/다크 모두 4.5:1 이상 */
 .plat{
@@ -465,6 +519,16 @@ button{font-family:inherit}
   background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);
   font-size:12.5px;font-weight:800;line-height:1.4;white-space:nowrap;
 }
+.tagPending{
+  display:inline-block;padding:2px 9px 3px;border-radius:999px;
+  background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);
+  font-size:12.5px;font-weight:800;line-height:1.4;white-space:nowrap;
+}
+.tagOption{
+  display:inline-block;padding:2px 9px 3px;border-radius:999px;
+  background:var(--info-bg);border:1px solid var(--info-line);color:var(--info-ink);
+  font-size:12.5px;font-weight:800;line-height:1.4;white-space:nowrap;
+}
 .tagDirect{
   display:inline-block;padding:2px 8px 3px;border-radius:999px;
   background:var(--line-soft);border:1px solid var(--line);color:var(--ink-2);
@@ -478,8 +542,8 @@ button{font-family:inherit}
 .chgUp{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn)}
 
 /* 카드 CTA */
-.cardCtas{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:14px}
-.cardCtas .btn{padding-left:12px;padding-right:12px}
+.cardCtas{display:grid;grid-template-columns:1.55fr 1fr;gap:8px;margin-top:14px}
+.cardCtas .btn{padding-left:10px;padding-right:10px;font-size:15px;line-height:1.3}
 .btnWinning{background:var(--pri);color:var(--ink-strong);white-space:nowrap}
 .btnWinning:hover{background:var(--pri-hover)}
 .btnDetail{background:var(--card-2);color:var(--ink);border:1px solid var(--line)}
@@ -640,6 +704,8 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 .detailSub{font-size:15px;line-height:1.5;color:var(--ink-2)}
 .dSummary{margin-top:10px;font-size:15px;line-height:1.55;color:var(--ink-2)}
 .dSummary b{color:var(--good-ink);font-weight:800}
+.detailOption{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;font-size:13px;line-height:1.45;color:var(--ink-2);font-weight:600}
+.detailOptionLabel{display:inline-block;padding:2px 8px 3px;border-radius:999px;background:var(--info-bg);border:1px solid var(--info-line);color:var(--info-ink);font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap}
 .detailBasis{font-size:13px;line-height:1.45;color:var(--ink-3)}
 .detailBasisDiscount{margin-top:2px}
 .dSec{display:grid;gap:8px}
@@ -661,8 +727,13 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 .dShip{font-size:15px;color:var(--ink-2);line-height:1.45}
 .dShipIncl{display:inline-block;margin-left:4px;padding:1px 7px 2px;border-radius:6px;background:var(--line-soft);color:var(--ink-2);font-weight:700;font-size:12.5px;line-height:1.4}
 .dMeta{font-size:13px;line-height:1.4;color:var(--ink-3)}
-.dOffText{font-size:15px;color:var(--ink-3);font-weight:600;line-height:1.45}
+.dOffText{font-size:15px;color:var(--ink-2);font-weight:600;line-height:1.5}
 .goSection{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+/* 이동 전 확인 목록(옵션·가격 기준·도착일·취소 가능) */
+.goCheck{display:grid;gap:8px}
+.checkList{display:grid;gap:6px}
+.checkList li{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.checkList b{color:var(--ink);font-weight:800;margin-right:4px}
 
 /* 이동 안내 시트 내용 */
 .goHead{display:flex;align-items:center;gap:12px;padding-right:44px}
@@ -763,6 +834,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 /* ── 넓은 화면 ────────────────────────────────────── */
 @media (min-width: 720px){
   .wrap{padding-left:24px;padding-right:24px}
+  .searchRow{margin:16px -24px 0;padding:8px 24px 6px}
   .hero{padding-top:22px}
   .heroCard{height:clamp(380px,38vw,470px)}
   .heroMedia{position:absolute;inset:0;height:auto;overflow:visible;background:var(--card)}

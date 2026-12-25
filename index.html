@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="소소햄 가격비교">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -48,8 +48,8 @@
         </div>
         <div class="heroCopy">
           <h1>내가 살 제품,<br><span>어디가 제일 쌀까요?</span></h1>
-          <p class="lede">쿠팡 · G마켓 · 네이버 · 11번가의 가격을 한 화면에서 비교하고, 가장 저렴한 곳으로 바로 이동하세요.</p>
-          <p class="heroMeta"><span class="updatedChip" id="heroUpdated">갱신 시각 확인 중</span><button class="pillBtn heroCta" type="button" data-open-request>이 상품 찾아줘요</button></p>
+          <p class="lede">같은 상품이면 최저가부터 보여드려요. 옵션·용량·구성이 같은 상품만 쿠팡 · G마켓 · 네이버 · 11번가에서 비교하고, 확인 날짜를 함께 표시해요.</p>
+          <p class="heroMeta"><span class="updatedChip" id="heroUpdated">갱신 시각 확인 중</span><span class="heroFact" id="heroFact">비교 상품 불러오는 중</span><button class="pillBtn heroCta" type="button" data-open-request>이 상품 찾아줘요</button></p>
         </div>
       </div>
     </div>
@@ -72,19 +72,25 @@
     <div class="summarySide">
       <p class="summarySub" id="dropSummary">가격 변동 없음</p>
       <ul id="winCounts" class="winCounts"></ul>
-      <p class="basisNote" id="basisNote">쿠팡 하루 3회(08·13·19시) 자동 갱신 · G마켓·네이버는 확인일 기준(3일 지나면 재확인 필요) · 비로그인 기준가 · 로그인·멤버십·쿠폰 시 실제 할인가 상이할 수 있음</p>
+      <p class="basisNote" id="basisNote">쿠팡은 하루 3회(08·13·19시) 자동 갱신 · G마켓·네이버·11번가는 확인일 기준 수동 확인가(3일 지나면 재확인 필요) · 비로그인 기준가 · 로그인·회원·쿠폰 조건에 따라 실제 결제가 상이할 수 있음</p>
     </div>
   </section>
 
-  <nav class="filters" aria-label="상품 필터">
+  <section class="searchRow" aria-label="상품 검색과 카테고리">
+    <label class="srOnly" for="searchInput">상품명 또는 모델명 검색</label>
+    <input id="searchInput" class="searchInput" type="search" inputmode="search" autocomplete="off" maxlength="60" placeholder="상품명 또는 모델명을 검색하세요">
     <div id="catChips" class="chips" role="tablist" aria-label="카테고리 필터"></div>
-    <button id="dropFilter" class="chip chipDrop" type="button" aria-pressed="false">▼ 가격 하락 <span id="dropCount" class="chipNum">0</span></button>
-    <button id="watchFilter" class="chip chipWatch" type="button" aria-pressed="false">★ 관심 상품 <span id="watchCount" class="chipNum">0</span></button>
-    <div class="sortGroup" role="group" aria-label="정렬">
-      <button class="chip chipSort is-active" type="button" data-sort="rank" aria-pressed="true">인기(선별)순</button>
-      <button class="chip chipSort" type="button" data-sort="low" aria-pressed="false">최저가순</button>
-      <button class="chip chipSort" type="button" data-sort="save" aria-pressed="false">절약액순</button>
-      <button class="chip chipSort" type="button" data-sort="drop" aria-pressed="false">하락률순</button>
+  </section>
+  <nav class="filters" aria-label="상품 필터">
+    <div class="filterRow">
+      <button id="dropFilter" class="chip chipDrop" type="button" aria-pressed="false">▼ 가격 하락 <span id="dropCount" class="chipNum">0</span></button>
+      <button id="watchFilter" class="chip chipWatch" type="button" aria-pressed="false">★ 관심 상품 <span id="watchCount" class="chipNum">0</span></button>
+      <div class="sortGroup" role="group" aria-label="정렬">
+        <button class="chip chipSort is-active" type="button" data-sort="rank" aria-pressed="true">인기(선별)순</button>
+        <button class="chip chipSort" type="button" data-sort="low" aria-pressed="false">최저가순</button>
+        <button class="chip chipSort" type="button" data-sort="save" aria-pressed="false">절약액순</button>
+        <button class="chip chipSort" type="button" data-sort="drop" aria-pressed="false">하락률순</button>
+      </div>
     </div>
   </nav>
 
@@ -202,6 +208,6 @@
   </div>
 </noscript>
 
-<script src="app.js?v=8" defer></script>
+<script src="app.js?v=9" defer></script>
 </body>
 </html>
