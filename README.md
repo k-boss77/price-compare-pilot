@@ -29,7 +29,7 @@
 
 | 몰 | 방식 | 링크 |
 | --- | --- | --- |
-| 쿠팡 | 쿠팡 파트너스 API 딥링크 유지 | `https://link.coupang.com/re/AFFSDP?...&lptag=AF3372225...` |
+| 쿠팡 | 쿠팡 파트너스 API 딥링크 유지 (채널 아이디 `subid=pricepilot`) | `https://link.coupang.com/re/AFFSDP?...&lptag=AF3372225&subid=pricepilot...` |
 | G마켓 | **링크프라이스 딥링크 자동 생성** | `https://newtip.net/click.php?m=gmarket&a=A100712343&l=9999&l_cd1=3&l_cd2=0&tu=<encodeURIComponent(상품URL)>` |
 | 네이버 | **수익 없음 · 가격 확인용 다이렉트 링크** (쇼핑커넥트는 블로그 전용) | `https://search.shopping.naver.com/catalog/...` 등 순수 상품/가격 페이지 |
 | 11번가 | **링크프라이스 딥링크 자동 생성** (머천트 코드 `11st`) | `https://newtip.net/click.php?m=11st&a=A100712343&l=9999&l_cd1=3&l_cd2=0&tu=<encodeURIComponent(상품URL)>` |

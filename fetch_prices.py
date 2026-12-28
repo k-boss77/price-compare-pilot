@@ -29,6 +29,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -42,6 +43,7 @@ API_DOMAIN = "https://api-gateway.coupang.com"
 SEARCH_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
 TIMEOUT_SEC = 25
 LIMIT = 10
+SUB_ID = "pricepilot"    # 쿠팡 파트너스 채널 아이디(소소햄 가격비교 전용)
 SLEEP_SEC = 1.2
 STALE_DAYS = 3          # 확인일이 이 일수를 넘기면 '재확인 필요'
 HARD_STALE_DAYS = 7     # 이 일수를 넘기면 '가격 미확인'
@@ -77,9 +79,24 @@ def make_authorization(method, path_with_query, access_key, secret_key):
     )
 
 
+def with_subid(url, sub_id=SUB_ID):
+    """쿠팡 파트너스 링크(link.coupang.com)의 subid 를 채널 아이디로 보장한다."""
+    if not url or "link.coupang.com" not in str(url):
+        return url
+    m = re.search(r"([?&])subid=[^&]*", url)
+    if m:
+        return url[:m.start()] + f"{m.group(1)}subid={sub_id}" + url[m.end():]
+    # 쿠팡 API 가 만드는 링크와 같은 모양(lptag 바로 뒤)으로 넣는다.
+    lt = re.search(r"([?&])lptag=[^&]*", url)
+    if lt:
+        return url[:lt.end()] + f"&subid={sub_id}" + url[lt.end():]
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}subid={sub_id}"
+
+
 def coupang_search(keyword, access_key, secret_key):
-    """쿠팡 파트너스 상품 검색 1회 호출. 실패 시 CoupangError."""
-    query = urllib.parse.urlencode({"keyword": keyword, "limit": LIMIT})
+    """쿠팡 파트너스 상품 검색 1회 호출(subId=채널 아이디 포함). 실패 시 CoupangError."""
+    query = urllib.parse.urlencode({"keyword": keyword, "limit": LIMIT, "subId": SUB_ID})
     path_with_query = f"{SEARCH_PATH}?{query}"
     req = urllib.request.Request(
         API_DOMAIN + path_with_query,
@@ -177,7 +194,7 @@ def update_coupang(item, offer, today, access_key, secret_key, dry_run=False):
             if not dry_run:
                 offer["product_id"] = new_pid
                 offer["product_name"] = renamed.get("productName")
-                offer["url"] = renamed.get("productUrl") or offer.get("url")
+                offer["url"] = with_subid(renamed.get("productUrl")) or offer.get("url")
                 offer["is_rocket"] = bool(renamed.get("isRocket"))
                 offer["is_free_shipping"] = bool(renamed.get("isFreeShipping"))
                 offer["shipping"] = coupang_shipping(offer["is_rocket"], offer["is_free_shipping"])
@@ -196,7 +213,7 @@ def update_coupang(item, offer, today, access_key, secret_key, dry_run=False):
             offer["status"] = "ok"
             offer["status_label"] = STATUS_LABEL["ok"]
             offer.pop("status_reason", None)
-            offer["url"] = match.get("productUrl") or offer.get("url")
+            offer["url"] = with_subid(match.get("productUrl")) or offer.get("url")
             offer["is_rocket"] = bool(match.get("isRocket"))
             offer["is_free_shipping"] = bool(match.get("isFreeShipping"))
             offer["shipping"] = coupang_shipping(offer["is_rocket"], offer["is_free_shipping"])
@@ -207,7 +224,7 @@ def update_coupang(item, offer, today, access_key, secret_key, dry_run=False):
                 new_price,
                 today.isoformat(),
                 shipping=coupang_shipping(bool(match.get("isRocket")), bool(match.get("isFreeShipping"))),
-                url=match.get("productUrl"),
+                url=with_subid(match.get("productUrl")),
                 product_name=match.get("productName"),
             )
             offer["is_rocket"] = bool(match.get("isRocket"))

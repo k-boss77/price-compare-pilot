@@ -251,8 +251,83 @@ class MainIntegrationTests(unittest.TestCase):
             self.assertEqual(out["batch"]["failed"], 1)
 
 
+class SubIdTests(unittest.TestCase):
+    """쿠팡 파트너스 채널 아이디(subid=pricepilot) — API 호출·딥링크 URL 에 빠짐없이 붙는지."""
+
+    def test_with_subid_inserts_after_lptag(self):
+        url = "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=1&itemId=2"
+        self.assertEqual(
+            rc.with_subid(url),
+            "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&subid=pricepilot&pageKey=1&itemId=2",
+        )
+
+    def test_with_subid_keeps_same_and_replaces_other(self):
+        same = "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&subid=pricepilot&pageKey=1"
+        self.assertEqual(rc.with_subid(same), same)
+        other = "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&subid=someone&pageKey=1"
+        self.assertEqual(
+            rc.with_subid(other),
+            "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&subid=pricepilot&pageKey=1",
+        )
+
+    def test_with_subid_ignores_non_coupang_link(self):
+        naver = "https://search.shopping.naver.com/catalog/1"
+        self.assertEqual(rc.with_subid(naver), naver)
+        self.assertEqual(rc.with_subid(""), "")
+        self.assertIsNone(rc.with_subid(None))
+
+    def test_coupang_search_request_includes_subid(self):
+        captured = {}
+
+        class _Resp:
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+            def read(self):
+                return json.dumps({"rCode": "0", "data": {"productData": []}}).encode("utf-8")
+
+        def fake_urlopen(req, timeout=0):
+            captured["url"] = req.full_url
+            captured["auth"] = req.get_header("Authorization")
+            return _Resp()
+
+        with mock.patch.object(rc.urllib.request, "urlopen", side_effect=fake_urlopen):
+            rows = rc.coupang_search("매직캔 리필", "ak", "sk")
+        self.assertEqual(rows, [])
+        self.assertIn("subId=pricepilot", captured["url"])
+        self.assertIn("keyword=", captured["url"])
+        self.assertTrue(captured["auth"].startswith("CEA algorithm=HmacSHA256"))
+
+    def test_refresh_offer_stores_url_with_subid(self):
+        offer = _offer(vid="93990458285", price=21000)
+        offer["url"] = (
+            "https://link.coupang.com/re/AFFSDP?lptag=AF3372225&pageKey=8703221845&itemId=1"
+            "&vendorItemId=93990458285"
+        )
+        products = [_product(8703221845, "93990458285", 20000)]  # 모의 응답 URL 에는 subid 없음
+        with mock.patch.object(rc, "coupang_search", return_value=products):
+            ok, _ = rc.refresh_offer(ITEM, offer, TODAY, NOW, "ak", "sk")
+        self.assertTrue(ok)
+        self.assertIn("subid=pricepilot", offer["url"])
+        self.assertEqual(offer["url"].count("subid="), 1)
+
+
 class DataInvariantTests(unittest.TestCase):
     """data/compare.json 의 쿠팡 offer 는 vendor_item_id 가 고정돼 있고 url 의 vendorItemId 와 같아야 한다."""
+
+    def test_every_coupang_offer_url_has_pricepilot_subid(self):
+        data = json.loads((REPO / "data" / "compare.json").read_text(encoding="utf-8"))
+        n = 0
+        for item in data["items"]:
+            for o in item["offers"]:
+                if o.get("kind") == "coupang" or o.get("platform") == "coupang":
+                    n += 1
+                    url = o.get("url") or ""
+                    self.assertIn("subid=pricepilot", url, f"{item['id']}: subid=pricepilot 없음")
+                    self.assertEqual(url.count("subid="), 1, f"{item['id']}: subid 중복/이상")
+        self.assertEqual(n, 30)
+
 
     def test_every_coupang_offer_has_matching_vendor_item_id(self):
         data = json.loads((REPO / "data" / "compare.json").read_text(encoding="utf-8"))
@@ -277,26 +352,33 @@ class DataInvariantTests(unittest.TestCase):
         def co(item_id):
             return [o for o in by_id[item_id]["offers"] if o.get("platform") == "coupang"][0]
 
-        mag = co("living-magiccan-refill-280")
-        self.assertEqual((mag["price"], mag["prev_price"], mag["price_change"], mag["deal_alert"]),
-                         (21000, 21000, 0, False))
-        seo = co("digital-seojio-multitap-3")
-        self.assertEqual((seo["price"], seo["prev_price"], seo["price_change"], seo["deal_alert"]),
-                         (8700, 8700, 0, False))
-        self.assertEqual(seo["vendor_item_id"], "3129309748")
-        ezn = co("kitchen-ezn-zipperbag-l")
-        self.assertEqual((ezn["price"], ezn["vendor_item_id"]), (22330, "88193340495"))
-        self.assertIn("대(L), 210개입", ezn["product_name"])
-        clw = co("kitchen-cleanwrap-wrap-100m")
-        self.assertEqual((clw["price"], clw["vendor_item_id"]), (8230, "86681217228"))
-        axn = co("digital-axen-u52-64")
-        self.assertEqual((axn["price"], axn["vendor_item_id"], axn["price_change"], axn["deal_alert"]),
-                         (19500, "88205974683", 0, False))
-        self.assertIn("64GB", axn["product_name"])
-        for item_id in ("living-magiccan-refill-280", "digital-seojio-multitap-3",
-                        "kitchen-ezn-zipperbag-l", "kitchen-cleanwrap-wrap-100m", "digital-axen-u52-64"):
+        # 2026-12-24 오염 5종 리셋 때 고정한 vendor_item_id 는 그대로여야 한다.
+        # 가격은 하루 3회 API 로 갱신되므로 특정 금액을 박지 않고, 이상값(다른 옵션·판매처로
+        # 튀는 가격)만 걸러 낸다 — 직전가 대비 ±50% 이내 · 변동 필드 정합 · deal_alert 규칙.
+        pinned = {
+            "living-magiccan-refill-280": "93990458285",
+            "digital-seojio-multitap-3": "3129309748",
+            "kitchen-ezn-zipperbag-l": "88193340495",
+            "kitchen-cleanwrap-wrap-100m": "86681217228",
+            "digital-axen-u52-64": "88205974683",
+        }
+        for item_id, vid in pinned.items():
+            o = co(item_id)
+            self.assertEqual(o["vendor_item_id"], vid, item_id)
+            self.assertTrue(o.get("product_name"), item_id)
+            self.assertIsInstance(o.get("price"), (int, float), item_id)
+            self.assertGreater(o["price"], 0, item_id)
+            prev = o.get("prev_price")
+            if isinstance(prev, (int, float)) and prev > 0:
+                self.assertLess(abs(o["price"] / prev - 1), 0.5,
+                                f"{item_id}: 직전가 대비 이상값 {prev}→{o['price']}")
+                self.assertEqual(o.get("price_change"), o["price"] - prev, item_id)
+                self.assertEqual(o.get("change_pct"), round((o["price"] - prev) / prev * 100, 1), item_id)
+            self.assertEqual(bool(o.get("deal_alert")), (o.get("change_pct") or 0) <= rc.DEAL_ALERT_PCT, item_id)
+        self.assertIn("대(L), 210개입", co("kitchen-ezn-zipperbag-l")["product_name"])
+        for item_id in pinned:
             it = by_id[item_id]
-            self.assertFalse(it.get("deal_alert"), item_id)
+            self.assertEqual(it.get("deal_alert"), any(bool(o.get("deal_alert")) for o in it["offers"]), item_id)
             self.assertEqual(it.get("cheaper_price"), min(
                 o["price"] for o in it["offers"] if isinstance(o.get("price"), (int, float))), item_id)
 

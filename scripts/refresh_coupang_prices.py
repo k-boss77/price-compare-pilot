@@ -8,6 +8,8 @@ offer 의 가격·배송조건·확인 시각·최저가 요약만 갱신한다.
 원칙
   - 쿠팡 파트너스 Search API 사용 (CEA HMAC-SHA256 서명).
       환경변수 COUPANG_ACCESS_KEY / COUPANG_SECRET_KEY (GitHub Actions Repository Secrets)
+      * 모든 Search API 호출에 subId=pricepilot(채널 아이디)을 넣고, 저장하는 딥링크 URL 에도
+        subid=pricepilot 을 보장한다(with_subid).
       * 금고의 쿠팡 파트너스 키(COUPANG_PARTNERS_ACCESS_KEY / COUPANG_PARTNERS_SECRET_KEY)를
         같은 값으로 등록해 쓴다. 키 값은 어떤 로그·파일에 도 남기지 않는다.
   - 대상 offer: offers[] 중 `kind == "coupang"` 또는 `platform == "coupang"`.
@@ -58,6 +60,7 @@ API_DOMAIN = "https://api-gateway.coupang.com"
 SEARCH_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
 TIMEOUT_SEC = 25
 LIMIT = 10
+SUB_ID = "pricepilot"    # 쿠팡 파트너스 채널 아이디(소소햄 가격비교 전용) — Search API·딥링크 URL 에 붙인다
 SLEEP_SEC = 1.2          # 호출 간 간격(분당 50회 제한 대비)
 DEAL_ALERT_PCT = -15.0   # 하락률이 이 값 이하이면 데일리 딜 후보(deal_alert=True)
 STATUS_LABEL = {
@@ -90,9 +93,28 @@ def make_authorization(method, path_with_query, access_key, secret_key):
     )
 
 
+def with_subid(url, sub_id=SUB_ID):
+    """쿠팡 파트너스 링크(link.coupang.com)의 subid 를 채널 아이디로 보장한다.
+
+    - subid 가 없으면 붙이고, 다른 값이면 채널 아이디로 바꾼다.
+    - 쿠팡 파트너스 링크가 아니면 그대로 둔다.
+    """
+    if not url or "link.coupang.com" not in str(url):
+        return url
+    m = re.search(r"([?&])subid=[^&]*", url)
+    if m:
+        return url[:m.start()] + f"{m.group(1)}subid={sub_id}" + url[m.end():]
+    # 쿠팡 API 가 만드는 링크와 같은 모양(lptag 바로 뒤)으로 넣는다.
+    lt = re.search(r"([?&])lptag=[^&]*", url)
+    if lt:
+        return url[:lt.end()] + f"&subid={sub_id}" + url[lt.end():]
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}subid={sub_id}"
+
+
 def coupang_search(keyword, access_key, secret_key):
-    """쿠팡 파트너스 상품 검색 1회 호출. 실패 시 CoupangError."""
-    query = urllib.parse.urlencode({"keyword": keyword, "limit": LIMIT})
+    """쿠팡 파트너스 상품 검색 1회 호출(subId=채널 아이디 포함). 실패 시 CoupangError."""
+    query = urllib.parse.urlencode({"keyword": keyword, "limit": LIMIT, "subId": SUB_ID})
     path_with_query = f"{SEARCH_PATH}?{query}"
     req = urllib.request.Request(
         API_DOMAIN + path_with_query,
@@ -233,7 +255,7 @@ def refresh_offer(item, offer, today_iso, now_iso, access_key, secret_key):
     offer["is_free_shipping"] = is_free
     offer["deal_alert"] = bool(pct <= DEAL_ALERT_PCT)
     if match.get("productUrl"):
-        offer["url"] = match.get("productUrl")
+        offer["url"] = with_subid(match.get("productUrl"))
     if match.get("productName"):
         offer["product_name"] = match.get("productName")
     if match.get("productId") is not None:
