@@ -20,6 +20,10 @@ offer 의 가격·배송조건·확인 시각·최저가 요약만 갱신한다.
       * 그 vendorItemId 가 이번 검색 응답(상위 10건)에 없으면 **다른 옵션·다른 판매처·최근접 가격으로
         폴백하지 않고** 기존 가격·URL 을 그대로 보존한다(reason=vendor_item_not_found).
       * vendor_item_id 도 url 의 vendorItemId 도 없으면 갱신하지 않고 보존한다(reason=no_vendor_item_id).
+      * 쿠팡 파트너스 검색은 같은 검색어에도 상위 10건의 다른 부분집합을 돌려줄 때가 있어(단품 옵션이
+        한 호출엔 있고 다음 호출엔 묶음만 보이는 식), 고정 상품·옵션이 안 보이면 **같은 검색어로
+        최대 SEARCH_ATTEMPTS(3)회까지** 다시 조회한다. 재시도에서도 같은 product_id + 같은 vendorItemId
+        1건만 쓰는 규칙은 그대로다(다른 옵션·최근접 가격 폴백은 계속 금지).
   - 성공 시 갱신 필드(offer):
       price, shipping, checked_at(YYYY-MM-DD KST), updated_at(ISO 8601 KST),
       previous_price(이번 갱신 직전 가격), prev_price(동일 값 · 기존 필드 호환),
@@ -62,6 +66,7 @@ TIMEOUT_SEC = 25
 LIMIT = 10
 SUB_ID = "pricepilot"    # 쿠팡 파트너스 채널 아이디(소소햄 가격비교 전용) — Search API·딥링크 URL 에 붙인다
 SLEEP_SEC = 1.2          # 호출 간 간격(분당 50회 제한 대비)
+SEARCH_ATTEMPTS = 3      # 고정 상품/옵션이 검색 응답 10건에 빠졌을 때 같은 검색어로 다시 조회하는 최대 횟수
 DEAL_ALERT_PCT = -15.0   # 하락률이 이 값 이하이면 데일리 딜 후보(deal_alert=True)
 STATUS_LABEL = {
     "ok": "정상",
@@ -208,25 +213,41 @@ def refresh_offer(item, offer, today_iso, now_iso, access_key, secret_key):
     if not vid:
         return False, "no_vendor_item_id"
 
-    try:
-        products = coupang_search(query, access_key, secret_key)
-    except CoupangError as e:
-        return False, f"api_error:{e}"
-
+    # 쿠팡 파트너스 검색은 같은 검색어에도 상위 10건의 다른 부분집합을 돌려줄 때가 있다
+    # (예: 써지오 멀티탭 단품 옵션이 한 호출엔 있고 다음 호출엔 묶음만).
+    # 고정 product_id·vendorItemId 가 없으면 같은 검색어로 최대 SEARCH_ATTEMPTS 회까지 다시 조회한다.
+    # 재시도에서도 '정확히 같은 상품·같은 vendorItemId' 1건만 쓰는 규칙은 그대로다(폴백 금지).
     old_pid = offer.get("product_id")
-    if old_pid is not None:
-        same = [p for p in products if str(p.get("productId")) == str(old_pid)]
-        if not same:
-            # product_id 가 검색 결과에 없으면 다른 상품으로 채우지 않고 기존 값 보존
-            return False, f"pid_not_found:{old_pid}"
-        match = pick_same_pid(same, offer)
-        if match is None:
-            # 고정 vendorItemId 가 이번 응답에 없으면 다른 옵션·최근접 가격으로 폴백하지 않고 보존
-            return False, f"vendor_item_not_found:{old_pid}/{vid}"
-    else:
-        match = next((p for p in products if _vendor_item_id(p) == vid), None)
-        if match is None:
-            return False, f"vendor_item_not_found:{vid}"
+    match = None
+    reason = ""
+    for attempt in range(max(1, SEARCH_ATTEMPTS)):
+        if attempt:
+            time.sleep(SLEEP_SEC)
+        try:
+            products = coupang_search(query, access_key, secret_key)
+        except CoupangError as e:
+            return False, f"api_error:{e}"
+
+        if old_pid is not None:
+            same = [p for p in products if str(p.get("productId")) == str(old_pid)]
+            if not same:
+                # product_id 가 검색 결과에 없으면 다른 상품으로 채우지 않고 기존 값 보존
+                reason = f"pid_not_found:{old_pid}"
+                continue
+            match = pick_same_pid(same, offer)
+            if match is None:
+                # 고정 vendorItemId 가 이번 응답에 없으면 다른 옵션·최근접 가격으로 폴백하지 않고 보존
+                reason = f"vendor_item_not_found:{old_pid}/{vid}"
+                continue
+        else:
+            match = next((p for p in products if _vendor_item_id(p) == vid), None)
+            if match is None:
+                reason = f"vendor_item_not_found:{vid}"
+                continue
+        break
+
+    if match is None:
+        return False, reason
 
     try:
         new_price = int(match.get("productPrice"))

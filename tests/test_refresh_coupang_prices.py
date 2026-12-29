@@ -112,9 +112,42 @@ class PickSamePidTests(unittest.TestCase):
 
 
 class RefreshOfferTests(unittest.TestCase):
+    def setUp(self):
+        # 재시도 간 대기(SLEEP_SEC)를 테스트에서는 0으로 둔다.
+        patcher = mock.patch.object(rc, "SLEEP_SEC", 0)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def _run(self, offer, products, item=None):
         with mock.patch.object(rc, "coupang_search", return_value=products):
             return rc.refresh_offer(item or ITEM, offer, TODAY, NOW, "ak", "sk")
+
+    def test_retries_same_query_when_vendor_item_missing_then_updates(self):
+        """검색 응답 부분집합이 호출마다 바뀔 때 같은 검색어 재시도로 고정 옵션을 찾는다."""
+        offer = _offer(pid=19136228, vid="95860817714", price=14000,
+                       coupang_query="써지오 개별 멀티탭 3구 DH-2039-RT 혼합색상 1개")
+        miss = [_product(19136228, "89627290706", 22100), _product(19136228, "96114849502", 125500)]
+        hit = [_product(19136228, "95860817714", 14000, name="써지오 개별 멀티탭 3구 DH-2039-RT")]
+        item = {"id": "digital-seojio-multitap-3", "model": "써지오 개별 멀티탭 3구 DH-2039-RT"}
+        with mock.patch.object(rc, "coupang_search", side_effect=[miss, hit]) as m:
+            ok, reason = rc.refresh_offer(item, offer, TODAY, NOW, "ak", "sk")
+        self.assertTrue(ok)
+        self.assertEqual(reason, "ok")
+        self.assertEqual(m.call_count, 2)
+        self.assertEqual(offer["price"], 14000)
+        self.assertEqual(offer["checked_at"], TODAY)
+        self.assertEqual(m.call_args_list[0].args[0], m.call_args_list[1].args[0])  # 같은 검색어
+
+    def test_all_attempts_missing_keeps_offer(self):
+        offer = _offer(vid="93990458285", price=21000)
+        before = copy.deepcopy(offer)
+        products = [_product(8703221845, "95514350816", 15000)]
+        with mock.patch.object(rc, "coupang_search", return_value=products) as m:
+            ok, reason = rc.refresh_offer(ITEM, offer, TODAY, NOW, "ak", "sk")
+        self.assertFalse(ok)
+        self.assertEqual(reason, "vendor_item_not_found:8703221845/93990458285")
+        self.assertEqual(m.call_count, rc.SEARCH_ATTEMPTS)
+        self.assertEqual(offer, before)
 
     def test_missing_vendor_item_keeps_price_and_url(self):
         offer = _offer(vid="93990458285", price=21000)
@@ -357,7 +390,7 @@ class DataInvariantTests(unittest.TestCase):
         # 튀는 가격)만 걸러 낸다 — 직전가 대비 ±50% 이내 · 변동 필드 정합 · deal_alert 규칙.
         pinned = {
             "living-magiccan-refill-280": "93990458285",
-            "digital-seojio-multitap-3": "3129309748",
+            "digital-seojio-multitap-3": "95860817714",
             "kitchen-ezn-zipperbag-l": "88193340495",
             "kitchen-cleanwrap-wrap-100m": "86681217228",
             "digital-axen-u52-64": "88205974683",

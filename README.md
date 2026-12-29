@@ -128,6 +128,15 @@
 - 보류: `digital-logitech-lift-mr0094`는 고정 vid(94880728421·64,300원)가 현재 응답에 없어 61,930원(현 vid 86330525952, 옵션 표기 없음)이 동일 옵션인지 미확인 — 현행 유지.
 - 테스트: `python3 -m unittest discover -s tests -v` (13개 — 폴백 없음·보존·갱신·통합 main·데이터 불변식).
 
+## v16 (2026-12-29) — kept 3종 복구 · 다우니 옛 가격 문구 정리 · 검색 재시도
+
+- **검색 재시도 추가 (`scripts/refresh_coupang_prices.py`)**: 쿠팡 파트너스 검색은 같은 검색어에도 상위 10건의 다른 부분집합을 돌려줄 때가 있어(단품 옵션이 한 호출엔 있고 다음 호출엔 묶음만 보이는 식) 고정 `vendorItemId` 가 빠지면 `kept` 로 굳었습니다. 이제 고정 상품·옵션이 그 응답에 없으면 **같은 검색어로 최대 `SEARCH_ATTEMPTS`(3)회** 다시 조회합니다. 재시도에서도 `product_id` + `vendor_item_id` 가 정확히 같은 항목 1건만 반영하는 규칙(다른 옵션·최근접 가격 폴백 금지)은 그대로입니다.
+- **유닉스 접이식 헤어드라이어 1700W(`appliance-unix-folding-dryer`)**: `coupang_query` 를 `유닉스 접이식 헤어드라이어 1700W` → **`유닉스 헤어드라이어 UN-A1690`** 으로 변경. 같은 `product_id 237746555` / `vendor_item_id 4902730008`(25,710원)이 새 검색어 상위 10건에 안정적으로 나옵니다(가격·ID 변동 없음).
+- **써지오 개별 멀티탭 3구 DH-2039-RT(`digital-seojio-multitap-3`)**: 1.3m 로켓 옵션(`vendor_item_id 3129309748` · 8,700원)이 12-22 이후 파트너스 검색에 나오지 않아, **같은 옵션(1.3m 혼합색상 1개, `itemId 76831341`)의 살아있는 판매처** `vendor_item_id 95860817714`(일반배송 · 무료배송 **14,000원**)로 교체하고 검색어를 `써지오 개별 멀티탭 3구 DH-2039-RT 혼합색상 1개` 로 바꿨습니다. `unit_price`(1개당 14,000원) · `note` · `cautions` 갱신, 직전가 14,000원으로 리셋(판매처 변경으로 인한 가짜 상승률 방지). 최저가는 네이버 8,700원(1.3m 화이트 · 확인일 12-22)입니다.
+- **다우니 초고농축 섬유유연제 리필 4.1L(`living-downy-softener-refill`)**: `note` 의 옛 고정가 `19,710원` 문구 제거 → `쿠팡은 4.1L×1개 옵션을 하루 3회 자동 갱신(로켓배송·배송비 별도), G마켓 25,890원·무료배송, 네이버 카탈로그 최저 26,400원·무료배송(피다몰) 기준입니다.`
+- **액센 U52 64GB(`digital-axen-u52-64`)**: 12-28 19:50 배치까지 정상 수집(19,500원)되던 64GB 옵션(`vendor_item_id 88205974683`)이 12-29 오전부터 검색 응답에 보이지 않습니다(64GB 명시 검색어에도 같은 상품의 32GB 옵션만 노출 → 일시 품절·색인 제외 추정). 64GB 옵션·`product_id`/`vendor_item_id` 는 그대로 유지하고, 회복 시 재시도 로직으로 자동 반영되게 두었습니다.
+- 테스트: `python3 -m unittest discover -s tests -v` (21개 — 재시도 2개 추가, 써지오 고정 vid 갱신).
+
 ## data/compare.json (schema_version 3)
 
 - v3 추가 필드: `sort_options[]`, `categories[].pending_note`, `items[].category_key`(living/kitchen/appliance/digital/beauty/food), `subcategory`, `rank`, `global_rank`, `unit_price {label, value}`, `match {brand, model_code, spec, exclude}`, `same_product_flag`, `offers[].coupang_query`·`product_id`·`match_type`·`match_label`, `offers[].pending_note`·`shipping_fee`·`goodscode`·`url_type`.
